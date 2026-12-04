@@ -1,4 +1,4 @@
-const CACHE = 'duit-saya-pwa-v2';
+const CACHE = 'duit-saya-pwa-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-32.png', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE);
@@ -33,4 +33,8 @@ self.addEventListener('fetch', event => {
     if (res.ok) await cache.put(request, res.clone());
     return res;
   })());
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => list.length ? list[0].focus() : self.clients.openWindow('./')));
 });

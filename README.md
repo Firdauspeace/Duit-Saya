@@ -12,3 +12,9 @@ Fail aplikasi berada di root repository. Di Settings > Pages, pilih Deploy from 
 Buka pautan HTTPS di Chrome Android dan tekan **Pasang app**, atau di Safari iOS pilih **Kongsi > Add to Home Screen**. Selepas muatan pertama, app boleh digunakan tanpa internet.
 
 Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan rekod, muat turun sandaran di tempat lama dan pulihkan dalam app.
+
+## v1.3.0
+- Halaman **Laporan**: carta bar, garis dan pai (1 lajur), tapis bulan/julat.
+- **Tetapan**: Bajet, Mata wang, Tema (cerah/gelap/auto + 5 warna), Kategori, Eksport PDF, Peringatan, Data & sandaran, Tentang.
+- Eksport PDF melalui "Simpan sebagai PDF" pada dialog cetak.
+- Peringatan: dalam app + fail kalendar .ics untuk notifikasi bila app ditutup.
