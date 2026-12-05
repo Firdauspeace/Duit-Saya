@@ -27,3 +27,6 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 
 ## v1.6.0
 - **Bil / Komitmen bulanan**: butang tick ❎ Belum bayar / ✅ Dah bayar. Tekan sekali untuk tanda dah bayar (rekod belanja ditambah automatik); tekan ✅ untuk batal. Ada bar kemajuan "x/y dibayar".
+
+## v1.7.0
+- **Betulkan baki** di Utama: butang ✏️ pada kad "Baki aliran tunai". Masukkan baki sebenar; beza disimpan sebagai pelarasan (ikut ruang & bulan) tanpa mengubah jumlah masuk/keluar atau laporan. Boleh buang pelarasan bila-bila masa.

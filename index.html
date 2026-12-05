@@ -61,6 +61,7 @@ dialog{background:var(--card)}
 .report{max-width:720px;margin:0 auto}.report>.panel,.report>.total-budget{margin-bottom:16px}
 .tick{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e9b4bf;border-radius:999px;padding:7px 12px;min-height:38px;background:var(--rtint);color:var(--red);font-weight:750;font-size:13px;white-space:nowrap;transition:transform .15s,background .2s}.tick:active{transform:scale(.94)}.tick.on{background:var(--gtint);color:var(--green);border-color:#9fd8bf}@media(prefers-reduced-motion:no-preference){.tick.on span{animation:tickpop .35s}}@keyframes tickpop{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
 .bill-row.is-paid .row-info strong{color:var(--muted)}@media(max-width:560px){.bill-row{flex-wrap:wrap}.bill-row .row-info{flex:1 1 0;min-width:0}.bill-row .row-actions{flex-basis:100%;padding-left:46px;flex-wrap:nowrap}.bill-row .tick{flex:1;justify-content:center}}
+.hero-edit{display:inline-grid;place-items:center;width:30px;height:30px;margin-left:6px;vertical-align:middle;border:1px solid #ffffff55;border-radius:9px;background:#ffffff22;color:#fff;padding:0}.hero-edit:hover{background:#ffffff38}.hero-edit .ico{width:15px;height:15px;opacity:1;margin:0}
 .rec-seg{margin:0 0 14px}.day-group{margin:0 0 6px}.day-group+.day-group{border-top:1px dashed var(--line);padding-top:4px}.day-head{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.day-num{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--light);color:var(--atext);font-weight:800;font-size:15px}.day-name{flex:1;min-width:0;display:grid;font-weight:750;font-size:14px}.day-name small{color:var(--muted);font-size:12px;font-weight:600}.day-sum{display:grid;justify-items:end;font-size:13px;font-weight:750}.day-group .row{padding-left:4px}.day-group .row:last-child{border-bottom:0}.month-group{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--card)}.month-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:var(--light);color:var(--ink);font-size:15px}.month-group>summary::-webkit-details-marker{display:none}.month-group>summary::before{content:"›";font-size:22px;line-height:1;color:var(--atext);transition:transform .2s;margin-right:2px}.month-group[open]>summary::before{transform:rotate(90deg)}.mg-title{flex:1;min-width:0;display:grid}.mg-title small,.mg-sum small{color:var(--muted);font-size:12px;font-weight:600}.mg-sum{display:grid;justify-items:end;font-weight:750;font-size:14px;text-align:right}.mg-body{padding:0 15px}.mg-body .row:last-child{border-bottom:0}
 .seg{display:inline-flex;background:var(--track);border-radius:12px;padding:3px;gap:2px;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
@@ -146,7 +147,7 @@ const categories = {
 const methods = ['Tunai', 'Pindahan bank', 'Kad debit', 'Kad kredit', 'DuitNow QR', 'E-dompet', 'Lain-lain'];
 const loanTypes = { car: 'Kereta', motorcycle: 'Motor', home: 'Rumah' };
 const cents = value => Math.round(Number(value) * 100);
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.7.0';
 const settingsKey = 'duit-saya.settings.v1';
 const currencies = {
   MYR:{symbol:'RM',name:'Ringgit Malaysia',flag:'🇲🇾',digits:2}, SGD:{symbol:'S$',name:'Dolar Singapura',flag:'🇸🇬',digits:2},
@@ -200,6 +201,8 @@ function sanitizeSettings(raw) {
       billDays: intIn(rem.billDays,0,14,base.reminder.billDays),
       lastNotified: typeof rem.lastNotified === 'string' && /^\d{4}-\d\d-\d\d$/.test(rem.lastNotified) ? rem.lastNotified : '',
     },
+    balanceAdj: Object.fromEntries(Object.entries(r.balanceAdj && typeof r.balanceAdj === 'object' ? r.balanceAdj : {})
+      .filter(([k,v]) => /^(personal|business)\|\d{4}-\d\d$/.test(k) && Number.isSafeInteger(v) && v !== 0 && Math.abs(v) <= 100000000000).slice(-600)),
   };
 }
 function loadSettings() {
@@ -495,13 +498,33 @@ function chart(summary) {
   return '<div class="donut" style="background:conic-gradient('+entries.map(x => x.style.tone+' '+x.from+'% '+x.end+'%').join(',')+')"><div class="donut-center"><strong>'+entries.length+'</strong>Kategori</div></div><div class="legend">'
     +entries.map((x,i) => '<div class="legend-cat" style="--i:'+i+'"><span class="em-mini" style="--bg:'+x.style.bg+'" aria-hidden="true">'+esc(x.style.emoji)+'</span><span>'+esc(x.name)+' <small class="muted">'+x.pct+'%</small></span><strong>'+money(x.value)+'</strong><div class="mini-bar" aria-hidden="true"><span style="width:'+x.pct+'%;--c:'+x.style.tone+'"></span></div></div>').join('')+'</div>';
 }
+const balanceAdj = () => settings.balanceAdj?.[profile+'|'+month] || 0;
+function editBalance() {
+  const computed = summarize(monthly()).balance;
+  const adj = balanceAdj();
+  dialogWrap('Betulkan baki','<p class="wide muted">Masukkan baki sebenar anda untuk '+monthName(month)+'. Beza dengan rekod disimpan sebagai pelarasan — tidak menjejaskan jumlah duit masuk/keluar atau laporan.</p>'
+    +'<dl class="values wide"><div><dt>Dikira daripada rekod</dt><dd>'+money(computed)+'</dd></div>'+(adj ? '<div><dt>Pelarasan semasa</dt><dd>'+(adj > 0 ? '+' : '−')+money(Math.abs(adj))+'</dd></div>' : '')+'</dl>'
+    +field('Baki sebenar ('+sym()+')',input('actual',((computed + adj) / 100).toFixed(2),'type="number" inputmode="decimal" step="0.01" min="-1000000000" max="1000000000" required autofocus'),true)
+    +(adj ? '<p class="wide">'+btn('Buang pelarasan','reset-balance',{ style:'danger' })+'</p>' : ''),'balance-form');
+  $('#balance-form').addEventListener('submit',event => {
+    event.preventDefault();
+    const value = Number(event.target.actual.value);
+    if (!Number.isFinite(value) || Math.abs(value) > 1000000000) { $('#dialog-error').textContent = 'Masukkan jumlah yang sah.'; return; }
+    const next = cents(value) - computed;
+    const map = { ...settings.balanceAdj };
+    if (next) map[profile+'|'+month] = next; else delete map[profile+'|'+month];
+    saveSettings({ ...settings, balanceAdj:map });
+    dialog.close(); render(); notify('Baki dikemas kini kepada '+money(cents(value))+'.');
+  });
+}
 function overview() {
   const tx = monthly();
   const result = summarize(tx);
   const pending = total(dueCommitments().filter(row => !paidCommitment(row.id)));
   const limits = records('budgets').filter(row => row.month === month).slice(0,4);
+  const adj = balanceAdj();
   return heading('Ringkasan bulanan',monthName(month),btn('Tambah rekod','edit-transactions',{style:'primary',symbol:'plus'}))
-    +'<section class="hero"><div><div class="hero-label">Baki aliran tunai</div><div class="hero-amount">'+money(result.balance)+'</div><small>Pendapatan ditolak belanja bulan ini</small></div>'+icon('wallet')+'</section>'
+    +'<section class="hero"><div><div class="hero-label">Baki aliran tunai <button type="button" class="hero-edit" data-action="edit-balance" aria-label="Betulkan baki" title="Betulkan baki">'+icon('edit')+'</button></div><div class="hero-amount">'+money(result.balance + adj)+'</div><small>'+(adj ? 'Termasuk pelarasan '+(adj > 0 ? '+' : '−')+money(Math.abs(adj))+' · dikira '+money(result.balance) : 'Pendapatan ditolak belanja bulan ini')+'</small></div>'+icon('wallet')+'</section>'
     +'<div class="metrics">'+metric('Duit masuk',result.income,'income','green')+metric('Duit keluar',result.expense,'expense','red')+metric('Komitmen belum dibayar',pending,'calendar')+'</div>'+totalBudgetCard()
     +'<div class="grid"><section class="panel">'+panelHead('Belanja ikut kategori')+chart(result)+'</section><section class="panel">'+panelHead('Rekod terkini','<a class="link" href="#rekod">Lihat semua</a>')+(tx.length ? tx.slice(0,5).map(row => transactionRow(row)).join('') : empty('list','Belum ada rekod','Mula dengan gaji, belanja harian atau bayaran bil.'))+'</section></div>'
     +(limits.length ? '<section class="panel full">'+panelHead('Bajet bulan ini','<a class="link" href="#bajet">Lihat semua</a>')+limits.map((row,i) => budgetRow(row,new Map(result.grouped),i,false)).join('')+'</section>' : '');
@@ -1444,6 +1467,8 @@ document.addEventListener('click',event => {
   const { action,id } = control.dataset;
   if (action === 'close') dialog.close();
   else if (action === 'install') showInstall();
+  else if (action === 'edit-balance') editBalance();
+  else if (action === 'reset-balance') { const map = { ...settings.balanceAdj }; delete map[profile+'|'+month]; saveSettings({ ...settings, balanceAdj:map }); dialog.close(); render(); notify('Pelarasan baki dibuang.'); }
   else if (action === 'records-mode') { recordsMode = id; try { localStorage.setItem('duit-saya.recmode',id); } catch {} render(); }
   else if (action === 'report-kind') { reportKind = id; render(); }
   else if (action === 'report-range') { reportRange = Number(id); render(); }
