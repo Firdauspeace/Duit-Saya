@@ -21,3 +21,6 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 
 ## v1.4.0
 - **Rekod ikut bulan**: semua transaksi diasingkan ikut bulan (boleh buka/tutup), dengan jumlah masuk, keluar dan baki bagi setiap bulan. Butang "Bulan dipilih" untuk paparan satu bulan seperti dahulu.
+
+## v1.5.0
+- Rekod dalam setiap bulan diasingkan pula **ikut hari**: setiap hari ada tajuk (tarikh, nama hari, bilangan rekod) serta jumlah masuk/keluar hari itu.

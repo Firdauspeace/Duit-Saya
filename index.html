@@ -59,7 +59,7 @@
 dialog{background:var(--card)}
 .chip[aria-pressed=true]{color:#2e151b}
 .report{max-width:720px;margin:0 auto}.report>.panel,.report>.total-budget{margin-bottom:16px}
-.rec-seg{margin:0 0 14px}.month-group{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--card)}.month-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:var(--light);color:var(--ink);font-size:15px}.month-group>summary::-webkit-details-marker{display:none}.month-group>summary::before{content:"›";font-size:22px;line-height:1;color:var(--atext);transition:transform .2s;margin-right:2px}.month-group[open]>summary::before{transform:rotate(90deg)}.mg-title{flex:1;min-width:0;display:grid}.mg-title small,.mg-sum small{color:var(--muted);font-size:12px;font-weight:600}.mg-sum{display:grid;justify-items:end;font-weight:750;font-size:14px;text-align:right}.mg-body{padding:0 15px}.mg-body .row:last-child{border-bottom:0}
+.rec-seg{margin:0 0 14px}.day-group{margin:0 0 6px}.day-group+.day-group{border-top:1px dashed var(--line);padding-top:4px}.day-head{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.day-num{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--light);color:var(--atext);font-weight:800;font-size:15px}.day-name{flex:1;min-width:0;display:grid;font-weight:750;font-size:14px}.day-name small{color:var(--muted);font-size:12px;font-weight:600}.day-sum{display:grid;justify-items:end;font-size:13px;font-weight:750}.day-group .row{padding-left:4px}.day-group .row:last-child{border-bottom:0}.month-group{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--card)}.month-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:var(--light);color:var(--ink);font-size:15px}.month-group>summary::-webkit-details-marker{display:none}.month-group>summary::before{content:"›";font-size:22px;line-height:1;color:var(--atext);transition:transform .2s;margin-right:2px}.month-group[open]>summary::before{transform:rotate(90deg)}.mg-title{flex:1;min-width:0;display:grid}.mg-title small,.mg-sum small{color:var(--muted);font-size:12px;font-weight:600}.mg-sum{display:grid;justify-items:end;font-weight:750;font-size:14px;text-align:right}.mg-body{padding:0 15px}.mg-body .row:last-child{border-bottom:0}
 .seg{display:inline-flex;background:var(--track);border-radius:12px;padding:3px;gap:2px;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--atext);box-shadow:0 1px 4px #0002}
@@ -144,7 +144,7 @@ const categories = {
 const methods = ['Tunai', 'Pindahan bank', 'Kad debit', 'Kad kredit', 'DuitNow QR', 'E-dompet', 'Lain-lain'];
 const loanTypes = { car: 'Kereta', motorcycle: 'Motor', home: 'Rumah' };
 const cents = value => Math.round(Number(value) * 100);
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 const settingsKey = 'duit-saya.settings.v1';
 const currencies = {
   MYR:{symbol:'RM',name:'Ringgit Malaysia',flag:'🇲🇾',digits:2}, SGD:{symbol:'S$',name:'Dolar Singapura',flag:'🇸🇬',digits:2},
@@ -477,9 +477,9 @@ function render() {
 function metric(label, amount, symbol, color='') {
   return '<div class="card"><div class="metric-top">'+bubble(symbol,color)+label+'</div><strong class="metric-number">'+money(amount)+'</strong></div>';
 }
-function transactionRow(row, controls=false) {
+function transactionRow(row, controls=false, noDate=false) {
   const income = row.kind === 'income';
-  return '<div class="row">'+emojiBubble(catStyle(row.category, income ? '💰' : '🧾'))+'<div class="row-info"><strong>'+esc(row.title)+'</strong><small>'+esc(row.category)+' · '+dateLabel(row.date)+(controls ? ' · '+esc(row.method) : '')+'</small>'+ (controls && row.note ? '<small>'+esc(row.note)+'</small>' : '')+'</div><span class="row-value '+(income ? 'positive' : 'negative')+'">'+(income ? '+' : '−')+money(row.amount)+'</span>'+(controls ? '<div class="row-actions">'+ibtn('Edit transaksi','edit-transactions',row.id,'edit')+ibtn('Padam transaksi','delete-transactions',row.id,'trash')+'</div>' : '')+'</div>';
+  return '<div class="row">'+emojiBubble(catStyle(row.category, income ? '💰' : '🧾'))+'<div class="row-info"><strong>'+esc(row.title)+'</strong><small>'+esc(row.category)+(noDate ? '' : ' · '+dateLabel(row.date))+(controls ? ' · '+esc(row.method) : '')+'</small>'+ (controls && row.note ? '<small>'+esc(row.note)+'</small>' : '')+'</div><span class="row-value '+(income ? 'positive' : 'negative')+'">'+(income ? '+' : '−')+money(row.amount)+'</span>'+(controls ? '<div class="row-actions">'+ibtn('Edit transaksi','edit-transactions',row.id,'edit')+ibtn('Padam transaksi','delete-transactions',row.id,'trash')+'</div>' : '')+'</div>';
 }
 function chart(summary) {
   if (!summary.expense) return empty('chart','Belum ada belanja','Pecahan kategori akan muncul selepas belanja direkodkan.');
@@ -511,6 +511,16 @@ function transactionsView() {
     +'<div class="seg rec-seg" role="group" aria-label="Paparan rekod">'+seg('group','📅 Ikut bulan')+seg('month','🗓️ Bulan dipilih')+'</div>'
     +'<section class="panel"><div class="filters"><input id="search-records" type="search" placeholder="Cari rekod" aria-label="Cari rekod" value="'+esc(filters.query)+'"><select aria-label="Jenis rekod" id="filter-kind">'+option('','Semua jenis',filters.kind)+option('income','Duit masuk',filters.kind)+option('expense','Duit keluar',filters.kind)+'</select><select aria-label="Kategori rekod" id="filter-category">'+option('','Semua kategori',filters.category)+catOptions(cats,filters.category)+'</select></div><div id="transactions-list"></div></section>';
 }
+function dayGroups(list) {
+  const days = new Map();
+  for (const row of list) { if (!days.has(row.date)) days.set(row.date,[]); days.get(row.date).push(row); }
+  const fmt = new Intl.DateTimeFormat('ms-MY',{ weekday:'long', day:'numeric', month:'short', timeZone:'UTC' });
+  return [...days].map(([date,rows]) => {
+    const sum = summarize(rows);
+    const label = date === today() ? 'Hari ini' : fmt.format(new Date(date+'T00:00:00Z'));
+    return '<div class="day-group"><div class="day-head"><span class="day-num">'+Number(date.slice(8))+'</span><span class="day-name">'+esc(label)+'<small>'+rows.length+' rekod</small></span><span class="day-sum">'+(sum.income ? '<span class="positive">+'+money(sum.income)+'</span>' : '')+(sum.expense ? '<span class="negative">−'+money(sum.expense)+'</span>' : '')+'</span></div>'+rows.map(row => transactionRow(row,true,true)).join('')+'</div>';
+  }).join('');
+}
 function renderTransactions() {
   const query = filters.query.trim().toLowerCase();
   const source = recordsMode === 'group' ? records('transactions').slice().reverse().sort((a,b) => b.date.localeCompare(a.date)) : monthly();
@@ -523,11 +533,11 @@ function renderTransactions() {
     $('#transactions-list').innerHTML = groups.size ? [...groups].map(([key,list]) => {
       const sum = summarize(list);
       const open = searching || openMonths.has(key) || (!openMonths.size && key === month);
-      return '<details class="month-group" data-month="'+key+'"'+(open ? ' open' : '')+'><summary><span class="mg-title"><strong>'+monthName(key)+'</strong><small>'+list.length+' rekod</small></span><span class="mg-sum">'+(sum.income ? '<span class="positive">+'+money(sum.income)+'</span>' : '')+(sum.expense ? '<span class="negative">−'+money(sum.expense)+'</span>' : '')+'<small>Baki '+money(sum.balance)+'</small></span></summary><div class="mg-body">'+list.map(row => transactionRow(row,true)).join('')+'</div></details>';
+      return '<details class="month-group" data-month="'+key+'"'+(open ? ' open' : '')+'><summary><span class="mg-title"><strong>'+monthName(key)+'</strong><small>'+list.length+' rekod</small></span><span class="mg-sum">'+(sum.income ? '<span class="positive">+'+money(sum.income)+'</span>' : '')+(sum.expense ? '<span class="negative">−'+money(sum.expense)+'</span>' : '')+'<small>Baki '+money(sum.balance)+'</small></span></summary><div class="mg-body">'+dayGroups(list)+'</div></details>';
     }).join('') : empty('list','Tiada rekod untuk dipaparkan','Tambah transaksi atau ubah carian dan penapis.');
     return;
   }
-  $('#transactions-list').innerHTML = rows.length ? rows.map(row => transactionRow(row,true)).join('') : empty('list','Tiada rekod untuk dipaparkan','Tambah transaksi atau ubah carian dan penapis.');
+  $('#transactions-list').innerHTML = rows.length ? dayGroups(rows) : empty('list','Tiada rekod untuk dipaparkan','Tambah transaksi atau ubah carian dan penapis.');
 }
 function progress(value, goal, saving=false, tone='') {
   const percentage = Math.round(100*value/goal);
