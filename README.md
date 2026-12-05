@@ -18,3 +18,6 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 - **Tetapan**: Bajet, Mata wang, Tema (cerah/gelap/auto + 5 warna), Kategori, Eksport PDF, Peringatan, Data & sandaran, Tentang.
 - Eksport PDF melalui "Simpan sebagai PDF" pada dialog cetak.
 - Peringatan: dalam app + fail kalendar .ics untuk notifikasi bila app ditutup.
+
+## v1.4.0
+- **Rekod ikut bulan**: semua transaksi diasingkan ikut bulan (boleh buka/tutup), dengan jumlah masuk, keluar dan baki bagi setiap bulan. Butang "Bulan dipilih" untuk paparan satu bulan seperti dahulu.
