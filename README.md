@@ -33,3 +33,6 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 
 ## v1.8.0
 - Komitmen bulanan: dua butang kecil **✅ Dah bayar** / **❎ Belum bayar** pada setiap bil (yang aktif diserlahkan).
+
+## v1.9.0
+- Komitmen bulanan: folder/tab **Semua · Belum bayar · Dah bayar** dengan bilangan bil. Pilihan tab diingat.
