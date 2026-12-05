@@ -30,3 +30,6 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 
 ## v1.7.0
 - **Betulkan baki** di Utama: butang ✏️ pada kad "Baki aliran tunai". Masukkan baki sebenar; beza disimpan sebagai pelarasan (ikut ruang & bulan) tanpa mengubah jumlah masuk/keluar atau laporan. Boleh buang pelarasan bila-bila masa.
+
+## v1.8.0
+- Komitmen bulanan: dua butang kecil **✅ Dah bayar** / **❎ Belum bayar** pada setiap bil (yang aktif diserlahkan).
