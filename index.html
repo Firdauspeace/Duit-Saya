@@ -65,6 +65,7 @@ dialog{background:var(--card)}
 .paybox{display:inline-flex;gap:4px;padding:3px;border-radius:11px;background:var(--track)}.pb{border:0;border-radius:8px;padding:5px 9px;min-height:30px;font-size:12px;font-weight:750;white-space:nowrap;background:transparent;color:var(--muted);transition:background .2s,color .2s,transform .15s}.pb:active{transform:scale(.94)}.pb.yes.on{background:var(--gtint);color:var(--green);box-shadow:0 1px 3px #0000001a}.pb.no.on{background:var(--rtint);color:var(--red);box-shadow:0 1px 3px #0000001a}.pb.on{cursor:default}@media(max-width:560px){.bill-row .paybox{flex:1}.bill-row .pb{flex:1}}
 .bill-tabs{margin:12px 0 4px;display:flex;width:100%;flex-wrap:nowrap}.bill-tabs button{flex:1 1 0;min-width:0;white-space:nowrap}@media(max-width:560px){.bill-tabs button{font-size:12px;padding:6px 2px;display:grid;justify-items:center;gap:3px}.bill-tabs .count{min-width:20px;height:18px;margin:0}.bill-tabs .em{display:none}}.seg .count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#00000012;font-size:11px;margin-left:3px}
 .loan-row .row-value,.tx-row .row-value{white-space:nowrap}@media(max-width:480px){.tx-row{flex-wrap:wrap;row-gap:4px}.tx-row .row-info{flex:1 1 0;min-width:0}.tx-row .row-actions{flex-basis:100%;justify-content:flex-end;margin-top:-6px}.tx-row .icon-btn{min-width:30px;min-height:30px;padding:4px}}@media(max-width:640px){.loan-row{flex-wrap:wrap}.loan-row .row-info{flex:1 1 0;min-width:0}.loan-row .row-value{order:3;flex:1 1 auto;text-align:left;padding-left:46px}.loan-row .row-actions{order:4;flex-wrap:nowrap}.loan-row::after{content:'';order:2;flex-basis:100%}}
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.month-nav strong{font-size:15px;text-align:center}.month-nav .btn{min-height:38px;padding:7px 12px}.rec{white-space:nowrap;color:var(--atext);font-weight:650}.panel.carry{margin-bottom:16px;border-color:#e8a317}
 .rec-seg{margin:0 0 14px}.day-group{margin:0 0 6px}.day-group+.day-group{border-top:1px dashed var(--line);padding-top:4px}.day-head{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.day-num{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--light);color:var(--atext);font-weight:800;font-size:15px}.day-name{flex:1;min-width:0;display:grid;font-weight:750;font-size:14px}.day-name small{color:var(--muted);font-size:12px;font-weight:600}.day-sum{display:grid;justify-items:end;font-size:13px;font-weight:750}.day-group .row{padding-left:4px}.day-group .row:last-child{border-bottom:0}.month-group{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--card)}.month-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:var(--light);color:var(--ink);font-size:15px}.month-group>summary::-webkit-details-marker{display:none}.month-group>summary::before{content:"›";font-size:22px;line-height:1;color:var(--atext);transition:transform .2s;margin-right:2px}.month-group[open]>summary::before{transform:rotate(90deg)}.mg-title{flex:1;min-width:0;display:grid}.mg-title small,.mg-sum small{color:var(--muted);font-size:12px;font-weight:600}.mg-sum{display:grid;justify-items:end;font-weight:750;font-size:14px;text-align:right}.mg-body{padding:0 15px}.mg-body .row:last-child{border-bottom:0}
 .seg{display:inline-flex;background:var(--track);border-radius:12px;padding:3px;gap:2px;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
@@ -150,7 +151,7 @@ const categories = {
 const methods = ['Tunai', 'Pindahan bank', 'Kad debit', 'Kad kredit', 'DuitNow QR', 'E-dompet', 'Lain-lain'];
 const loanTypes = { car: 'Kereta', motorcycle: 'Motor', home: 'Rumah' };
 const cents = value => Math.round(Number(value) * 100);
-const APP_VERSION = '1.9.1';
+const APP_VERSION = '1.10.0';
 const settingsKey = 'duit-saya.settings.v1';
 const currencies = {
   MYR:{symbol:'RM',name:'Ringgit Malaysia',flag:'🇲🇾',digits:2}, SGD:{symbol:'S$',name:'Dolar Singapura',flag:'🇸🇬',digits:2},
@@ -731,23 +732,28 @@ function dueCommitments() {
 const paidCommitment = id => monthly().find(row => row.sourceId === id && row.kind === 'expense');
 function commitmentsView() {
   const due = dueCommitments();
-  const outside = records('commitments').filter(row => !due.includes(row));
+  const ended = records('commitments').filter(row => row.end && row.end === prevMonth(month) && row.start <= row.end);
+  const outside = records('commitments').filter(row => !due.includes(row) && !ended.includes(row));
+  const navBtn = (dir,key) => '<button type="button" class="btn secondary" data-action="month-shift" data-id="'+key+'" aria-label="'+(dir === 'prev' ? 'Bulan sebelum' : 'Bulan seterusnya')+': '+monthName(key)+'">'+(dir === 'prev' ? '‹ '+shortMonth(key) : shortMonth(key)+' ›')+'</button>';
   const unpaid = total(due.filter(row => !paidCommitment(row.id)));
   const paidCount = due.filter(row => paidCommitment(row.id)).length;
   const shown = due.filter(row => billFilter === 'all' || (billFilter === 'paid') === Boolean(paidCommitment(row.id)));
   const folder = (v,l,n) => '<button type="button" aria-pressed="'+(billFilter === v)+'" data-action="bill-filter" data-id="'+v+'">'+l+' <span class="count">'+n+'</span></button>';
   const renderRow = (row,active) => {
     const paid = paidCommitment(row.id);
-    return '<div class="row bill-row'+(paid ? ' is-paid' : '')+'">'+emojiBubble(catStyle(row.category))+'<div class="row-info"><strong>'+esc(row.title)+'</strong><small>'+(active ? (paid ? 'Dibayar '+dateLabel(paid.date) : 'Tarikh bil '+dateLabel(monthDate(month,row.day))) : 'Bermula '+monthName(row.start)+(row.end ? ' · Tamat '+monthName(row.end) : ''))+' · '+esc(row.category)+'</small><small>'+money(row.amount)+'</small></div><div class="row-actions">'+(active ? '<div class="paybox" role="group" aria-label="Status bayaran '+esc(row.title)+'">'
+    return '<div class="row bill-row'+(paid ? ' is-paid' : '')+'">'+emojiBubble(catStyle(row.category))+'<div class="row-info"><strong>'+esc(row.title)+'</strong><small>'+(active ? (paid ? 'Dibayar '+dateLabel(paid.date) : 'Tarikh bil '+dateLabel(monthDate(month,row.day))) : 'Bermula '+monthName(row.start)+(row.end ? ' · Tamat '+monthName(row.end) : ''))+' · '+esc(row.category)+'</small><small>'+money(row.amount)+' · <span class="rec">'+(row.end ? '🔁 hingga '+shortMonth(row.end)+' '+row.end.slice(0,4) : '🔁 setiap bulan')+'</span></small></div><div class="row-actions">'+(active ? '<div class="paybox" role="group" aria-label="Status bayaran '+esc(row.title)+'">'
       +'<button type="button" class="pb yes'+(paid ? ' on' : '')+'" aria-pressed="'+Boolean(paid)+'"'+(paid ? '' : ' data-action="toggle-paid" data-id="'+row.id+'"')+'>✅ Dah bayar</button>'
       +'<button type="button" class="pb no'+(paid ? '' : ' on')+'" aria-pressed="'+!paid+'"'+(paid ? ' data-action="toggle-paid" data-id="'+row.id+'"' : '')+'>❎ Belum bayar</button></div>' : '')+ibtn('Edit komitmen','edit-commitments',row.id,'edit')+ibtn('Padam komitmen','delete-commitments',row.id,'trash')+'</div></div>';
   };
   return heading('Komitmen bulanan',monthName(month),btn('Tambah bil','edit-commitments',{style:'primary',symbol:'plus'}))
+    +'<div class="month-nav">'+navBtn('prev',prevMonth(month))+'<strong>'+monthName(month)+(month === today().slice(0,7) ? ' <span class="pill">Bulan ini</span>' : '')+'</strong>'+navBtn('next',nextMonth(month))+'</div>'
+    +(ended.length ? '<section class="panel carry">'+panelHead('Tamat bulan lepas',ended.length > 1 ? btn('Sambung semua','continue-all',{ style:'primary' }) : '')+'<p class="form-note">Komitmen ini ditetapkan tamat pada '+monthName(prevMonth(month))+'. Tekan <strong>Sambung</strong> untuk teruskan setiap bulan.</p>'
+      +ended.map(row => '<div class="row">'+emojiBubble(catStyle(row.category))+'<div class="row-info"><strong>'+esc(row.title)+'</strong><small>'+money(row.amount)+' · hari '+row.day+'</small></div><div class="row-actions">'+btn('🔁 Sambung','continue-bill',{ id:row.id })+'</div></div>').join('')+'</section>' : '')
     +'<div class="metrics">'+metric('Jumlah komitmen',total(due),'calendar')+metric('Bayaran direkod',total(due.map(row => paidCommitment(row.id)).filter(Boolean)),'check','green')+metric('Belum dibayar',unpaid,'expense','red')+'</div>'
-    +'<section class="panel">'+panelHead('Bil bulan ini',due.length ? '<span class="pill'+(paidCount === due.length ? ' paid' : '')+'">'+paidCount+'/'+due.length+' dibayar</span>' : '')+(due.length ? '<div class="progress'+(paidCount === due.length ? ' done' : '')+'" style="--c:var(--green)"><span style="width:'+Math.round(100*paidCount/due.length)+'%"></span></div><p class="form-note">Tekan <strong>Dah bayar</strong> bila sudah bayar — rekod belanja ditambah automatik. Tekan <strong>Belum bayar</strong> untuk batal.</p>' : '')+(due.length ? '<div class="seg bill-tabs" role="group" aria-label="Tapis bil">'+folder('all','<span class="em">📂 </span>Semua',due.length)+folder('unpaid','<span class="em">❎ </span>Belum bayar',due.length - paidCount)+folder('paid','<span class="em">✅ </span>Dah bayar',paidCount)+'</div>'
+    +'<section class="panel">'+panelHead(month === today().slice(0,7) ? 'Bil bulan ini' : 'Bil '+monthName(month),due.length ? '<span class="pill'+(paidCount === due.length ? ' paid' : '')+'">'+paidCount+'/'+due.length+' dibayar</span>' : '')+(due.length ? '<div class="progress'+(paidCount === due.length ? ' done' : '')+'" style="--c:var(--green)"><span style="width:'+Math.round(100*paidCount/due.length)+'%"></span></div><p class="form-note">Tekan <strong>Dah bayar</strong> bila sudah bayar — rekod belanja ditambah automatik. Tekan <strong>Belum bayar</strong> untuk batal.<br>🔁 Bil ialah <strong>template</strong>: isi sekali, ia keluar setiap bulan dengan status Belum bayar. Tekan '+esc(shortMonth(nextMonth(month)))+' › untuk lihat bulan depan.</p>' : '')+(due.length ? '<div class="seg bill-tabs" role="group" aria-label="Tapis bil">'+folder('all','<span class="em">📂 </span>Semua',due.length)+folder('unpaid','<span class="em">❎ </span>Belum bayar',due.length - paidCount)+folder('paid','<span class="em">✅ </span>Dah bayar',paidCount)+'</div>'
       +(shown.length ? shown.map(row => renderRow(row,true)).join('') : empty(billFilter === 'paid' ? 'check' : 'calendar',billFilter === 'paid' ? 'Belum ada bil dibayar' : 'Semua bil sudah dibayar 🎉',billFilter === 'paid' ? 'Tekan "Dah bayar" pada bil untuk pindahkan ke sini.' : 'Tiada lagi bil tertunggak bulan ini.'))
       : empty('calendar','Tiada bil bulan ini','Tambah sewa, ansuran, bil internet atau komitmen lain.'))+'</section>'
-    +(outside.length ? '<section class="panel full">'+panelHead('Komitmen di luar bulan ini')+outside.map(row => renderRow(row,false)).join('')+'</section>' : '');
+    +(outside.length ? '<section class="panel full">'+panelHead('Template lain (tiada bulan ini)')+outside.map(row => renderRow(row,false)).join('')+'</section>' : '');
 }
 
 
@@ -853,7 +859,7 @@ function editRecord(group, id, payment, loan) {
       +field('Amaun bulanan ('+sym()+')',amountInput('amount',rmInput(prior.amount ?? (loan ? Math.round(calculateLoan(loan).payment) : undefined))))
       +field('Hari bayaran',input('day',prior.day ?? 1,'type="number" min="1" max="31" required'))
       +field('Mula',input('start',prior.start ?? month,'type="month" min="1900-01" max="2199-12" required'))
-      +field('Tamat (pilihan)',input('end',prior.end,'type="month" min="1900-01" max="2199-12"'))
+      +field('Tamat (kosongkan = setiap bulan)',input('end',prior.end,'type="month" min="1900-01" max="2199-12"'))+'<p class="form-note wide">🔁 Biarkan "Tamat" kosong supaya bil ini keluar automatik setiap bulan.</p>'
       +categoryEditor('expense',prior.category ?? (loan ? 'Ansuran' : 'Bil & utiliti'))+field('Kaedah bayaran',select('method',options(methods,prior.method ?? 'Pindahan bank')));
   }
   dialogWrap(payment ? 'Rekod bayaran bil' : (existing ? 'Edit ' : 'Tambah ')+groupLabels[group],fields);
@@ -1480,6 +1486,13 @@ document.addEventListener('click',event => {
   else if (action === 'edit-balance') editBalance();
   else if (action === 'reset-balance') { const map = { ...settings.balanceAdj }; delete map[profile+'|'+month]; saveSettings({ ...settings, balanceAdj:map }); dialog.close(); render(); notify('Pelarasan baki dibuang.'); }
   else if (action === 'bill-filter') { billFilter = id; try { localStorage.setItem('duit-saya.billfilter',id); } catch {} render(); }
+  else if (action === 'month-shift') { if (/^\d{4}-\d\d$/.test(id)) { month = id; render(); scrollTo({ top:0 }); } }
+  else if (action === 'continue-bill' || action === 'continue-all') {
+    const ids = action === 'continue-all' ? records('commitments').filter(row => row.end && row.end === prevMonth(month)).map(row => row.id) : [id];
+    const rows = ids.map(x => records('commitments').find(row => row.id === x)).filter(Boolean);
+    try { persist({ ...data, commitments:data.commitments.map(row => ids.includes(row.id) && row.profile === profile ? { ...row, end:'' } : row) }); render(); notify('🔁 '+(rows.length > 1 ? rows.length+' komitmen' : rows[0]?.title)+' diteruskan setiap bulan.'); }
+    catch (error) { notify(error.message); }
+  }
   else if (action === 'records-mode') { recordsMode = id; try { localStorage.setItem('duit-saya.recmode',id); } catch {} render(); }
   else if (action === 'report-kind') { reportKind = id; render(); }
   else if (action === 'report-range') { reportRange = Number(id); render(); }

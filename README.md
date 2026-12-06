@@ -39,3 +39,6 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 
 ## v1.9.1
 - Betulkan susun atur di telefon: senario pinjaman disimpan dan rekod bertajuk panjang tidak lagi tersepit.
+
+## v1.10.0
+- Komitmen sebagai **template**: label 🔁 "setiap bulan" / "hingga <bulan>" pada setiap bil; butang ‹ bulan lepas / bulan depan › di halaman Bil; panel "Tamat bulan lepas" dengan butang **Sambung** untuk teruskan bil yang tamat.
