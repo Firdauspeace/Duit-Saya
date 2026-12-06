@@ -36,3 +36,6 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 
 ## v1.9.0
 - Komitmen bulanan: folder/tab **Semua · Belum bayar · Dah bayar** dengan bilangan bil. Pilihan tab diingat.
+
+## v1.9.1
+- Betulkan susun atur di telefon: senario pinjaman disimpan dan rekod bertajuk panjang tidak lagi tersepit.
