@@ -66,6 +66,7 @@ dialog{background:var(--card)}
 .bill-tabs{margin:12px 0 4px;display:flex;width:100%;flex-wrap:nowrap}.bill-tabs button{flex:1 1 0;min-width:0;white-space:nowrap}@media(max-width:560px){.bill-tabs button{font-size:12px;padding:6px 2px;display:grid;justify-items:center;gap:3px}.bill-tabs .count{min-width:20px;height:18px;margin:0}.bill-tabs .em{display:none}}.seg .count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#00000012;font-size:11px;margin-left:3px}
 .loan-row .row-value,.tx-row .row-value{white-space:nowrap}@media(max-width:480px){.tx-row{flex-wrap:wrap;row-gap:4px}.tx-row .row-info{flex:1 1 0;min-width:0}.tx-row .row-actions{flex-basis:100%;justify-content:flex-end;margin-top:-6px}.tx-row .icon-btn{min-width:30px;min-height:30px;padding:4px}}@media(max-width:640px){.loan-row{flex-wrap:wrap}.loan-row .row-info{flex:1 1 0;min-width:0}.loan-row .row-value{order:3;flex:1 1 auto;text-align:left;padding-left:46px}.loan-row .row-actions{order:4;flex-wrap:nowrap}.loan-row::after{content:'';order:2;flex-basis:100%}}
 .month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.month-nav strong{font-size:15px;text-align:center}.month-nav .btn{min-height:38px;padding:7px 12px}.rec{white-space:nowrap;color:var(--atext);font-weight:650}.panel.carry{margin-bottom:16px;border-color:#e8a317}
+.cat-drill>summary{list-style:none;cursor:pointer;border-radius:10px;color:var(--ink);font-weight:400;font-size:14px}.cat-drill>summary::-webkit-details-marker{display:none}.cat-drill .chev{display:inline-block;margin-left:6px;color:var(--muted);transition:transform .2s}.cat-drill[open] .chev{transform:rotate(90deg)}.cat-list{margin:8px 0 4px 40px;padding:4px 0 4px 12px;border-left:3px solid var(--c);display:grid;gap:2px}.cat-item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}.cat-item:last-of-type{border-bottom:0}.ci-date{color:var(--muted);font-weight:650;font-size:12px}.ci-title{overflow-wrap:anywhere;font-weight:650}.ci-title small{display:block;color:var(--muted);font-weight:500;font-size:12px}.cat-item strong{white-space:nowrap}.cat-list .link{justify-self:start;font-size:13px}
 .rec-seg{margin:0 0 14px}.day-group{margin:0 0 6px}.day-group+.day-group{border-top:1px dashed var(--line);padding-top:4px}.day-head{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.day-num{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--light);color:var(--atext);font-weight:800;font-size:15px}.day-name{flex:1;min-width:0;display:grid;font-weight:750;font-size:14px}.day-name small{color:var(--muted);font-size:12px;font-weight:600}.day-sum{display:grid;justify-items:end;font-size:13px;font-weight:750}.day-group .row{padding-left:4px}.day-group .row:last-child{border-bottom:0}.month-group{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--card)}.month-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:var(--light);color:var(--ink);font-size:15px}.month-group>summary::-webkit-details-marker{display:none}.month-group>summary::before{content:"›";font-size:22px;line-height:1;color:var(--atext);transition:transform .2s;margin-right:2px}.month-group[open]>summary::before{transform:rotate(90deg)}.mg-title{flex:1;min-width:0;display:grid}.mg-title small,.mg-sum small{color:var(--muted);font-size:12px;font-weight:600}.mg-sum{display:grid;justify-items:end;font-weight:750;font-size:14px;text-align:right}.mg-body{padding:0 15px}.mg-body .row:last-child{border-bottom:0}
 .seg{display:inline-flex;background:var(--track);border-radius:12px;padding:3px;gap:2px;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
@@ -151,7 +152,7 @@ const categories = {
 const methods = ['Tunai', 'Pindahan bank', 'Kad debit', 'Kad kredit', 'DuitNow QR', 'E-dompet', 'Lain-lain'];
 const loanTypes = { car: 'Kereta', motorcycle: 'Motor', home: 'Rumah' };
 const cents = value => Math.round(Number(value) * 100);
-const APP_VERSION = '1.10.0';
+const APP_VERSION = '1.11.0';
 const settingsKey = 'duit-saya.settings.v1';
 const currencies = {
   MYR:{symbol:'RM',name:'Ringgit Malaysia',flag:'🇲🇾',digits:2}, SGD:{symbol:'S$',name:'Dolar Singapura',flag:'🇸🇬',digits:2},
@@ -491,6 +492,12 @@ function transactionRow(row, controls=false, noDate=false) {
   const income = row.kind === 'income';
   return '<div class="row'+(controls ? ' tx-row' : '')+'">'+emojiBubble(catStyle(row.category, income ? '💰' : '🧾'))+'<div class="row-info"><strong>'+esc(row.title)+'</strong><small>'+esc(row.category)+(noDate ? '' : ' · '+dateLabel(row.date))+(controls ? ' · '+esc(row.method) : '')+'</small>'+ (controls && row.note ? '<small>'+esc(row.note)+'</small>' : '')+'</div><span class="row-value '+(income ? 'positive' : 'negative')+'">'+(income ? '+' : '−')+money(row.amount)+'</span>'+(controls ? '<div class="row-actions">'+ibtn('Edit transaksi','edit-transactions',row.id,'edit')+ibtn('Padam transaksi','delete-transactions',row.id,'trash')+'</div>' : '')+'</div>';
 }
+function catDrill(x, i, kind) {
+  const items = monthly().filter(r => r.kind === kind && r.category === x.name);
+  return '<details class="cat-drill" style="--i:'+i+'"><summary class="legend-cat"><span class="em-mini" style="--bg:'+x.style.bg+'" aria-hidden="true">'+esc(x.style.emoji)+'</span><span>'+esc(x.name)+' <small class="muted">'+x.pct+'% · '+items.length+' rekod</small></span><strong>'+money(x.value)+'<span class="chev" aria-hidden="true">›</span></strong><div class="mini-bar" aria-hidden="true"><span style="width:'+x.pct+'%;--c:'+x.style.tone+'"></span></div></summary>'
+    +'<div class="cat-list" style="--c:'+x.style.tone+'">'+items.map(r => '<div class="cat-item"><span class="ci-date">'+Number(r.date.slice(8))+' '+esc(shortMonth(r.date.slice(0,7)))+'</span><span class="ci-title">'+esc(r.title)+'<small>'+esc(r.method)+(r.note ? ' · '+esc(r.note) : '')+'</small></span><strong class="'+(kind === 'income' ? 'positive' : 'negative')+'">'+(kind === 'income' ? '+' : '−')+money(r.amount)+'</strong></div>').join('')
+    +'<button type="button" class="link" data-action="cat-records" data-id="'+esc(x.name)+'">Lihat di Rekod ›</button></div></details>';
+}
 function chart(summary) {
   if (!summary.expense) return empty('chart','Belum ada belanja','Pecahan kategori akan muncul selepas belanja direkodkan.');
   let from = 0;
@@ -501,7 +508,7 @@ function chart(summary) {
     return item;
   });
   return '<div class="donut" style="background:conic-gradient('+entries.map(x => x.style.tone+' '+x.from+'% '+x.end+'%').join(',')+')"><div class="donut-center"><strong>'+entries.length+'</strong>Kategori</div></div><div class="legend">'
-    +entries.map((x,i) => '<div class="legend-cat" style="--i:'+i+'"><span class="em-mini" style="--bg:'+x.style.bg+'" aria-hidden="true">'+esc(x.style.emoji)+'</span><span>'+esc(x.name)+' <small class="muted">'+x.pct+'%</small></span><strong>'+money(x.value)+'</strong><div class="mini-bar" aria-hidden="true"><span style="width:'+x.pct+'%;--c:'+x.style.tone+'"></span></div></div>').join('')+'</div>';
+    +entries.map((x,i) => catDrill(x,i,'expense')).join('')+'</div>';
 }
 const balanceAdj = () => settings.balanceAdj?.[profile+'|'+month] || 0;
 function editBalance() {
@@ -979,7 +986,7 @@ function chartWidth() {
   const pad = innerWidth <= 760 ? 15 : 21;
   return Math.max(240,Math.floor(Math.min(720,inner) - 2 * pad - 2));
 }
-const legendRows = entries => entries.map((x,i) => '<div class="legend-cat" style="--i:'+i+'"><span class="em-mini" style="--bg:'+x.style.bg+'" aria-hidden="true">'+esc(x.style.emoji)+'</span><span>'+esc(x.name)+' <small class="muted">'+x.pct+'%</small></span><strong>'+money(x.value)+'</strong><div class="mini-bar" aria-hidden="true"><span style="width:'+x.pct+'%;--c:'+x.style.tone+'"></span></div></div>').join('');
+const legendRows = entries => entries.map((x,i) => catDrill(x,i,reportKind)).join('');
 
 function pieSvg(entries, groupTotal, size = 210, anim = true) {
   const r = size / 2, rr = r / 2, circ = 2 * Math.PI * rr;
@@ -1493,6 +1500,7 @@ document.addEventListener('click',event => {
     try { persist({ ...data, commitments:data.commitments.map(row => ids.includes(row.id) && row.profile === profile ? { ...row, end:'' } : row) }); render(); notify('🔁 '+(rows.length > 1 ? rows.length+' komitmen' : rows[0]?.title)+' diteruskan setiap bulan.'); }
     catch (error) { notify(error.message); }
   }
+  else if (action === 'cat-records') { filters = { query:'', kind:'', category:id }; recordsMode = 'month'; location.hash = '#rekod'; }
   else if (action === 'records-mode') { recordsMode = id; try { localStorage.setItem('duit-saya.recmode',id); } catch {} render(); }
   else if (action === 'report-kind') { reportKind = id; render(); }
   else if (action === 'report-range') { reportRange = Number(id); render(); }

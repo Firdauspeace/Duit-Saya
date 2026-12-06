@@ -42,3 +42,6 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 
 ## v1.10.0
 - Komitmen sebagai **template**: label 🔁 "setiap bulan" / "hingga <bulan>" pada setiap bil; butang ‹ bulan lepas / bulan depan › di halaman Bil; panel "Tamat bulan lepas" dengan butang **Sambung** untuk teruskan bil yang tamat.
+
+## v1.11.0
+- **Belanja ikut kategori** (Utama & Laporan): tekan kategori untuk lihat senarai rekod di dalamnya (tarikh, butiran, kaedah, amaun) dan pautan "Lihat di Rekod".
