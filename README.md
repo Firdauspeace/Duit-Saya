@@ -45,3 +45,6 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 
 ## v1.11.0
 - **Belanja ikut kategori** (Utama & Laporan): tekan kategori untuk lihat senarai rekod di dalamnya (tarikh, butiran, kaedah, amaun) dan pautan "Lihat di Rekod".
+
+## v1.12.0
+- Butang **🏷️ Kategori** pada "Belanja ikut kategori" di Utama: tambah, edit dan padam kategori terus dari dashboard (kategori asal disembunyikan dan boleh dipapar semula).

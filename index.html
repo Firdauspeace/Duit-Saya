@@ -67,6 +67,7 @@ dialog{background:var(--card)}
 .loan-row .row-value,.tx-row .row-value{white-space:nowrap}@media(max-width:480px){.tx-row{flex-wrap:wrap;row-gap:4px}.tx-row .row-info{flex:1 1 0;min-width:0}.tx-row .row-actions{flex-basis:100%;justify-content:flex-end;margin-top:-6px}.tx-row .icon-btn{min-width:30px;min-height:30px;padding:4px}}@media(max-width:640px){.loan-row{flex-wrap:wrap}.loan-row .row-info{flex:1 1 0;min-width:0}.loan-row .row-value{order:3;flex:1 1 auto;text-align:left;padding-left:46px}.loan-row .row-actions{order:4;flex-wrap:nowrap}.loan-row::after{content:'';order:2;flex-basis:100%}}
 .month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.month-nav strong{font-size:15px;text-align:center}.month-nav .btn{min-height:38px;padding:7px 12px}.rec{white-space:nowrap;color:var(--atext);font-weight:650}.panel.carry{margin-bottom:16px;border-color:#e8a317}
 .cat-drill>summary{list-style:none;cursor:pointer;border-radius:10px;color:var(--ink);font-weight:400;font-size:14px}.cat-drill>summary::-webkit-details-marker{display:none}.cat-drill .chev{display:inline-block;margin-left:6px;color:var(--muted);transition:transform .2s}.cat-drill[open] .chev{transform:rotate(90deg)}.cat-list{margin:8px 0 4px 40px;padding:4px 0 4px 12px;border-left:3px solid var(--c);display:grid;gap:2px}.cat-item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}.cat-item:last-of-type{border-bottom:0}.ci-date{color:var(--muted);font-weight:650;font-size:12px}.ci-title{overflow-wrap:anywhere;font-weight:650}.ci-title small{display:block;color:var(--muted);font-weight:500;font-size:12px}.cat-item strong{white-space:nowrap}.cat-list .link{justify-self:start;font-size:13px}
+.cm-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 8px}.cm-top .seg{flex-wrap:nowrap}.cm-top .seg button{padding:7px 10px;font-size:13px}.cm-top .btn{padding:8px 12px}.cm-list,.cm-hidden{max-height:52dvh;overflow:auto}.cm-row.dim,.cat-row.dim{opacity:.6}.cm-hidden{margin-top:8px}.cm-hidden summary{padding:6px 0}
 .rec-seg{margin:0 0 14px}.day-group{margin:0 0 6px}.day-group+.day-group{border-top:1px dashed var(--line);padding-top:4px}.day-head{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.day-num{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--light);color:var(--atext);font-weight:800;font-size:15px}.day-name{flex:1;min-width:0;display:grid;font-weight:750;font-size:14px}.day-name small{color:var(--muted);font-size:12px;font-weight:600}.day-sum{display:grid;justify-items:end;font-size:13px;font-weight:750}.day-group .row{padding-left:4px}.day-group .row:last-child{border-bottom:0}.month-group{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--card)}.month-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:var(--light);color:var(--ink);font-size:15px}.month-group>summary::-webkit-details-marker{display:none}.month-group>summary::before{content:"›";font-size:22px;line-height:1;color:var(--atext);transition:transform .2s;margin-right:2px}.month-group[open]>summary::before{transform:rotate(90deg)}.mg-title{flex:1;min-width:0;display:grid}.mg-title small,.mg-sum small{color:var(--muted);font-size:12px;font-weight:600}.mg-sum{display:grid;justify-items:end;font-weight:750;font-size:14px;text-align:right}.mg-body{padding:0 15px}.mg-body .row:last-child{border-bottom:0}
 .seg{display:inline-flex;background:var(--track);border-radius:12px;padding:3px;gap:2px;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
@@ -152,7 +153,7 @@ const categories = {
 const methods = ['Tunai', 'Pindahan bank', 'Kad debit', 'Kad kredit', 'DuitNow QR', 'E-dompet', 'Lain-lain'];
 const loanTypes = { car: 'Kereta', motorcycle: 'Motor', home: 'Rumah' };
 const cents = value => Math.round(Number(value) * 100);
-const APP_VERSION = '1.11.0';
+const APP_VERSION = '1.12.0';
 const settingsKey = 'duit-saya.settings.v1';
 const currencies = {
   MYR:{symbol:'RM',name:'Ringgit Malaysia',flag:'🇲🇾',digits:2}, SGD:{symbol:'S$',name:'Dolar Singapura',flag:'🇸🇬',digits:2},
@@ -538,7 +539,7 @@ function overview() {
   return heading('Ringkasan bulanan',monthName(month),btn('Tambah rekod','edit-transactions',{style:'primary',symbol:'plus'}))
     +'<section class="hero"><div><div class="hero-label">Baki aliran tunai <button type="button" class="hero-edit" data-action="edit-balance" aria-label="Betulkan baki" title="Betulkan baki">'+icon('edit')+'</button></div><div class="hero-amount">'+money(result.balance + adj)+'</div><small>'+(adj ? 'Termasuk pelarasan '+(adj > 0 ? '+' : '−')+money(Math.abs(adj))+' · dikira '+money(result.balance) : 'Pendapatan ditolak belanja bulan ini')+'</small></div>'+icon('wallet')+'</section>'
     +'<div class="metrics">'+metric('Duit masuk',result.income,'income','green')+metric('Duit keluar',result.expense,'expense','red')+metric('Komitmen belum dibayar',pending,'calendar')+'</div>'+totalBudgetCard()
-    +'<div class="grid"><section class="panel">'+panelHead('Belanja ikut kategori')+chart(result)+'</section><section class="panel">'+panelHead('Rekod terkini','<a class="link" href="#rekod">Lihat semua</a>')+(tx.length ? tx.slice(0,5).map(row => transactionRow(row)).join('') : empty('list','Belum ada rekod','Mula dengan gaji, belanja harian atau bayaran bil.'))+'</section></div>'
+    +'<div class="grid"><section class="panel">'+panelHead('Belanja ikut kategori',btn('🏷️ Kategori','cat-manager',{ style:'secondary' }))+chart(result)+'</section><section class="panel">'+panelHead('Rekod terkini','<a class="link" href="#rekod">Lihat semua</a>')+(tx.length ? tx.slice(0,5).map(row => transactionRow(row)).join('') : empty('list','Belum ada rekod','Mula dengan gaji, belanja harian atau bayaran bil.'))+'</section></div>'
     +(limits.length ? '<section class="panel full">'+panelHead('Bajet bulan ini','<a class="link" href="#bajet">Lihat semua</a>')+limits.map((row,i) => budgetRow(row,new Map(result.grouped),i,false)).join('')+'</section>' : '');
 }
 function transactionsView() {
@@ -1317,6 +1318,20 @@ function deleteCategory(kind, name) {
     notify('Kategori dipadam.');
   });
 }
+let cmKind = 'expense', cmReturn = false;
+function manageCategories() {
+  const list = [...categories[cmKind].map(name => ({ name,custom:false })),...settings.categories[cmKind].map(c => ({ name:c.name,custom:true }))];
+  const shown = list.filter(c => !settings.hidden.includes(c.name)), hidden = list.filter(c => settings.hidden.includes(c.name));
+  const row = ({ name,custom },isHidden) => '<div class="row cm-row'+(isHidden ? ' dim' : '')+'">'+emojiBubble(catStyle(name,cmKind === 'income' ? '💰' : '🧾'))+'<div class="row-info"><strong>'+esc(name)+'</strong><small>'+(custom ? 'Tersuai' : 'Asal')+'</small></div><div class="row-actions">'
+    +(isHidden ? btn('Papar semula','cm-show',{ id:name }) : (custom ? ibtn('Edit kategori','cm-edit',name,'edit') : '')+ibtn('Padam kategori','cm-del',name,'trash'))+'</div></div>';
+  dialog.innerHTML = '<div id="cat-manager"><div class="panel-head"><h2 id="dialog-title">Urus kategori</h2>'+ibtn('Tutup','close','','close')+'</div>'
+    +'<div class="cm-top"><div class="seg" role="group" aria-label="Jenis kategori">'+[['expense','Belanja'],['income','Pendapatan']].map(([v,l]) => '<button type="button" aria-pressed="'+(cmKind === v)+'" data-action="cm-kind" data-id="'+v+'">'+l+'</button>').join('')+'</div>'+btn('Tambah','cm-add',{ style:'primary',symbol:'plus' })+'</div>'
+    +'<div class="cm-list">'+shown.map(c => row(c,false)).join('')+'</div>'
+    +(hidden.length ? '<details class="cm-hidden"><summary>Disembunyikan ('+hidden.length+')</summary>'+hidden.map(c => row(c,true)).join('')+'</details>' : '')
+    +'<p class="form-note">Padam kategori asal = sembunyikan (boleh papar semula). Rekod lama tidak terjejas.</p></div>';
+  if (!dialog.open) dialog.showModal();
+}
+dialog.addEventListener('close',() => { if (cmReturn && !dialog.open) { cmReturn = false; setTimeout(manageCategories,0); } });
 function toggleCategory(name) {
   const hidden = settings.hidden.includes(name);
   saveSettings({ ...settings,hidden:hidden ? settings.hidden.filter(n => n !== name) : [...settings.hidden,name] });
@@ -1501,6 +1516,20 @@ document.addEventListener('click',event => {
     catch (error) { notify(error.message); }
   }
   else if (action === 'cat-records') { filters = { query:'', kind:'', category:id }; recordsMode = 'month'; location.hash = '#rekod'; }
+  else if (action === 'cat-manager') manageCategories();
+  else if (action === 'cm-kind') { cmKind = id; manageCategories(); }
+  else if (action === 'cm-add' || action === 'cm-edit') { dialog.close(); cmReturn = true; editCategory(cmKind, action === 'cm-edit' ? id : ''); }
+  else if (action === 'cm-show') { saveSettings({ ...settings,hidden:settings.hidden.filter(n => n !== id) }); render(); manageCategories(); notify('Kategori '+id+' dipapar semula.'); }
+  else if (action === 'cm-del') {
+    const custom = settings.categories[cmKind].some(c => c.name === id);
+    const used = data.transactions.filter(t => t.profile === profile && t.kind === cmKind && t.category === id).length;
+    dialog.close(); cmReturn = true;
+    confirmAction('Padam kategori '+esc(id)+'?',(custom ? 'Kategori ini akan dibuang daripada senarai.' : 'Kategori asal ini akan disembunyikan daripada senarai pilihan (boleh papar semula).')+(used ? ' '+used+' rekod lama yang guna kategori ini tidak dipadam.' : ''),'Padam',() => {
+      if (custom) saveSettings({ ...settings,categories:{ ...settings.categories,[cmKind]:settings.categories[cmKind].filter(c => c.name !== id) } });
+      else if (!settings.hidden.includes(id)) saveSettings({ ...settings,hidden:[...settings.hidden,id] });
+      notify('Kategori '+id+' dipadam.');
+    });
+  }
   else if (action === 'records-mode') { recordsMode = id; try { localStorage.setItem('duit-saya.recmode',id); } catch {} render(); }
   else if (action === 'report-kind') { reportKind = id; render(); }
   else if (action === 'report-range') { reportRange = Number(id); render(); }
