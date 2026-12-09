@@ -48,3 +48,6 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 
 ## v1.12.0
 - Butang **🏷️ Kategori** pada "Belanja ikut kategori" di Utama: tambah, edit dan padam kategori terus dari dashboard (kategori asal disembunyikan dan boleh dipapar semula).
+
+## v1.13.0
+- Butang **📲 Pasang** di Utama: Android/Chrome terus keluar kotak install (sekali tekan). iPhone/iPad: panduan visual di skrin dengan anak panah ke butang Kongsi; jika dibuka dalam WhatsApp/Instagram, ada butang salin pautan untuk buka di Safari. Banner yang disembunyikan muncul semula selepas 14 hari.

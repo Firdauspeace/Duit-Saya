@@ -68,6 +68,13 @@ dialog{background:var(--card)}
 .month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.month-nav strong{font-size:15px;text-align:center}.month-nav .btn{min-height:38px;padding:7px 12px}.rec{white-space:nowrap;color:var(--atext);font-weight:650}.panel.carry{margin-bottom:16px;border-color:#e8a317}
 .cat-drill>summary{list-style:none;cursor:pointer;border-radius:10px;color:var(--ink);font-weight:400;font-size:14px}.cat-drill>summary::-webkit-details-marker{display:none}.cat-drill .chev{display:inline-block;margin-left:6px;color:var(--muted);transition:transform .2s}.cat-drill[open] .chev{transform:rotate(90deg)}.cat-list{margin:8px 0 4px 40px;padding:4px 0 4px 12px;border-left:3px solid var(--c);display:grid;gap:2px}.cat-item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}.cat-item:last-of-type{border-bottom:0}.ci-date{color:var(--muted);font-weight:650;font-size:12px}.ci-title{overflow-wrap:anywhere;font-weight:650}.ci-title small{display:block;color:var(--muted);font-weight:500;font-size:12px}.cat-item strong{white-space:nowrap}.cat-list .link{justify-self:start;font-size:13px}
 .cm-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 8px}.cm-top .seg{flex-wrap:nowrap}.cm-top .seg button{padding:7px 10px;font-size:13px}.cm-top .btn{padding:8px 12px}.cm-list,.cm-hidden{max-height:52dvh;overflow:auto}.cm-row.dim,.cat-row.dim{opacity:.6}.cm-hidden{margin-top:8px}.cm-hidden summary{padding:6px 0}
+.ib-icon{border-radius:12px;flex:none}
+.ios-sheet{position:fixed;inset:0;z-index:20;background:#0008;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:12px 12px calc(env(safe-area-inset-bottom) + 4px);opacity:0;transition:opacity .25s}.ios-sheet.show{opacity:1}.ios-sheet.top{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:12px}.ios-sheet.top .ios-arrow{order:-1}
+.ios-card{position:relative;width:min(100%,420px);background:var(--card);color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 12px 40px #0006;transform:translateY(20px);transition:transform .3s}.ios-sheet.show .ios-card{transform:none}.ios-x{position:absolute;top:10px;right:10px}
+.ios-head{display:flex;gap:12px;align-items:center;margin:0 34px 12px 0}.ios-head img{border-radius:13px}.ios-head strong{display:block;font-size:17px}.ios-head small{color:var(--muted);font-size:12.5px}
+.ios-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ios-steps li{display:flex;gap:10px;align-items:center;font-size:14.5px;line-height:1.5}.ios-n{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;font-size:13px}.ios-ico{display:inline-grid;place-items:center;vertical-align:middle;width:32px;height:32px;border-radius:8px;background:var(--light);color:#1a73e8;margin:0 2px}
+.ios-warn{background:var(--rtint);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}.ios-copy{width:100%}
+.ios-arrow{font-size:38px;color:#fff;text-shadow:0 2px 8px #0008;margin:10px 0 0;line-height:1}.ios-sheet.top .ios-arrow{margin:0 10% 10px 0;align-self:flex-end}@media(prefers-reduced-motion:no-preference){.ios-arrow{animation:bob 1s ease-in-out infinite}}@keyframes bob{50%{transform:translateY(8px)}}
 .rec-seg{margin:0 0 14px}.day-group{margin:0 0 6px}.day-group+.day-group{border-top:1px dashed var(--line);padding-top:4px}.day-head{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.day-num{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--light);color:var(--atext);font-weight:800;font-size:15px}.day-name{flex:1;min-width:0;display:grid;font-weight:750;font-size:14px}.day-name small{color:var(--muted);font-size:12px;font-weight:600}.day-sum{display:grid;justify-items:end;font-size:13px;font-weight:750}.day-group .row{padding-left:4px}.day-group .row:last-child{border-bottom:0}.month-group{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--card)}.month-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:var(--light);color:var(--ink);font-size:15px}.month-group>summary::-webkit-details-marker{display:none}.month-group>summary::before{content:"›";font-size:22px;line-height:1;color:var(--atext);transition:transform .2s;margin-right:2px}.month-group[open]>summary::before{transform:rotate(90deg)}.mg-title{flex:1;min-width:0;display:grid}.mg-title small,.mg-sum small{color:var(--muted);font-size:12px;font-weight:600}.mg-sum{display:grid;justify-items:end;font-weight:750;font-size:14px;text-align:right}.mg-body{padding:0 15px}.mg-body .row:last-child{border-bottom:0}
 .seg{display:inline-flex;background:var(--track);border-radius:12px;padding:3px;gap:2px;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
@@ -153,7 +160,7 @@ const categories = {
 const methods = ['Tunai', 'Pindahan bank', 'Kad debit', 'Kad kredit', 'DuitNow QR', 'E-dompet', 'Lain-lain'];
 const loanTypes = { car: 'Kereta', motorcycle: 'Motor', home: 'Rumah' };
 const cents = value => Math.round(Number(value) * 100);
-const APP_VERSION = '1.12.0';
+const APP_VERSION = '1.13.0';
 const settingsKey = 'duit-saya.settings.v1';
 const currencies = {
   MYR:{symbol:'RM',name:'Ringgit Malaysia',flag:'🇲🇾',digits:2}, SGD:{symbol:'S$',name:'Dolar Singapura',flag:'🇸🇬',digits:2},
@@ -445,9 +452,9 @@ let offlineState = location.protocol.startsWith('http') && 'serviceWorker' in na
 const offlineLabel = () => ({ ready:'✅ Sedia digunakan tanpa internet', pending:'⏳ Menyediakan mod luar talian…', none:'⚠ Mod luar talian hanya tersedia selepas dibuka dari pautan https' })[offlineState];
 function installBanner() {
   let hidden = false;
-  try { hidden = localStorage.getItem(bannerKey) === '1'; } catch {}
+  try { const v = localStorage.getItem(bannerKey); hidden = v === '1' ? false : Boolean(v && Date.now() - Number(v) < 14 * 864e5); } catch {}
   if (isStandalone() || hidden) return '';
-  return '<div class="card install-banner">'+bubble('download')+'<div class="row-info"><strong>Pasang Duit Saya di telefon</strong><small>Buka terus dari skrin utama macam app biasa, boleh guna tanpa internet.</small></div>'+btn('Pasang','install',{style:'primary'})+ibtn('Sembunyi','hide-install','','close')+'</div>';
+  return '<div class="card install-banner"><img src="icon-192.png" width="44" height="44" alt="" class="ib-icon"><div class="row-info"><strong>Pasang app Duit Saya</strong><small>'+(isIOS ? 'Tekan Pasang, kami tunjuk caranya — 2 langkah sahaja.' : 'Sekali tekan — terus ada di skrin utama, boleh guna tanpa internet.')+'</small></div>'+btn('📲 Pasang','install',{style:'primary'})+ibtn('Sembunyi','hide-install','','close')+'</div>';
 }
 function installPanel() {
   return '<section class="panel">'+panelHead('Pasang app di telefon')
@@ -455,6 +462,30 @@ function installPanel() {
     +'<p><span class="status-pill'+(offlineState === 'ready' ? ' ok' : '')+'" id="offline-status">'+offlineLabel()+'</span></p>'
     +'<p class="form-note"><strong>Penting:</strong> rekod dalam app yang dipasang disimpan berasingan daripada rekod dalam pelayar atau fail HTML lama. Untuk pindahkan rekod, tekan "Muat turun sandaran" di tempat lama, kemudian "Pulihkan sandaran" di dalam app.</p></section>';
 }
+const inAppBrowser = /FBAN|FBAV|Instagram|Line\/|WhatsApp|Telegram|TikTok|Twitter/i.test(navigator.userAgent);
+const isIPad = /iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const shareSvg = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg>';
+const addSvg = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+function iosInstallSheet() {
+  closeIosSheet();
+  const safari = !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent) && !inAppBrowser;
+  const el = document.createElement('div');
+  el.id = 'ios-sheet';
+  el.className = 'ios-sheet'+(isIPad || !safari ? ' top' : '');
+  el.setAttribute('role','dialog'); el.setAttribute('aria-label','Pasang Duit Saya di iPhone');
+  el.innerHTML = '<div class="ios-card"><button type="button" class="icon-btn ios-x" data-action="ios-close" aria-label="Tutup">'+icon('close')+'</button>'
+    +'<div class="ios-head"><img src="icon-192.png" width="52" height="52" alt=""><div><strong>Pasang Duit Saya</strong><small>Percuma · tiada App Store · boleh guna offline</small></div></div>'
+    +(inAppBrowser
+      ? '<p class="ios-warn">⚠️ Anda sedang buka dalam app lain (WhatsApp/Instagram dsb.). Salin pautan dan buka dalam <strong>Safari</strong> dahulu.</p><button type="button" class="btn primary ios-copy" data-action="ios-copy">📋 Salin pautan</button>'
+      : '<ol class="ios-steps"><li><span class="ios-n">1</span><span>Tekan butang <b class="ios-ico">'+shareSvg+'</b> <strong>Kongsi</strong> '+(isIPad || !safari ? 'di atas' : 'di bawah')+' skrin</span></li>'
+        +'<li><span class="ios-n">2</span><span>Skrol &amp; pilih <b class="ios-ico">'+addSvg+'</b> <strong>Add to Home Screen</strong></span></li>'
+        +'<li><span class="ios-n">3</span><span>Tekan <strong>Add</strong> — siap! 🎉</span></li></ol>')
+    +'</div>'+(inAppBrowser ? '' : '<div class="ios-arrow" aria-hidden="true">'+(isIPad || !safari ? '⬆' : '⬇')+'</div>');
+  document.body.append(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+}
+function closeIosSheet() { $('#ios-sheet')?.remove(); }
+document.addEventListener('click',event => { if (event.target.id === 'ios-sheet') closeIosSheet(); });
 async function showInstall() {
   if (installPrompt) {
     const promptEvent = installPrompt;
@@ -462,6 +493,7 @@ async function showInstall() {
     try { await promptEvent.prompt(); await promptEvent.userChoice; } catch {}
     return;
   }
+  if (isIOS) { iosInstallSheet(); return; }
   const steps = isIOS
     ? '<strong>iPhone / iPad (Safari)</strong><ol><li>Buka pautan ini dalam <strong>Safari</strong>.</li><li>Tekan ikon <strong>Kongsi</strong> (kotak dengan anak panah ke atas).</li><li>Pilih <strong>Add to Home Screen</strong>, kemudian <strong>Add</strong>.</li></ol>'
     : isAndroid
@@ -1505,6 +1537,8 @@ document.addEventListener('click',event => {
   const { action,id } = control.dataset;
   if (action === 'close') dialog.close();
   else if (action === 'install') showInstall();
+  else if (action === 'ios-close') closeIosSheet();
+  else if (action === 'ios-copy') { const url = location.href.split('#')[0]; (navigator.clipboard?.writeText(url) ?? Promise.reject()).then(() => notify('Pautan disalin. Buka Safari dan tampal.')).catch(() => prompt('Salin pautan ini:', url)); }
   else if (action === 'edit-balance') editBalance();
   else if (action === 'reset-balance') { const map = { ...settings.balanceAdj }; delete map[profile+'|'+month]; saveSettings({ ...settings, balanceAdj:map }); dialog.close(); render(); notify('Pelarasan baki dibuang.'); }
   else if (action === 'bill-filter') { billFilter = id; try { localStorage.setItem('duit-saya.billfilter',id); } catch {} render(); }
@@ -1547,7 +1581,7 @@ document.addEventListener('click',event => {
   else if (action === 'reminder-ics') download('Duit-Saya-peringatan.ics',buildIcs(),'text/calendar;charset=utf-8');
   else if (action === 'dismiss-reminder') { dismissedReminder = today(); render(); }
   else if (action === 'wipe') confirmAction('Padam semua rekod?','Semua transaksi, bajet, bil, senario pinjaman dan matlamat dalam kedua-dua ruang akan dipadam. Tindakan ini tidak boleh dibatalkan.','Padam semua',() => { persist(newData(),true); loanEditId = null; notify('Semua rekod dipadam.'); });
-  else if (action === 'hide-install') { try { localStorage.setItem(bannerKey,'1'); } catch {} render(); }
+  else if (action === 'hide-install') { try { localStorage.setItem(bannerKey,String(Date.now())); } catch {} render(); notify('Butang pasang disembunyikan. Boleh pasang bila-bila masa di Tetapan → Data & sandaran.'); }
   else if (action === 'deposit-goal') depositGoal(id);
   else if (action === 'remove-deposit') removeDeposit(id);
   else if (action.startsWith('edit-')) editRecord(action.slice(5),id);
@@ -1663,7 +1697,7 @@ window.addEventListener('storage',event => {
   } catch { notify('Rekod tab lain gagal dibaca.'); }
 });
 window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installPrompt = event; });
-window.addEventListener('appinstalled', () => { installPrompt = null; render(); });
+window.addEventListener('appinstalled', () => { installPrompt = null; render(); notify('✅ Duit Saya sudah dipasang di skrin utama!'); });
 if (offlineState === 'pending') {
   navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
     offlineState = 'ready';
