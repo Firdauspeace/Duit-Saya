@@ -87,3 +87,8 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 - **Bayar guna kad:** borang rekod ada pilihan "Bayar guna / masuk ke" (💵 Tunai atau mana-mana kad). Belanja guna kad menolak baki kad itu; pendapatan ke kad menambah bakinya. Edit atau padam rekod membetulkan baki kad secara automatik.
 - **Baki tunai:** bila ada kad, kad hero di Utama dikira daripada rekod tunai sahaja. Duit masuk/keluar, Laporan dan Bajet tetap mengira semua rekod.
 - Rekod yang dibayar guna kad menunjukkan 💳 nama kad di halaman Rekod.
+
+## v1.20.0
+- **💵 Duit Cash** (dulu "Baki aliran tunai"): duit di tangan, baki berjalan (tidak bermula semula setiap bulan). Tekan ✏️ untuk tetapkan jumlah sebenar.
+- **Kaedah bayaran** dalam borang rekod dan bil kini terus pilih **💵 Duit Cash** atau **💳 kad**. Duit Cash tolak/tambah duit di tangan; kad tolak/tambah baki kad itu. Tukar kaedah atau kad pada rekod lama dan baki dibetulkan terus.
+- Bil yang ditetapkan kepada kad: butang "Dah bayar" terus tolak baki kad itu.
