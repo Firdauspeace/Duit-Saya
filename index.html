@@ -75,6 +75,33 @@ dialog{background:var(--card)}
 .ios-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ios-steps li{display:flex;gap:10px;align-items:center;font-size:14.5px;line-height:1.5}.ios-n{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;font-size:13px}.ios-ico{display:inline-grid;place-items:center;vertical-align:middle;width:32px;height:32px;border-radius:8px;background:var(--light);color:#1a73e8;margin:0 2px}
 .ios-warn{background:var(--rtint);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}.ios-copy{width:100%}
 .ios-arrow{font-size:38px;color:#fff;text-shadow:0 2px 8px #0008;margin:10px 0 0;line-height:1}.ios-sheet.top .ios-arrow{margin:0 10% 10px 0;align-self:flex-end}@media(prefers-reduced-motion:no-preference){.ios-arrow{animation:bob 1s ease-in-out infinite}}@keyframes bob{50%{transform:translateY(8px)}}
+button.navlink{border:0;background:none;width:100%;font:inherit;font-weight:600;text-align:left;cursor:pointer}.nav-more{display:none!important}.fab-ring{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:-3px;border-radius:50%;background:#ffffff26}.fab-ring .ico{margin:0}
+@media(max-width:760px){.nav-extra{display:none!important}.nav-more{display:flex!important}button.navlink{text-align:center;font-size:10px}.nav-fab{color:var(--atext)!important;background:none!important;overflow:visible}.nav-fab .fab-ring{width:56px;height:56px;margin:-30px 0 0;background:linear-gradient(145deg,var(--h3,#cb3a51),var(--violet));color:#fff;border:4px solid var(--card);box-shadow:0 8px 18px #c8344f55}.nav-fab .fab-ring .ico{width:25px!important;height:25px!important}.nav-fab:active .fab-ring{transform:scale(.94)}}
+.sheet-wrap{position:fixed;inset:0;z-index:25;background:#0009;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;opacity:0;transition:opacity .2s}.sheet-wrap.show{opacity:1}
+.sheet-card{width:min(100%,480px);max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0006;transform:translateY(30px);transition:transform .25s}.sheet-wrap.show .sheet-card{transform:none}
+.sheet-grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 8px}.sheet-card .panel-head{margin-bottom:12px}
+.scan-mode{display:flex;width:100%}.scan-mode button{flex:1;padding:10px 6px;font-weight:750}.scan-note{font-size:13px;color:var(--muted);margin:10px 2px}
+.scan-src{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.src-btn{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);background:var(--light);color:var(--ink);border-radius:16px;padding:14px 4px;font-weight:700;font-size:13px}.src-btn span{font-size:26px;line-height:1}.src-btn:disabled{opacity:.35;cursor:default}.src-btn.danger{color:var(--red)}
+.scan-enh{font-size:14px;margin:4px 2px 12px}.scan-go{width:100%;min-height:50px;font-size:16px}.scan-hint{text-align:center;font-size:13px;margin:4px 0}
+.scan-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.scan-preview figure{margin:0;text-align:center}.scan-preview img{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line)}.scan-preview figcaption{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+.scan-busy{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 8px;font-weight:700;color:var(--atext)}.spinner{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--violet);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.cam{position:fixed;inset:0;z-index:30;background:#000;color:#fff}.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cam.flash{animation:flash .25s}@keyframes flash{from{filter:brightness(3)}}
+.cam-frame{position:absolute;left:9%;right:9%;top:13%;bottom:21%;border-radius:16px;box-shadow:0 0 0 9999px #0008;border:1px dashed #ffffff66}.cam-frame i{position:absolute;width:30px;height:30px;border:4px solid #4ade80}.cam-frame i:nth-child(1){top:-3px;left:-3px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}.cam-frame i:nth-child(2){top:-3px;right:-3px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}.cam-frame i:nth-child(3){bottom:-3px;left:-3px;border-right:0;border-top:0;border-radius:0 0 0 14px}.cam-frame i:nth-child(4){bottom:-3px;right:-3px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.cam-top,.cam-bottom{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}.cam-top{top:0;padding-top:calc(12px + env(safe-area-inset-top))}.cam-bottom{bottom:0;justify-content:space-around;padding-bottom:calc(22px + env(safe-area-inset-bottom))}.cam-tip{font-size:14px;font-weight:700;background:#0007;padding:6px 12px;border-radius:99px}
+.cam-ic{width:48px;height:48px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;display:inline-flex;align-items:center;justify-content:center}.cam-ic[aria-pressed=true]{background:#facc15;color:#000}.cam-shot{width:76px;height:76px;border-radius:50%;border:5px solid #fffc;background:#fff;box-shadow:inset 0 0 0 4px #000}.cam-shot:active{transform:scale(.93)}
+.rc-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.rc-row:last-child{border-bottom:0}.rc-row img{width:46px;height:60px;object-fit:cover;border-radius:8px;background:#fff;border:1px solid var(--line);flex:none}.rc-row .row-info{flex:1;min-width:0}.rc-row .row-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc-row>strong{flex:none;font-size:14px}
+.rc-badge{display:inline-block;font-size:11px;font-weight:750;padding:2px 8px;border-radius:99px;background:var(--light);color:var(--atext);margin:3px 5px 0 0}.rc-badge.ok{background:var(--gtint,#dff5e6);color:var(--green)}.rc-badge.warn{background:#fff3cd;color:#9a6700}
+.rc-folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 16px}.rc-folder{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:inherit;text-align:left;font:inherit}.rc-folder strong{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rc-folder small{color:var(--muted);font-size:12px}.rc-folder .rc-f-sum{color:var(--ink);font-weight:750;font-size:13px}.rc-f-emoji{font-size:26px;line-height:1.1;margin-bottom:6px}.rc-folder.add{border-style:dashed;background:none;cursor:pointer}
+.rc-cloud{margin-bottom:12px}.rc-cloud-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}.rc-login{display:flex;flex-wrap:wrap;gap:8px}.rc-login .btn{flex:1 1 200px}.g-logo{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#4285f4;font-weight:900;font-size:14px;border:1px solid #ddd}
+.rc-search{display:block;margin:4px 0 12px}.rc-search input{width:100%}.rc-tabs{display:flex;width:100%;margin-bottom:12px}.rc-tabs button{flex:1;white-space:nowrap}
+.rc-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}.rc-img-panel .seg{display:flex;width:100%;margin-bottom:10px}.rc-img-panel .seg button{flex:1}.rc-img-btn{display:block;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:0;overflow:hidden;cursor:zoom-in}.rc-img-btn img{display:block;width:100%;max-height:62vh;object-fit:contain}
+.rc-items>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.rc-items>div span{min-width:0;overflow-wrap:anywhere}.rc-items .rc-total{border-bottom:0;border-top:2px solid var(--line);font-weight:800;margin-top:2px}
+.rc-raw{margin-top:12px}.rc-raw summary{color:var(--atext);font-weight:700;font-size:14px}.rc-raw pre{white-space:pre-wrap;font-size:12px;max-height:300px;overflow:auto;background:var(--light);padding:10px;border-radius:10px}
+.rc-howto{margin-top:12px}.rc-howto summary{color:var(--atext);font-weight:700}.rc-howto li{margin:6px 0;font-size:14px}.rc-howto code{font-size:12px;overflow-wrap:anywhere}
+.rc-lightbox{position:fixed;inset:0;z-index:40;background:#000e;display:flex;align-items:center;justify-content:center;padding:12px}.rc-lightbox img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}.rc-lightbox .cam-ic{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.more-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px;border-radius:16px;background:var(--light);text-decoration:none;font-weight:700;font-size:13px;text-align:center;color:var(--ink)}.more-item span{font-size:28px}
+.rc-link{text-decoration:none;font-size:.9em}.rc-empty-cta{display:flex;align-items:center;gap:12px;width:100%;border:1px dashed var(--line);border-radius:14px;padding:14px;background:none;text-align:left;color:var(--ink);font:inherit}.rc-empty-cta .ico{width:28px;height:28px;color:var(--atext);flex:none}.rc-empty-cta small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.rc-recent{margin-top:16px}
+@media(max-width:760px){.rc-detail{grid-template-columns:1fr}.rc-folders{grid-template-columns:1fr 1fr}.rc-tabs button{font-size:12px;padding:7px 4px}.scan-src{gap:6px}.src-btn{font-size:12px;padding:12px 2px}}
 .rec-seg{margin:0 0 14px}.day-group{margin:0 0 6px}.day-group+.day-group{border-top:1px dashed var(--line);padding-top:4px}.day-head{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.day-num{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--light);color:var(--atext);font-weight:800;font-size:15px}.day-name{flex:1;min-width:0;display:grid;font-weight:750;font-size:14px}.day-name small{color:var(--muted);font-size:12px;font-weight:600}.day-sum{display:grid;justify-items:end;font-size:13px;font-weight:750}.day-group .row{padding-left:4px}.day-group .row:last-child{border-bottom:0}.month-group{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--card)}.month-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:var(--light);color:var(--ink);font-size:15px}.month-group>summary::-webkit-details-marker{display:none}.month-group>summary::before{content:"›";font-size:22px;line-height:1;color:var(--atext);transition:transform .2s;margin-right:2px}.month-group[open]>summary::before{transform:rotate(90deg)}.mg-title{flex:1;min-width:0;display:grid}.mg-title small,.mg-sum small{color:var(--muted);font-size:12px;font-weight:600}.mg-sum{display:grid;justify-items:end;font-weight:750;font-size:14px;text-align:right}.mg-body{padding:0 15px}.mg-body .row:last-child{border-bottom:0}
 .seg{display:inline-flex;background:var(--track);border-radius:12px;padding:3px;gap:2px;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
@@ -160,7 +187,7 @@ const categories = {
 const methods = ['Tunai', 'Pindahan bank', 'Kad debit', 'Kad kredit', 'DuitNow QR', 'E-dompet', 'Lain-lain'];
 const loanTypes = { car: 'Kereta', motorcycle: 'Motor', home: 'Rumah' };
 const cents = value => Math.round(Number(value) * 100);
-const APP_VERSION = '1.13.0';
+const APP_VERSION = '1.14.0';
 const settingsKey = 'duit-saya.settings.v1';
 const currencies = {
   MYR:{symbol:'RM',name:'Ringgit Malaysia',flag:'🇲🇾',digits:2}, SGD:{symbol:'S$',name:'Dolar Singapura',flag:'🇸🇬',digits:2},
@@ -184,6 +211,7 @@ const defaultSettings = () => ({
   currency:'MYR', theme:'auto', accent:'rose', alert:80, totalBudget:{personal:0,business:0}, autoCopyBudget:false,
   categories:{expense:[],income:[]}, hidden:[],
   reminder:{enabled:false,time:'21:00',bills:true,billDays:2,lastNotified:''},
+  receiptFolders:[{ id:'cukai', name:'Cukai & tuntutan', emoji:'🧾' }],
 });
 function sanitizeSettings(raw) {
   const base = defaultSettings();
@@ -214,6 +242,7 @@ function sanitizeSettings(raw) {
       billDays: intIn(rem.billDays,0,14,base.reminder.billDays),
       lastNotified: typeof rem.lastNotified === 'string' && /^\d{4}-\d\d-\d\d$/.test(rem.lastNotified) ? rem.lastNotified : '',
     },
+    receiptFolders: Array.isArray(r.receiptFolders) ? r.receiptFolders.filter(f => f && typeof f.id === 'string' && /^[\w-]{1,40}$/.test(f.id) && typeof f.name === 'string' && f.name.trim() && f.name.length <= 40 && typeof f.emoji === 'string' && f.emoji.length <= 16).map(f => ({ id:f.id, name:f.name.trim(), emoji:f.emoji || '📁' })).slice(0,50) : base.receiptFolders,
     balanceAdj: Object.fromEntries(Object.entries(r.balanceAdj && typeof r.balanceAdj === 'object' ? r.balanceAdj : {})
       .filter(([k,v]) => /^(personal|business)\|\d{4}-\d\d$/.test(k) && Number.isSafeInteger(v) && v !== 0 && Math.abs(v) <= 100000000000).slice(-600)),
   };
@@ -302,7 +331,7 @@ function validateData(data) {
   const amount = (x, min = 1) => Number.isSafeInteger(x) && x >= min && x <= 100000000000;
   const optional = x => typeof x === 'string' && x.length <= 1000;
   const validators = {
-    transactions: r => ['expense','income'].includes(r.kind) && validDate(r.date) && amount(r.amount) && name(r.title) && name(r.category) && methods.includes(r.method) && optional(r.note) && (r.sourceId === undefined || name(r.sourceId)),
+    transactions: r => ['expense','income'].includes(r.kind) && validDate(r.date) && amount(r.amount) && name(r.title) && name(r.category) && methods.includes(r.method) && optional(r.note) && (r.sourceId === undefined || name(r.sourceId)) && (r.receiptId === undefined || name(r.receiptId)),
     budgets: r => validDate(r.month + '-01') && name(r.category) && amount(r.amount),
     commitments: r => name(r.title) && name(r.category) && amount(r.amount) && Number.isInteger(r.day) && r.day >= 1 && r.day <= 31 && methods.includes(r.method) && validDate(r.start + '-01') && (r.end === '' || (validDate(r.end + '-01') && r.end >= r.start)),
     loans: r => Object.hasOwn(loanTypes,r.type) && name(r.title) && amount(r.price) && amount(r.deposit, 0) && r.deposit < r.price && Number.isFinite(r.rate) && r.rate >= 0 && r.rate <= 100 && Number.isInteger(r.months) && r.months >= 1 && r.months <= 480 && ['flat','effective','reducing'].includes(r.method) && (r.type !== 'home' || r.method !== 'flat'),
@@ -346,7 +375,7 @@ let recordsMode = (() => { try { return localStorage.getItem('duit-saya.recmode'
 const openMonths = new Set();
 const pages = {
   utama:['Ringkasan','Utama','home'], rekod:['Rekod transaksi','Rekod','list'], laporan:['Laporan','Laporan','report'], bajet:['Bajet & simpanan','Bajet','chart'],
-  komitmen:['Komitmen bulanan','Bil','calendar'], pinjaman:['Kalkulator pinjaman','Pinjaman','calc'], tetapan:['Tetapan','Tetapan','settings'],
+  komitmen:['Komitmen bulanan','Bil','calendar'], resit:['Resit','Resit','receipt'], pinjaman:['Kalkulator pinjaman','Pinjaman','calc'], tetapan:['Tetapan','Tetapan','settings'],
 };
 const icons = {
   home:'<path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/>',list:'<path d="M4 5h16M4 12h16M4 19h16M7 3v4m10 3v4M9 17v4"/>',
@@ -360,7 +389,7 @@ const icons = {
   edit:'<path d="m4 20 4-1L20 7l-3-3L5 16zM14 7l3 3"/>',trash:'<path d="M4 6h16m-14 0 1 14h10l1-14M9 6V3h6v3m-5 4v6m4-6v6"/>',
   check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',download:'<path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/>',
 };
-Object.assign(icons,{report:'<path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/>',chev:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m15 6-6 6 6 6"/>'});
+Object.assign(icons,{receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/>',camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.8"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',report:'<path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/>',chev:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m15 6-6 6 6 6"/>'});
 const icon = name => '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
 const esc = value => String(value ?? '').replace(/[&<>"']/g,ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const catMeta = {
@@ -504,15 +533,20 @@ async function showInstall() {
 }
 function render() {
   const active = currentPage();
-  $('#nav').innerHTML = Object.entries(pages).map(([route,[label,short,symbol]]) =>
-    '<a href="#'+route+'" class="navlink" title="'+label+'" '+(route === active ? 'aria-current="page"' : '')+'>'+icon(symbol)+'<span><span class="sr">'+label+'</span><span aria-hidden="true">'+short+'</span></span></a>').join('');
+  const link = route => { const [label,short,symbol] = pages[route]; return '<a href="#'+route+'" class="navlink'+(['bajet','pinjaman','tetapan'].includes(route) ? ' nav-extra' : '')+'" title="'+label+'" '+(route === active ? 'aria-current="page"' : '')+'>'+icon(symbol)+'<span><span class="sr">'+label+'</span><span aria-hidden="true">'+short+'</span></span></a>'; };
+  $('#nav').innerHTML = ['utama','rekod','laporan'].map(link).join('')
+    +'<button type="button" class="navlink nav-fab" data-action="rc-open" title="Imbas resit"><span class="fab-ring">'+icon('camera')+'</span><span>Imbas<span class="sr"> resit</span></span></button>'
+    +['komitmen','resit'].map(link).join('')
+    +'<button type="button" class="navlink nav-more"'+(['bajet','pinjaman','tetapan'].includes(active) ? ' aria-current="page"' : '')+' data-action="more-open" title="Lagi">'+icon('more')+'<span>Lagi</span></button>'
+    +['bajet','pinjaman','tetapan'].map(link).join('');
   $('#sideFoot').innerHTML = icon('lock')+'Rekod disimpan setempat';
   $('#breadcrumb').textContent = pages[active][0]+(active === 'tetapan' && currentSub() ? ' › '+settingsPages[currentSub()][0] : '');
   $('#month').value = month;
   $('#profile').value = profile;
   $('#month').closest('label').hidden = !['utama','rekod','laporan','bajet','komitmen'].includes(active) || (active === 'rekod' && recordsMode === 'group');
-  const views = { utama:overview, rekod:transactionsView, laporan:reportView, bajet:budgetView, komitmen:commitmentsView, pinjaman:loansView, tetapan:settingsView };
-  page.innerHTML = (active === 'utama' ? installBanner()+reminderBanner() : '')+(failedStorage ? '<p class="form-message" role="alert">Storan pelayar tidak dapat dibaca. Semak tetapan pelayar sebelum merekod.</p>' : '')+views[active]();
+  const views = { utama:overview, rekod:transactionsView, laporan:reportView, bajet:budgetView, komitmen:commitmentsView, resit:receiptView, pinjaman:loansView, tetapan:settingsView };
+  page.innerHTML = (active === 'utama' ? installBanner()+reminderBanner() : '')+(failedStorage ? '<p class="form-message" role="alert">Storan pelayar tidak dapat dibaca. Semak tetapan pelayar sebelum merekod.</p>' : '')+views[active]()+(active === 'utama' ? recentReceiptsPanel() : '');
+  if (active === 'resit') afterReceiptRender();
   if (active === 'rekod') renderTransactions();
   if (active === 'pinjaman') updateLoan();
   if (active === 'bajet') playGoalAnimation();
@@ -523,7 +557,7 @@ function metric(label, amount, symbol, color='') {
 }
 function transactionRow(row, controls=false, noDate=false) {
   const income = row.kind === 'income';
-  return '<div class="row'+(controls ? ' tx-row' : '')+'">'+emojiBubble(catStyle(row.category, income ? '💰' : '🧾'))+'<div class="row-info"><strong>'+esc(row.title)+'</strong><small>'+esc(row.category)+(noDate ? '' : ' · '+dateLabel(row.date))+(controls ? ' · '+esc(row.method) : '')+'</small>'+ (controls && row.note ? '<small>'+esc(row.note)+'</small>' : '')+'</div><span class="row-value '+(income ? 'positive' : 'negative')+'">'+(income ? '+' : '−')+money(row.amount)+'</span>'+(controls ? '<div class="row-actions">'+ibtn('Edit transaksi','edit-transactions',row.id,'edit')+ibtn('Padam transaksi','delete-transactions',row.id,'trash')+'</div>' : '')+'</div>';
+  return '<div class="row'+(controls ? ' tx-row' : '')+'">'+emojiBubble(catStyle(row.category, income ? '💰' : '🧾'))+'<div class="row-info"><strong>'+esc(row.title)+(row.receiptId ? ' <a class="rc-link" href="#resit/r-'+esc(row.receiptId)+'" title="Lihat resit" aria-label="Lihat resit">🧾</a>' : '')+'</strong><small>'+esc(row.category)+(noDate ? '' : ' · '+dateLabel(row.date))+(controls ? ' · '+esc(row.method) : '')+'</small>'+ (controls && row.note ? '<small>'+esc(row.note)+'</small>' : '')+'</div><span class="row-value '+(income ? 'positive' : 'negative')+'">'+(income ? '+' : '−')+money(row.amount)+'</span>'+(controls ? '<div class="row-actions">'+ibtn('Edit transaksi','edit-transactions',row.id,'edit')+ibtn('Padam transaksi','delete-transactions',row.id,'trash')+'</div>' : '')+'</div>';
 }
 function catDrill(x, i, kind) {
   const items = monthly().filter(r => r.kind === kind && r.category === x.name);
@@ -938,6 +972,7 @@ function editRecord(group, id, payment, loan) {
           if (records('transactions').some(item => item.id !== row.id && item.kind === 'expense' && item.sourceId === sourceId && item.date.slice(0,7) === row.date.slice(0,7))) throw Error('Bayaran bil untuk bulan ini sudah direkodkan.');
           row.sourceId = sourceId;
         }
+        if (prior.receiptId) row.receiptId = prior.receiptId;
       } else if (group === 'budgets') Object.assign(row,{ category,month:values.get('month') });
       else if (group === 'goals') { Object.assign(row,{ title,saved:cents(values.get('saved')),deadline:values.get('deadline') || '',history:prior.history ?? [] }); goalAnim = { id: row.id, fromSaved: prior.saved ?? 0 }; }
       else Object.assign(row,{ title,category,day:Number(values.get('day')),start:values.get('start'),end:values.get('end'),method:values.get('method') });
@@ -1180,7 +1215,7 @@ let dismissedReminder = '';
 const settingsPages = {
   bajet:['Bajet','🎯','#ffe3ea','#e8607a'], 'mata-wang':['Mata wang','💱','#e4f7ea','#2fa866'], tema:['Tema','🎨','#eee5ff','#8c5de0'],
   kategori:['Kategori','🏷️','#fff0d9','#f08c2e'], pdf:['Eksport PDF','📄','#e3f0ff','#3b82e0'], peringatan:['Peringatan','🔔','#fff6cc','#e0b020'],
-  data:['Data & sandaran','💾','#e0f7f4','#1fa59a'], tentang:['Tentang','ℹ️','#efeae5','#8a7f78'],
+  imbas:['Imbas resit','📷','#ffe3ea','#c8344f'], data:['Data & sandaran','💾','#e0f7f4','#1fa59a'], tentang:['Tentang','ℹ️','#efeae5','#8a7f78'],
 };
 const currentSub = () => { const sub = location.hash.slice(1).split('/')[1]; return Object.hasOwn(settingsPages,sub) ? sub : ''; };
 const profileName = () => profile === 'personal' ? 'Peribadi' : 'Bisnes';
@@ -1193,11 +1228,13 @@ function settingsSubtitle(id) {
     kategori: categoriesFor('expense').length+' belanja · '+categoriesFor('income').length+' pendapatan',
     pdf: 'Simpan laporan sebagai PDF',
     peringatan: r.enabled ? 'Harian pukul '+r.time+(r.bills ? ' · bil aktif' : '') : (r.bills ? 'Peringatan bil aktif' : 'Tidak aktif'),
+    imbas: (scanPrefs.mode === 'ai' ? 'Imbas AI' : 'Imbas asas')+' · '+(visionKey() ? 'kunci Cloud Vision ✓' : 'kunci belum ditetapkan')+' · '+receiptList.length+' resit',
     data: 'Sandaran, CSV & pasang app',
     tentang: 'Duit Saya v'+APP_VERSION,
   })[id];
 }
 const sectionViews = {
+  imbas: title => scanSettingsView(title),
   bajet: title => heading(title,'Tetapkan had belanja bulanan dan bila amaran muncul.')
     +'<div class="stack settings-panel"><form class="panel" id="budget-settings">'+panelHead('Had keseluruhan · '+profileName())
     +'<div class="form-grid">'+field('Had belanja sebulan ('+sym()+')',input('total',rmInput(settings.totalBudget[profile] || null),'type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" placeholder="Kosongkan jika tiada had"'),true)
@@ -1685,6 +1722,667 @@ function enterAnimation() {
   clearTimeout(enterTimer);
   enterTimer = setTimeout(() => page.classList.remove('enter'),1000);
 }
+
+/* ================= RESIT: imbas, OCR, simpan, folder ================= */
+const rcDB = (() => {
+  let dbp = null;
+  const open = () => dbp ??= new Promise((resolve, reject) => {
+    if (!('indexedDB' in globalThis)) return reject(Error('IndexedDB tiada'));
+    const req = indexedDB.open('duit-saya-resit', 1);
+    req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath:'id' }); if (!db.objectStoreNames.contains('blobs')) db.createObjectStore('blobs'); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  const tx = async (store, mode, fn) => { const db = await open(); return new Promise((resolve, reject) => { const t = db.transaction(store, mode); const out = fn(t.objectStore(store)); t.oncomplete = () => resolve(out?.result ?? out); t.onerror = () => reject(t.error); t.onabort = () => reject(t.error || Error('Storan penuh')); }); };
+  return {
+    all: () => tx('meta','readonly', s => s.getAll()),
+    put: meta => tx('meta','readwrite', s => s.put(meta)),
+    del: async id => { await tx('meta','readwrite', s => s.delete(id)); await tx('blobs','readwrite', s => { s.delete(id+':o'); s.delete(id+':e'); }); },
+    putBlob: (k, blob) => tx('blobs','readwrite', s => s.put(blob, k)),
+    getBlob: k => tx('blobs','readonly', s => s.get(k)),
+  };
+})();
+let receiptList = [];
+let receiptsReady = false;
+let receiptStoreError = false;
+async function loadReceipts() {
+  try { receiptList = (await rcDB.all()).filter(r => r && typeof r.id === 'string'); }
+  catch { receiptStoreError = true; }
+  receiptsReady = true;
+  if (currentPage() === 'resit' || currentPage() === 'rekod') render();
+}
+const myReceipts = () => receiptList.filter(r => r.profile === profile).sort((a,b) => (b.date+b.createdAt).localeCompare(a.date+a.createdAt));
+const receiptById = id => receiptList.find(r => r.id === id);
+const visionKeyName = 'duit-saya.vision-key';
+const visionKey = () => { try { return localStorage.getItem(visionKeyName) || ''; } catch { return ''; } };
+const scanPrefs = (() => { try { return { mode:'ai', enhance:true, ...JSON.parse(localStorage.getItem('duit-saya.scan') || '{}') }; } catch { return { mode:'ai', enhance:true }; } })();
+const saveScanPrefs = () => { try { localStorage.setItem('duit-saya.scan', JSON.stringify(scanPrefs)); } catch {} };
+let rcTab = (() => { try { return localStorage.getItem('duit-saya.rctab') || 'bulan'; } catch { return 'bulan'; } })();
+let rcQuery = '';
+let rcShow = 'e';
+let scanStage = null;   // { orig, gray, bin: canvas, source }
+let scanBusy = '';
+
+/* ---------- load scripts on demand ---------- */
+const loadedScripts = {};
+const loadScript = src => loadedScripts[src] ??= new Promise((resolve, reject) => {
+  const s = document.createElement('script'); s.src = src; s.async = true; s.crossOrigin = 'anonymous';
+  s.onload = resolve; s.onerror = () => { delete loadedScripts[src]; reject(Error('Gagal memuat turun komponen. Semak sambungan internet.')); };
+  document.head.append(s);
+});
+
+/* ---------- image helpers ---------- */
+const newCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+function fitCanvas(src, sw, sh, sx=0, sy=0, cw=sw, ch=sh, max=1800) {
+  const scale = Math.min(1, max / Math.max(cw, ch));
+  const c = newCanvas(cw * scale, ch * scale);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height);
+  g.drawImage(src, sx, sy, cw, ch, 0, 0, c.width, c.height);
+  return c;
+}
+async function fileToCanvas(file) {
+  if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) return pdfToCanvas(file);
+  if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic|gif|bmp)$/i.test(file.name)) throw Error('Fail ini bukan gambar atau PDF.');
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => { const i = new Image(); i.onload = () => resolve(i); i.onerror = () => reject(Error('Gambar tidak dapat dibuka. Cuba format JPG atau PNG.')); i.src = url; });
+    return fitCanvas(img, img.naturalWidth, img.naturalHeight);
+  } finally { URL.revokeObjectURL(url); }
+}
+async function pdfToCanvas(file) {
+  scanBusy = 'Membuka PDF…'; renderScanSheet();
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  const lib = globalThis.pdfjsLib;
+  lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const pg = await pdf.getPage(1);
+  const base = pg.getViewport({ scale:1 });
+  const vp = pg.getViewport({ scale: Math.min(3, 1800 / Math.max(base.width, base.height)) });
+  const c = newCanvas(vp.width, vp.height);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height);
+  await pg.render({ canvasContext:g, viewport:vp }).promise;
+  return c;
+}
+/* Faded receipt enhancement: contrast stretch + Bradley adaptive threshold */
+function enhanceReceipt(orig) {
+  const w = orig.width, h = orig.height;
+  const px = orig.getContext('2d').getImageData(0,0,w,h).data;
+  const gray = new Uint8ClampedArray(w*h);
+  const hist = new Uint32Array(256);
+  for (let i = 0, j = 0; i < gray.length; i++, j += 4) { const v = (px[j]*0.299 + px[j+1]*0.587 + px[j+2]*0.114) | 0; gray[i] = v; hist[v]++; }
+  const pct = p => { let acc = 0, lim = gray.length * p; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= lim) return v; } return 255; };
+  const lo = pct(0.01), hi = Math.max(lo + 20, pct(0.95));
+  for (let i = 0; i < gray.length; i++) gray[i] = Math.max(0, Math.min(255, (gray[i] - lo) * 255 / (hi - lo)));
+  const integral = new Float64Array((w+1)*(h+1));
+  for (let y = 1; y <= h; y++) { let row = 0; for (let x = 1; x <= w; x++) { row += gray[(y-1)*w + x-1]; integral[y*(w+1)+x] = integral[(y-1)*(w+1)+x] + row; } }
+  const s = Math.max(16, Math.round(Math.max(w,h) / 24)) >> 1, t = 0.13;
+  const soft = new ImageData(w,h), bin = new ImageData(w,h);
+  for (let y = 0; y < h; y++) {
+    const y1 = Math.max(0, y-s), y2 = Math.min(h, y+s+1);
+    for (let x = 0; x < w; x++) {
+      const x1 = Math.max(0, x-s), x2 = Math.min(w, x+s+1);
+      const sum = integral[y2*(w+1)+x2] - integral[y1*(w+1)+x2] - integral[y2*(w+1)+x1] + integral[y1*(w+1)+x1];
+      const i = y*w + x, v = gray[i], mean = sum / ((x2-x1)*(y2-y1));
+      const ink = v < mean * (1 - t) && v < 235;
+      const b = ink ? Math.min(60, v * 0.4) : 255;
+      const k = i*4;
+      bin.data[k] = bin.data[k+1] = bin.data[k+2] = b; bin.data[k+3] = 255;
+      const sv = ink ? Math.min(v, mean * 0.55) : Math.min(255, v + (255 - v) * 0.5);
+      soft.data[k] = soft.data[k+1] = soft.data[k+2] = sv; soft.data[k+3] = 255;
+    }
+  }
+  const softC = newCanvas(w,h); softC.getContext('2d').putImageData(soft,0,0);
+  const binC = newCanvas(w,h); binC.getContext('2d').putImageData(bin,0,0);
+  return { soft:softC, bin:binC };
+}
+const canvasBlob = (c, type='image/jpeg', q=0.85) => new Promise(resolve => c.toBlob(b => resolve(b), type, q));
+const thumbOf = c => fitCanvas(c, c.width, c.height, 0, 0, c.width, c.height, 180).toDataURL('image/jpeg', 0.7);
+
+/* ---------- OCR engines ---------- */
+async function ocrVision(canvas) {
+  const k = visionKey();
+  if (!k) throw Error('Kunci Cloud Vision belum ditetapkan. Pergi ke Tetapan → Imbas resit.');
+  const content = canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
+  let res;
+  try {
+    res = await fetch('https://vision.googleapis.com/v1/images:annotate?key='+encodeURIComponent(k), { method:'POST', headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ requests:[{ image:{ content }, features:[{ type:'DOCUMENT_TEXT_DETECTION' }], imageContext:{ languageHints:['ms','en'] } }] }) });
+  } catch { throw Error('Tiada sambungan internet. Cuba Imbas asas atau cuba lagi.'); }
+  const json = await res.json().catch(() => ({}));
+  const err = json.error || json.responses?.[0]?.error;
+  if (!res.ok || err) {
+    const msg = err?.message || 'HTTP '+res.status;
+    if (/API key not valid|API_KEY_INVALID/i.test(msg)) throw Error('Kunci Cloud Vision tidak sah. Semak semula di Tetapan → Imbas resit.');
+    if (/billing/i.test(msg)) throw Error('Cloud Vision perlukan billing diaktifkan dalam projek Google Cloud anda.');
+    if (/referer|referrer|blocked/i.test(msg)) throw Error('Kunci disekat untuk laman ini. Tambah laman app dalam sekatan kunci (HTTP referrer).');
+    if (/disabled|has not been used/i.test(msg)) throw Error('Cloud Vision API belum diaktifkan dalam projek Google Cloud anda.');
+    throw Error('Cloud Vision: '+msg);
+  }
+  const full = json.responses?.[0]?.fullTextAnnotation;
+  if (!full?.text) return { text:'', confidence:0 };
+  const pages = full.pages || [];
+  const confs = pages.flatMap(p => (p.blocks || []).map(b => b.confidence).filter(Number.isFinite));
+  return { text: visionRows(full) || full.text, confidence: confs.length ? Math.round(100 * confs.reduce((a,b) => a+b, 0) / confs.length) : 90 };
+}
+/* Rebuild receipt rows from word boxes (Vision reads columns separately) */
+function visionRows(full) {
+  const words = [];
+  for (const p of full.pages || []) for (const b of p.blocks || []) for (const para of b.paragraphs || []) for (const wd of para.words || []) {
+    const v = wd.boundingBox?.vertices || [];
+    if (v.length < 4) continue;
+    const ys = v.map(q => q.y || 0), xs = v.map(q => q.x || 0);
+    const text = (wd.symbols || []).map(s => s.text + (['SPACE','SURE_SPACE','EOL_SURE_SPACE','LINE_BREAK'].includes(s.property?.detectedBreak?.type) ? ' ' : '')).join('').trim();
+    if (text) words.push({ text, x:Math.min(...xs), y:(Math.min(...ys)+Math.max(...ys))/2, h:Math.max(...ys)-Math.min(...ys) });
+  }
+  if (!words.length) return '';
+  const mh = words.map(w => w.h).sort((a,b) => a-b)[words.length >> 1] || 10;
+  words.sort((a,b) => a.y - b.y);
+  const rows = [];
+  for (const w of words) { const r = rows.at(-1); if (r && Math.abs(w.y - r.y) < mh * 0.6) { r.items.push(w); r.y = (r.y * (r.items.length-1) + w.y) / r.items.length; } else rows.push({ y:w.y, items:[w] }); }
+  return rows.map(r => r.items.sort((a,b) => a.x - b.x).map(w => w.text).join(' ')).join('\n');
+}
+let tessWorker = null;
+async function ocrTesseract(canvas) {
+  scanBusy = 'Memuat turun enjin imbas (kali pertama sahaja)…'; renderScanSheet();
+  await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  tessWorker ??= await globalThis.Tesseract.createWorker('eng', 1, { logger: m => { if (m.status === 'recognizing text') { scanBusy = 'Membaca resit… '+Math.round(m.progress*100)+'%'; renderScanSheet(); } } });
+  scanBusy = 'Membaca resit…'; renderScanSheet();
+  const { data:d } = await tessWorker.recognize(canvas);
+  return { text:d.text || '', confidence: Math.round(d.confidence || 0) };
+}
+
+/* ---------- parse receipt text ---------- */
+const rcAmountRe = /(?:RM|MYR)?\s*(\d{1,3}(?:,\d{3})+\.\d{2}|\d+\.\d{2}|\d+,\d{2})(?![\d%])/gi;
+const amountsIn = line => [...line.matchAll(rcAmountRe)].map(m => Math.round(parseFloat(m[1].includes('.') ? m[1].replace(/,/g,'') : m[1].replace(',','.')) * 100)).filter(v => v > 0 && v < 100000000);
+const rcMonths = { jan:1, feb:2, mac:3, mar:3, apr:4, mei:5, may:5, jun:6, jul:7, ogo:8, aug:8, sep:9, okt:10, oct:10, nov:11, dis:12, dec:12 };
+function parseReceiptDate(text) {
+  const found = [];
+  const push = (idx, y, m, d) => { y = +y; m = +m; d = +d; if (y < 100) y += 2000; if (m > 12 && d <= 12) [m, d] = [d, m]; const iso = y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'); if (validDate(iso) && y >= 2000 && iso <= addDays(today(), 1)) found.push({ idx, iso }); };
+  for (const m of text.matchAll(/\b(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})\b/g)) push(m.index, m[1], m[2], m[3]);
+  for (const m of text.matchAll(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4}|\d{2})\b/g)) push(m.index, m[3], m[2], m[1]);
+  for (const m of text.matchAll(/\b(\d{1,2})[\s\-]*(jan|feb|mac|mar|apr|mei|may|jun|jul|ogo|aug|sep|okt|oct|nov|dis|dec)[a-z]*[\s\-,]*(\d{4}|\d{2})\b/gi)) push(m.index, m[3], rcMonths[m[2].toLowerCase()], m[1]);
+  found.sort((a,b) => a.idx - b.idx);
+  return found[0]?.iso || '';
+}
+function addDays(iso, n) { const d = new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+const rcSkip = /sub\s*-?\s*total|total\s*(qty|quantity|items?|disc|discount|savings?|sst|gst|tax|cukai)|^\W*(sst|gst|tax|cukai|service|caj|rounding|round|pembundaran|discount|diskaun|disc|change|baki|cash|tunai|tendered|bayaran\s*tunai|card|kad|visa|master)|change|tendered|\bbaki\b|kembalian/i;
+const rcMeta = /^(tel|fax|phone|telefon|no|gst|sst|reg|co\.?\s*no|invoice|inv|receipt|resit|tax|cashier|juruwang|kaunter|counter|date|tarikh|time|masa|terima kasih|thank you|thanks|member|ahli|pos|trans|transaction|bill|table|meja|order)\b|^(www\.|http)/i;
+function guessCategory(text) {
+  const t = text.toLowerCase();
+  const rules = [
+    ['Belanja harian', /7-?\s?eleven|family\s?mart|kk\s?super\s?mart|kk\s?mart|mynews|cvs\b/],
+    ['Pengangkutan', /petronas|shell|petron|caltex|bhpetrol|\bbhp\b|ron\s?9[57]|diesel|grab(?!pay)|\btoll?\b|parking|letak kereta|touch\s?'?n\s?go reload|\blrt\b|\bmrt\b|\bktm\b|rapid kl/],
+    ['Barang dapur', /mydin|tesco|lotus'?s|giant|aeon big|econsave|speedmart|jaya grocer|village grocer|mercato|hero market|\bnsk\b|grocer|supermarket|pasar raya|runcit|hypermarket/],
+    ['Makanan', /restoran|restaurant|cafe|café|kopitiam|mamak|nasi|\bmee\b|food|bakery|kfc|mcdonald|\bmcd\b|pizza|burger|starbucks|tealive|zus coffee|chagee|marrybrown|sushi|domino|subway|texas chicken|secret recipe|kopi|bistro|dine in|take ?away|bungkus/],
+    ['Kesihatan', /farmasi|pharmacy|guardian|caring|klinik|clinic|hospital|ubat|medical|dental|pergigian/],
+    ['Bil & utiliti', /\btnb\b|tenaga nasional|air selangor|syabas|indah water|unifi|maxis|celcom|\bdigi\b|u\s?mobile|astro|yes 4g/],
+    ['Hiburan', /\bgsc\b|\btgv\b|\bmbo\b|cinema|wayang|bowling|karaoke|netflix|spotify/],
+    ['Membeli-belah', /uniqlo|h&m|zara|padini|shopee|lazada|mr\.?\s?diy|daiso|ikea|nike|adidas|\bbata\b|popular|\bmph\b|watsons|parkson|aeon/],
+  ];
+  const cats = categoriesFor('expense');
+  const hit = rules.find(([name, re]) => cats.includes(name) && re.test(t));
+  return hit ? hit[0] : cats.includes('Lain-lain') ? 'Lain-lain' : cats[0];
+}
+function guessMethod(text) {
+  const t = text.toLowerCase();
+  if (/duitnow|qr\s?pay/.test(t)) return 'DuitNow QR';
+  if (/touch\s?'?n\s?go|\btng\b|e-?wallet|grabpay|boost|shopee\s?pay|bigpay|\bmae\b/.test(t)) return 'E-dompet';
+  if (/debit|mydebit/.test(t)) return 'Kad debit';
+  if (/credit|kredit|visa|master\s?card|mastercard|amex/.test(t)) return 'Kad kredit';
+  return 'Tunai';
+}
+function parseReceipt(raw) {
+  const lines = String(raw || '').split(/\r?\n/).map(l => l.replace(/\s+/g,' ').trim()).filter(Boolean);
+  let merchant = '';
+  let mIdx = -1;
+  for (let i = 0; i < Math.min(lines.length, 8); i++) {
+    const l = lines[i];
+    if ((l.match(/[a-z]/gi) || []).length < 3 || rcMeta.test(l) || /@|\d{6,}|\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}/.test(l) || amountsIn(l).length) continue;
+    merchant = l.replace(/\(?\b\d{4,}[-\s]?[a-z]?\)?/gi,'').replace(/[*#=_~]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+    if (merchant.length >= 3) { mIdx = i; break; }
+  }
+  const weight = l => /grand\s*total|jumlah\s*besar|net+\s*total|total\s*due|amount\s*due|jumlah\s*(bayaran|keseluruhan|perlu)|total\s*amount|total\s*\(?(rm|myr)|total\s*incl|total\s*payable|nett\b/i.test(l) ? 3 : /\btotal\b|\bjumlah\b|\bamount\b|to\s*pay|\bbayar\b/i.test(l) ? 2 : 0;
+  let best = null;
+  lines.forEach((l, i) => {
+    const w = weight(l);
+    if (!w || rcSkip.test(l)) return;
+    let vals = amountsIn(l);
+    if (!vals.length && lines[i+1] && !weight(lines[i+1])) vals = amountsIn(lines[i+1]);
+    if (!vals.length) return;
+    const v = vals.at(-1);
+    if (!best || w > best.w || (w === best.w && v > best.v)) best = { w, v, i };
+  });
+  let total = best?.v || 0;
+  if (!total) {
+    const vals = lines.filter(l => !rcSkip.test(l)).flatMap(amountsIn);
+    total = vals.length ? Math.max(...vals) : 0;
+  }
+  const end = best ? best.i : lines.length;
+  const items = [];
+  for (let i = mIdx + 1; i < end && items.length < 40; i++) {
+    const l = lines[i];
+    if (rcSkip.test(l) || rcMeta.test(l) || weight(l) || /\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}|\d{1,2}:\d{2}/.test(l)) continue;
+    const vals = amountsIn(l);
+    if (!vals.length) continue;
+    let name = l.replace(rcAmountRe,' ').replace(/^\s*\d{6,}\s*/,'').replace(/^\s*\d+\s*[x×@]\s*/i,'').replace(/\s*[x×@]\s*\d*\s*$/i,'').replace(/\b(rm|myr)\b/gi,'').replace(/\s+[xX×]?\d+\s*$/,'').replace(/[*#=_~:]+/g,' ').replace(/\s+/g,' ').trim();
+    if ((name.match(/[a-z]/gi) || []).length < 2) continue;
+    items.push({ name:name.slice(0,60), amount:vals.at(-1) });
+  }
+  const date = parseReceiptDate(lines.join('\n'));
+  const blob = lines.join('\n');
+  return { merchant, total, date, items, category:guessCategory(merchant+'\n'+blob), method:guessMethod(blob) };
+}
+
+/* ---------- scan sheet ---------- */
+function openScanSheet() {
+  let el = $('#scan-sheet');
+  if (!el) { el = document.createElement('div'); el.id = 'scan-sheet'; el.className = 'sheet-wrap'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-labelledby','scan-title'); document.body.append(el); }
+  renderScanSheet();
+  requestAnimationFrame(() => el.classList.add('show'));
+}
+function closeScanSheet() {
+  const el = $('#scan-sheet');
+  if (!el || scanBusy) return;
+  el.classList.remove('show');
+  setTimeout(() => el.remove(), 220);
+}
+function renderScanSheet() {
+  const el = $('#scan-sheet');
+  if (!el) return;
+  const ai = scanPrefs.mode === 'ai';
+  const hasKey = Boolean(visionKey());
+  const src = [['rc-camera','📷','Kamera'],['rc-gallery','🖼️','Galeri'],['rc-pdf','📄','PDF'],['rc-discard','🗑️','Buang']];
+  el.innerHTML = '<div class="sheet-card"><div class="sheet-grab" aria-hidden="true"></div><div class="panel-head"><h2 id="scan-title">📷 Imbas resit</h2>'+(scanBusy ? '' : ibtn('Tutup','rc-close','','close'))+'</div>'
+    +'<div class="seg scan-mode" role="group" aria-label="Jenis imbasan"><button type="button" data-action="rc-mode" data-id="ai" aria-pressed="'+ai+'"'+(scanBusy ? ' disabled' : '')+'>✨ Imbas AI</button><button type="button" data-action="rc-mode" data-id="asas" aria-pressed="'+!ai+'"'+(scanBusy ? ' disabled' : '')+'>🔤 Imbas asas</button></div>'
+    +'<p class="scan-note">'+(ai ? (hasKey ? '✅ Cloud Vision OCR · paling tepat, boleh baca resit pudar.' : '⚠ Kunci Cloud Vision belum ditetapkan. <button type="button" class="link" data-action="rc-settings">Tetapkan sekarang</button> atau guna Imbas asas.') : '📱 Dibaca dalam telefon · percuma · perlu internet kali pertama untuk muat turun enjin (~5 MB).')+'</p>'
+    +(scanStage ? '<div class="scan-preview"><figure><img src="'+scanStage.origUrl+'" alt="Resit asal"><figcaption>Asal</figcaption></figure><figure><img src="'+scanStage.binUrl+'" alt="Resit dijana semula"><figcaption>✨ Dijana</figcaption></figure></div>' : '')
+    +(scanBusy ? '<div class="scan-busy" role="status"><span class="spinner" aria-hidden="true"></span>'+esc(scanBusy)+'</div>'
+      : '<div class="scan-src">'+src.map(([a,e,l]) => '<button type="button" class="src-btn'+(a === 'rc-discard' ? ' danger' : '')+'" data-action="'+a+'"'+(a === 'rc-discard' && !scanStage ? ' disabled' : '')+'><span aria-hidden="true">'+e+'</span>'+l+'</button>').join('')+'</div>'
+        +'<label class="check scan-enh"><input type="checkbox" id="rc-enhance"'+(scanPrefs.enhance ? ' checked' : '')+'>Tingkatkan resit pudar sebelum dibaca</label>'
+        +(scanStage ? '<button type="button" class="btn primary scan-go" data-action="rc-run">'+(ai ? '✨ Imbas AI' : '🔤 Imbas asas')+' &amp; simpan</button>' : '<p class="muted scan-hint">Pilih Kamera, Galeri atau PDF untuk mula.</p>'))
+    +'</div>';
+}
+function pickFile(accept, capture) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = accept; if (capture) inp.setAttribute('capture','environment');
+  inp.className = 'sr'; inp.id = 'rc-file';
+  inp.addEventListener('change', () => { const f = inp.files?.[0]; inp.remove(); if (f) stageFile(f); });
+  document.body.append(inp);
+  inp.click();
+}
+async function stageFile(file) {
+  if (!$('#scan-sheet')) openScanSheet();
+  if (file.size > 25 * 1024 * 1024) return notify('Fail terlalu besar (had 25 MB).');
+  scanBusy = 'Menyediakan gambar…'; renderScanSheet();
+  try { await stageCanvas(await fileToCanvas(file), file.type === 'application/pdf' ? 'pdf' : 'galeri'); }
+  catch (e) { scanBusy = ''; renderScanSheet(); notify(e.message || 'Gagal membuka fail.'); }
+}
+async function stageCanvas(canvas, source) {
+  scanBusy = 'Menjana resit yang lebih jelas…'; renderScanSheet();
+  await new Promise(r => setTimeout(r, 30));
+  const { soft, bin } = enhanceReceipt(canvas);
+  discardStage(false);
+  scanStage = { orig:canvas, soft, bin, source, origUrl:canvas.toDataURL('image/jpeg',0.6), binUrl:bin.toDataURL('image/png') };
+  scanBusy = ''; renderScanSheet();
+}
+function discardStage(rerender = true) { scanStage = null; if (rerender) renderScanSheet(); }
+async function runScan() {
+  if (!scanStage || scanBusy) return;
+  const ai = scanPrefs.mode === 'ai';
+  if (ai && !visionKey()) return notify('Tetapkan kunci Cloud Vision dahulu, atau pilih Imbas asas.');
+  const st = scanStage;
+  try {
+    scanBusy = ai ? 'Menghantar ke Cloud Vision…' : 'Menyediakan imbasan…'; renderScanSheet();
+    const input = ai ? (scanPrefs.enhance ? st.soft : st.orig) : (scanPrefs.enhance ? st.bin : st.orig);
+    let out = ai ? await ocrVision(input) : await ocrTesseract(input);
+    if (!ai && scanPrefs.enhance && out.text.replace(/\W/g,'').length < 15) out = await ocrTesseract(st.orig);
+    scanBusy = 'Menyimpan resit…'; renderScanSheet();
+    const id = await saveScannedReceipt(st, out, ai ? 'ai' : 'asas');
+    scanBusy = ''; scanStage = null;
+    closeScanSheet();
+    location.hash = 'resit/r-'+id;
+    if (currentPage() === 'resit') render();
+  } catch (e) {
+    scanBusy = ''; renderScanSheet();
+    notify(e.message || 'Imbasan gagal. Cuba lagi.');
+  }
+}
+async function saveScannedReceipt(st, out, mode) {
+  const p = parseReceipt(out.text);
+  const id = uid();
+  const meta = { id, profile, createdAt:new Date().toISOString(), date:p.date || today(), merchant:p.merchant || 'Resit', total:p.total, category:p.category, method:p.method,
+    items:p.items, text:out.text.slice(0,20000), folder:'', txId:'', mode, confidence:out.confidence, thumb:thumbOf(st.orig), note:'' };
+  await rcDB.putBlob(id+':o', await canvasBlob(st.orig,'image/jpeg',0.85));
+  await rcDB.putBlob(id+':e', await canvasBlob(st.bin,'image/png'));
+  if (meta.total > 0) meta.txId = linkTransaction(meta);
+  await rcDB.put(meta);
+  receiptList = [...receiptList.filter(r => r.id !== id), meta];
+  notify(meta.total > 0 ? '✅ Resit disimpan · '+money(meta.total)+' ditambah ke Rekod.' : '🧾 Resit disimpan. Jumlah tidak dijumpai — sila isi jumlah.');
+  return id;
+}
+function linkTransaction(meta) {
+  const existing = meta.txId && data.transactions.find(t => t.id === meta.txId);
+  if (!meta.total) { if (existing) remove('transactions', existing.id); return ''; }
+  const row = { ...(existing || {}), id: existing?.id || uid(), profile:meta.profile, kind:'expense', title:meta.merchant.slice(0,100) || 'Resit', amount:meta.total,
+    category:meta.category, date:meta.date, method:meta.method, note:('Resit'+(meta.items.length ? ' · '+meta.items.length+' item' : '')+(meta.note ? ' · '+meta.note : '')).slice(0,1000), receiptId:meta.id };
+  upsert('transactions', row);
+  return row.id;
+}
+
+/* ---------- camera ---------- */
+let camStream = null;
+async function openCamera() {
+  if (!navigator.mediaDevices?.getUserMedia) return pickFile('image/*', true);
+  let el = document.createElement('div');
+  el.id = 'cam'; el.className = 'cam'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Kamera resit');
+  el.innerHTML = '<video playsinline muted autoplay></video><div class="cam-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
+    +'<div class="cam-top"><button type="button" class="cam-ic" data-action="rc-cam-close" aria-label="Tutup kamera">✕</button><span class="cam-tip">Letak resit dalam bingkai</span><button type="button" class="cam-ic" data-action="rc-torch" aria-label="Lampu kilat" hidden>⚡</button></div>'
+    +'<div class="cam-bottom"><button type="button" class="cam-ic" data-action="rc-cam-gallery" aria-label="Galeri">🖼️</button><button type="button" class="cam-shot" data-action="rc-shoot" aria-label="Ambil gambar"></button><button type="button" class="cam-ic" data-action="rc-cam-pdf" aria-label="PDF">📄</button></div>';
+  document.body.append(el);
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:'environment' }, width:{ ideal:1920 }, height:{ ideal:1080 } }, audio:false });
+    const v = el.querySelector('video'); v.srcObject = camStream; await v.play().catch(() => {});
+    const track = camStream.getVideoTracks()[0];
+    if (track?.getCapabilities?.().torch) el.querySelector('[data-action="rc-torch"]').hidden = false;
+  } catch {
+    closeCamera();
+    notify('Kamera tidak dapat dibuka. Menggunakan kamera telefon.');
+    pickFile('image/*', true);
+  }
+}
+function closeCamera() { camStream?.getTracks().forEach(t => t.stop()); camStream = null; $('#cam')?.remove(); }
+async function shootCamera() {
+  const el = $('#cam'); const v = el?.querySelector('video');
+  if (!v || !v.videoWidth) return;
+  const W = v.clientWidth, H = v.clientHeight, vw = v.videoWidth, vh = v.videoHeight;
+  const scale = Math.max(W / vw, H / vh), ox = (W - vw*scale) / 2, oy = (H - vh*scale) / 2;
+  const fr = el.querySelector('.cam-frame').getBoundingClientRect(), vr = v.getBoundingClientRect();
+  let sx = (fr.left - vr.left - ox) / scale, sy = (fr.top - vr.top - oy) / scale, sw = fr.width / scale, sh = fr.height / scale;
+  sx = Math.max(0, sx); sy = Math.max(0, sy); sw = Math.min(vw - sx, sw); sh = Math.min(vh - sy, sh);
+  const c = fitCanvas(v, vw, vh, sx, sy, sw, sh);
+  el.classList.add('flash');
+  closeCamera();
+  if (!$('#scan-sheet')) openScanSheet();
+  await stageCanvas(c, 'kamera');
+}
+async function toggleTorch(btnEl) {
+  const track = camStream?.getVideoTracks()[0];
+  if (!track) return;
+  const on = btnEl.getAttribute('aria-pressed') !== 'true';
+  try { await track.applyConstraints({ advanced:[{ torch:on }] }); btnEl.setAttribute('aria-pressed', on); } catch {}
+}
+
+/* ---------- views ---------- */
+const rcFolderKey = r => ({ bulan: 'm-'+r.date.slice(0,7), kategori: 'c-'+r.category });
+function rcCard(r) {
+  const tx = r.txId && data.transactions.some(t => t.id === r.txId);
+  return '<a class="rc-row" href="#resit/r-'+esc(r.id)+'"><img src="'+esc(r.thumb || '')+'" alt="" width="46" height="60" loading="lazy"><div class="row-info"><strong>'+esc(r.merchant)+'</strong><small>'+dateLabel(r.date)+' · '+esc(r.category)+(r.items.length ? ' · '+r.items.length+' item' : '')+'</small><small><span class="rc-badge">'+(r.mode === 'ai' ? '✨ AI' : '🔤 Asas')+'</span>'+(tx ? '<span class="rc-badge ok">✓ Disimpan</span>' : r.total ? '' : '<span class="rc-badge warn">Isi jumlah</span>')+'</small></div><strong class="negative">'+(r.total ? '−'+money(r.total) : '—')+'</strong></a>';
+}
+function receiptView() {
+  const sub = location.hash.slice(1).split('/')[1] || '';
+  if (sub.startsWith('r-')) return receiptDetail(decodeURIComponent(sub.slice(2)));
+  const list = myReceipts();
+  const loginCard = '<section class="panel rc-cloud"><div class="rc-cloud-top"><span class="em-bubble" style="--bg:var(--light)" aria-hidden="true">☁️</span><div class="row-info"><strong>Simpan resit di cloud</strong><small>Log masuk untuk sandaran automatik & buka di telefon lain.</small></div></div><div class="rc-login"><button type="button" class="btn secondary" data-action="rc-login" data-id="google"><span class="g-logo" aria-hidden="true">G</span>Log masuk dengan Google</button><button type="button" class="btn secondary" data-action="rc-login" data-id="email">✉️ Log masuk dengan emel</button></div><p class="form-note">🔒 Sekarang resit disimpan dalam telefon ini sahaja.</p></section>';
+  const head = heading('Resit','Semua resit yang diimbas, disusun dalam folder.', '<button type="button" class="btn primary" data-action="rc-open">'+icon('camera')+'Imbas</button>');
+  if (!receiptsReady) return head+'<p class="muted">Memuatkan resit…</p>';
+  if (receiptStoreError) return head+'<p class="form-message" role="alert">Storan resit tidak dapat dibuka pada pelayar ini (mungkin mod peribadi). Resit tidak dapat disimpan.</p>';
+  if (sub) {
+    const [kind, ...rest] = sub.split('-'); const val = decodeURIComponent(rest.join('-'));
+    const items = list.filter(r => kind === 'm' ? r.date.startsWith(val) : kind === 'c' ? r.category === val : kind === 'u' ? r.folder === val : false);
+    const f = kind === 'u' && settings.receiptFolders.find(x => x.id === val);
+    const title = kind === 'm' ? monthName(val) : kind === 'c' ? catStyle(val).emoji+' '+val : f ? f.emoji+' '+f.name : 'Folder';
+    const sum = items.reduce((a,r) => a + r.total, 0);
+    return '<a class="back-link" href="#resit">'+icon('back')+'Resit</a>'+heading(esc(title), items.length+' resit · '+money(sum), f ? '<div class="row-actions">'+ibtn('Namakan semula','rc-folder-edit',f.id,'edit')+ibtn('Padam folder','rc-folder-del',f.id,'trash')+'</div>' : '')
+      +'<section class="panel">'+(items.length ? items.map(rcCard).join('') : empty('wallet','Folder kosong', kind === 'u' ? 'Buka resit dan pilih folder ini untuk simpan di sini.' : 'Tiada resit di sini.'))+'</section>';
+  }
+  const q = rcQuery.trim().toLowerCase();
+  const tabs = '<div class="seg rc-tabs" role="group" aria-label="Susun folder">'+[['bulan','📅 Bulan'],['kategori','🏷️ Kategori'],['folder','📁 Folder saya']].map(([k,l]) => '<button type="button" data-action="rc-tab" data-id="'+k+'" aria-pressed="'+(rcTab === k)+'">'+l+'</button>').join('')+'</div>';
+  let body;
+  if (q) {
+    const hits = list.filter(r => (r.merchant+' '+r.category+' '+r.items.map(i => i.name).join(' ')+' '+r.note).toLowerCase().includes(q));
+    body = '<section class="panel">'+panelHead(hits.length+' hasil carian')+(hits.length ? hits.map(rcCard).join('') : empty('list','Tiada padanan','Cuba nama kedai atau item lain.'))+'</section>';
+  } else if (!list.length) {
+    body = '<section class="panel">'+empty('wallet','Belum ada resit','Tekan butang kamera untuk imbas resit pertama anda. AI akan baca jumlah dan simpan terus ke Rekod.', btn('Imbas resit','rc-open',{ style:'primary', symbol:'camera' }))+'</section>';
+  } else {
+    let folders;
+    if (rcTab === 'folder') {
+      folders = settings.receiptFolders.map(f => { const its = list.filter(r => r.folder === f.id); return { href:'u-'+encodeURIComponent(f.id), emoji:f.emoji, name:f.name, count:its.length, sum:its.reduce((a,r) => a + r.total, 0) }; });
+    } else {
+      const map = new Map();
+      for (const r of list) { const k = rcTab === 'bulan' ? r.date.slice(0,7) : r.category; const e = map.get(k) || { count:0, sum:0 }; e.count++; e.sum += r.total; map.set(k, e); }
+      folders = [...map.entries()].sort((a,b) => rcTab === 'bulan' ? b[0].localeCompare(a[0]) : b[1].sum - a[1].sum)
+        .map(([k,e]) => ({ href:(rcTab === 'bulan' ? 'm-' : 'c-')+encodeURIComponent(k), emoji: rcTab === 'bulan' ? '📁' : catStyle(k).emoji, name: rcTab === 'bulan' ? monthName(k) : k, ...e }));
+    }
+    body = '<div class="rc-folders">'+folders.map(f => '<a class="rc-folder" href="#resit/'+f.href+'"><span class="rc-f-emoji" aria-hidden="true">'+esc(f.emoji)+'</span><strong>'+esc(f.name)+'</strong><small>'+f.count+' resit</small><small class="rc-f-sum">'+money(f.sum)+'</small></a>').join('')
+      +(rcTab === 'folder' ? '<button type="button" class="rc-folder add" data-action="rc-folder-new"><span class="rc-f-emoji" aria-hidden="true">＋</span><strong>Folder baru</strong><small>Cth: Cukai, Kerja</small></button>' : '')+'</div>'
+      +'<section class="panel">'+panelHead('Resit terkini')+list.slice(0,6).map(rcCard).join('')+'</section>';
+  }
+  return head+loginCard+'<label class="rc-search"><span class="sr">Cari resit</span><input id="rc-search" type="search" placeholder="🔍 Cari kedai atau item…" value="'+esc(rcQuery)+'"></label>'+(q ? '' : tabs)+body;
+}
+function receiptDetail(id) {
+  const r = receiptById(id);
+  const back = '<a class="back-link" href="#resit">'+icon('back')+'Resit</a>';
+  if (!receiptsReady) return back+'<p class="muted">Memuatkan resit…</p>';
+  if (!r) return back+empty('wallet','Resit tidak dijumpai','Resit ini mungkin telah dipadam.');
+  const tx = r.txId && data.transactions.find(t => t.id === r.txId);
+  const folderOpts = option('','— Tiada folder —',r.folder)+settings.receiptFolders.map(f => option(f.id,f.emoji+' '+f.name,r.folder)).join('');
+  const cats = categoriesFor('expense'); if (!cats.includes(r.category)) cats.push(r.category);
+  return back+heading(esc(r.merchant), dateLabel(r.date)+' · '+(r.mode === 'ai' ? '✨ Imbas AI' : '🔤 Imbas asas')+(r.confidence ? ' · ketepatan '+r.confidence+'%' : ''))
+    +'<div class="rc-detail"><section class="panel rc-img-panel"><div class="seg" role="group" aria-label="Gambar resit"><button type="button" data-action="rc-show" data-id="e" aria-pressed="'+(rcShow === 'e')+'">✨ Dijana</button><button type="button" data-action="rc-show" data-id="o" aria-pressed="'+(rcShow === 'o')+'">📷 Asal</button></div>'
+    +'<button type="button" class="rc-img-btn" data-action="rc-zoom" aria-label="Besarkan gambar resit"><img id="rc-img" alt="Gambar resit '+esc(r.merchant)+'" src="'+esc(r.thumb || '')+'"></button>'
+    +'<div class="actions">'+btn('Muat turun','rc-download',{ id:r.id, symbol:'download' })+'</div></section>'
+    +'<div class="stack"><form class="panel" id="rc-form" data-id="'+esc(r.id)+'">'+panelHead('Butiran perbelanjaan', tx ? '<span class="rc-badge ok">✓ Disimpan ke Rekod</span>' : r.total ? '<span class="rc-badge warn">Belum dalam Rekod</span>' : '<span class="rc-badge warn">Isi jumlah</span>')
+    +'<div class="form-grid">'+field('Kedai',input('merchant',r.merchant,'maxlength="100" required'),true)
+    +field('Tarikh',input('date',r.date,'type="date" min="2000-01-01" max="2199-12-31" required'))
+    +field('Jumlah ('+sym()+')',input('total',r.total ? rmInput(r.total) : '','type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" placeholder="0.00"'))
+    +field('Kategori',select('category',catOptions(cats,r.category)))
+    +field('Kaedah bayaran',select('method',options(methods,r.method)))
+    +field('Folder',select('folder',folderOpts),true)
+    +field('Nota',input('note',r.note,'maxlength="200" placeholder="Pilihan"'),true)+'</div>'
+    +'<p class="form-message" role="alert" id="rc-error"></p><div class="actions"><button type="button" class="btn danger" data-action="rc-delete" data-id="'+esc(r.id)+'">'+icon('trash')+'Buang</button><button type="submit" class="btn primary">'+icon('check')+'Simpan</button></div></form>'
+    +'<section class="panel">'+panelHead('Item ('+r.items.length+')')+(r.items.length ? '<div class="rc-items">'+r.items.map(i => '<div><span>'+esc(i.name)+'</span><strong>'+money(i.amount)+'</strong></div>').join('')+'<div class="rc-total"><span>Jumlah</span><strong>'+money(r.total)+'</strong></div></div>' : '<p class="muted">Tiada senarai item dikesan.</p>')
+    +'<details class="rc-raw"><summary>Teks dibaca (OCR)</summary><pre>'+esc(r.text || '(kosong)')+'</pre></details></section></div></div>';
+}
+async function afterReceiptRender() {
+  const img = $('#rc-img');
+  if (img) {
+    const id = $('#rc-form')?.dataset.id;
+    const blob = await rcDB.getBlob(id+':'+rcShow).catch(() => null) || await rcDB.getBlob(id+':o').catch(() => null);
+    if (blob && $('#rc-img') === img) { if (img.dataset.url) URL.revokeObjectURL(img.dataset.url); img.dataset.url = URL.createObjectURL(blob); img.src = img.dataset.url; }
+  }
+}
+function rcLightbox() {
+  const src = $('#rc-img')?.src;
+  if (!src) return;
+  const el = document.createElement('div'); el.className = 'rc-lightbox'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Gambar resit');
+  el.innerHTML = '<img src="'+src+'" alt="Gambar resit"><button type="button" class="cam-ic" aria-label="Tutup">✕</button>';
+  el.addEventListener('click', () => el.remove());
+  document.body.append(el);
+}
+async function saveReceiptForm(form) {
+  const r = receiptById(form.dataset.id);
+  if (!r) return;
+  const v = new FormData(form);
+  const total = v.get('total') ? cents(v.get('total')) : 0;
+  const next = { ...r, merchant:v.get('merchant').trim() || 'Resit', date:v.get('date'), total:Number.isSafeInteger(total) && total > 0 ? total : 0, category:v.get('category'), method:v.get('method'), folder:v.get('folder'), note:v.get('note').trim() };
+  try {
+    if (!validDate(next.date)) throw Error('Tarikh tidak sah.');
+    next.txId = linkTransaction(next);
+    await rcDB.put(next);
+    receiptList = receiptList.map(x => x.id === r.id ? next : x);
+    render();
+    notify(next.txId ? '✅ Disimpan · Rekod belanja dikemas kini.' : '💾 Resit disimpan.');
+  } catch (e) { const box = $('#rc-error'); if (box) box.textContent = e.message; }
+}
+async function deleteReceipt(id) {
+  const r = receiptById(id);
+  if (!r) return;
+  const tx = r.txId && data.transactions.find(t => t.id === r.txId);
+  confirmAction('Buang resit?', 'Gambar dan butiran resit '+esc(r.merchant)+' akan dipadam'+(tx ? ', termasuk rekod belanja '+money(tx.amount)+' yang berkaitan' : '')+'.', 'Buang', () => {
+    if (tx) remove('transactions', tx.id);
+    receiptList = receiptList.filter(x => x.id !== id);
+    rcDB.del(id).catch(() => {});
+    location.hash = 'resit';
+    notify('🗑️ Resit dibuang.');
+  });
+}
+function editFolder(id) {
+  const f = settings.receiptFolders.find(x => x.id === id);
+  dialogWrap(f ? 'Namakan semula folder' : 'Folder resit baru', field('Nama folder',input('name',f?.name || '','maxlength="40" required placeholder="Cth: Cukai & tuntutan"'),true)+field('Ikon (emoji)',input('emoji',f?.emoji || '📁','maxlength="8" required'),true), 'folder-form', 'Simpan');
+  $('#folder-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = new FormData(e.target); const name = v.get('name').trim(); const emoji = v.get('emoji').trim() || '📁';
+    if (!name) return;
+    if (settings.receiptFolders.some(x => x.id !== id && x.name.toLowerCase() === name.toLowerCase())) { $('#dialog-error').textContent = 'Nama folder sudah ada.'; return; }
+    const list = f ? settings.receiptFolders.map(x => x.id === id ? { ...x, name, emoji } : x) : [...settings.receiptFolders, { id:uid().slice(0,12), name, emoji }];
+    saveSettings({ ...settings, receiptFolders:list });
+    dialog.close(); render(); notify(f ? 'Folder dikemas kini.' : '📁 Folder '+name+' dibuat.');
+  });
+}
+function deleteFolder(id) {
+  const f = settings.receiptFolders.find(x => x.id === id);
+  if (!f) return;
+  const n = receiptList.filter(r => r.folder === id).length;
+  confirmAction('Padam folder?', 'Folder '+esc(f.name)+' akan dipadam.'+(n ? ' '+n+' resit di dalamnya tidak dipadam, cuma dikeluarkan dari folder.' : ''), 'Padam', () => {
+    saveSettings({ ...settings, receiptFolders:settings.receiptFolders.filter(x => x.id !== id) });
+    for (const r of receiptList.filter(x => x.folder === id)) { r.folder = ''; rcDB.put(r).catch(() => {}); }
+    location.hash = 'resit';
+  });
+}
+function loginInfo(kind) {
+  dialogWrap(kind === 'google' ? 'Log masuk dengan Google' : 'Log masuk dengan emel',
+    '<div class="wide"><p>☁️ Segerak cloud sedang disediakan dan akan diaktifkan dalam kemas kini akan datang.</p><p class="muted">Bila aktif, semua resit dan folder anda akan dimuat naik ke akaun '+(kind === 'google' ? 'Google' : 'emel')+' anda secara automatik, dan boleh dibuka di telefon lain.</p><p class="muted">Buat masa ini resit disimpan dengan selamat dalam telefon ini. Anda boleh muat turun sandaran resit di Tetapan → Imbas resit.</p></div>', 'login-form', 'Faham');
+  $('#login-form').addEventListener('submit', e => { e.preventDefault(); dialog.close(); });
+}
+
+/* ---------- settings: imbas ---------- */
+function scanSettingsView(title) {
+  const k = visionKey();
+  return heading(title,'OCR Cloud Vision, imbasan dalam telefon dan sandaran resit.')
+    +'<div class="stack settings-panel"><section class="panel">'+panelHead('Jenis imbasan lalai')+'<div class="seg" role="group" aria-label="Jenis imbasan lalai"><button type="button" data-action="rc-mode" data-id="ai" aria-pressed="'+(scanPrefs.mode === 'ai')+'">✨ Imbas AI</button><button type="button" data-action="rc-mode" data-id="asas" aria-pressed="'+(scanPrefs.mode !== 'ai')+'">🔤 Imbas asas</button></div>'
+    +'<p class="form-note"><strong>Imbas AI</strong> guna Google Cloud Vision: paling tepat dan boleh baca resit pudar. <strong>Imbas asas</strong> dibaca dalam telefon (Tesseract), percuma tetapi kurang tepat.</p></section>'
+    +'<form class="panel" id="rc-key-form">'+panelHead('Kunci Cloud Vision', k ? '<span class="rc-badge ok">✓ Ditetapkan</span>' : '<span class="rc-badge warn">Belum ditetapkan</span>')
+    +'<div class="form-grid">'+field('API key',input('key','', 'type="password" autocomplete="off" spellcheck="false" placeholder="'+(k ? '••••••••'+esc(k.slice(-4)) : 'AIza…')+'"'),true)+'</div>'
+    +'<p class="form-message" role="alert" id="rc-key-msg"></p><div class="actions">'+(k ? btn('Buang kunci','rc-key-clear',{ style:'danger' })+btn('Uji kunci','rc-key-test') : '')+'<button type="submit" class="btn primary">Simpan kunci</button></div>'
+    +'<details class="rc-howto"><summary>Cara dapatkan kunci (5 minit)</summary><ol><li>Buka <strong>console.cloud.google.com</strong> dan cipta projek.</li><li>Aktifkan <strong>Cloud Vision API</strong> dan billing (kira-kira 1,000 imbasan pertama sebulan percuma).</li><li>Pergi ke <strong>APIs &amp; Services → Credentials → Create credentials → API key</strong>.</li><li>Sekat kunci: <strong>Application restrictions → Websites</strong>, tambah <code>'+esc(location.origin)+'/*</code>. <strong>API restrictions</strong> → pilih Cloud Vision API sahaja.</li><li>Salin kunci dan tampal di atas.</li></ol><p class="form-note">🔒 Kunci disimpan dalam telefon ini sahaja dan tidak dimasukkan dalam fail sandaran. Gambar resit dihantar ke Google untuk dibaca bila guna Imbas AI.</p></details></form>'
+    +'<section class="panel">'+panelHead('Sandaran resit')+'<p>'+receiptList.length+' resit disimpan dalam telefon ini.</p><div class="actions">'+btn('Muat turun sandaran resit','rc-export',{ symbol:'download' })+btn('Pulihkan sandaran resit','rc-import')+'</div><p class="form-note">Fail sandaran resit mengandungi gambar, jadi saiznya lebih besar. Simpan di Google Drive atau emel kepada diri sendiri.</p></section></div>';
+}
+const blobToDataUrl = blob => new Promise(resolve => { if (!blob) return resolve(''); const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.onerror = () => resolve(''); fr.readAsDataURL(blob); });
+async function exportReceipts() {
+  if (!receiptList.length) return notify('Tiada resit untuk dimuat turun.');
+  notify('Menyediakan sandaran resit…');
+  const out = [];
+  for (const r of receiptList) out.push({ ...r, imgO: await blobToDataUrl(await rcDB.getBlob(r.id+':o').catch(() => null)), imgE: await blobToDataUrl(await rcDB.getBlob(r.id+':e').catch(() => null)) });
+  download('Duit-Saya-resit-'+today()+'.json', JSON.stringify({ format:'duit-saya-resit', version:1, folders:settings.receiptFolders, receipts:out }), 'application/json');
+}
+function importReceipts() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json'; inp.className = 'sr';
+  inp.addEventListener('change', async () => {
+    const f = inp.files?.[0]; inp.remove(); if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      if (j?.format !== 'duit-saya-resit' || !Array.isArray(j.receipts)) throw Error();
+      let n = 0;
+      for (const x of j.receipts) {
+        if (!x || typeof x.id !== 'string' || !validDate(x.date) || !['personal','business'].includes(x.profile)) continue;
+        const { imgO, imgE, ...meta } = x;
+        meta.items = Array.isArray(meta.items) ? meta.items.filter(i => i && typeof i.name === 'string' && Number.isSafeInteger(i.amount)).slice(0,60) : [];
+        meta.total = Number.isSafeInteger(meta.total) && meta.total >= 0 ? meta.total : 0;
+        for (const k of ['merchant','category','method','text','folder','txId','mode','thumb','note','createdAt']) meta[k] = typeof meta[k] === 'string' ? meta[k] : '';
+        if (meta.thumb && !meta.thumb.startsWith('data:image/')) meta.thumb = '';
+        if (meta.txId && !data.transactions.some(t => t.id === meta.txId)) meta.txId = '';
+        for (const [k, url] of [['o', imgO], ['e', imgE]]) if (typeof url === 'string' && url.startsWith('data:image/')) await rcDB.putBlob(meta.id+':'+k, await (await fetch(url)).blob());
+        await rcDB.put(meta); n++;
+      }
+      if (Array.isArray(j.folders)) { const have = new Set(settings.receiptFolders.map(x => x.id)); saveSettings({ ...settings, receiptFolders:[...settings.receiptFolders, ...j.folders.filter(x => x && !have.has(x.id))] }); }
+      receiptList = await rcDB.all();
+      render(); notify('✅ '+n+' resit dipulihkan.');
+    } catch { notify('Fail sandaran resit tidak sah.'); }
+  });
+  document.body.append(inp); inp.click();
+}
+async function testVisionKey() {
+  const box = $('#rc-key-msg'); if (box) box.textContent = 'Menguji…';
+  const c = newCanvas(240, 60); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,240,60); g.fillStyle = '#000'; g.font = 'bold 28px sans-serif'; g.fillText('TOTAL 12.50', 10, 40);
+  try { const out = await ocrVision(c); if (box) box.textContent = out.text ? '✅ Kunci berfungsi. Cloud Vision membaca: "'+out.text.replace(/\s+/g,' ').trim()+'"' : '✅ Kunci berfungsi.'; }
+  catch (e) { if (box) box.textContent = '⚠ '+e.message; }
+}
+
+/* ---------- more sheet (mobile) ---------- */
+function openMoreSheet() {
+  const el = document.createElement('div'); el.id = 'more-sheet'; el.className = 'sheet-wrap'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Lagi');
+  el.innerHTML = '<div class="sheet-card"><div class="sheet-grab" aria-hidden="true"></div><div class="panel-head"><h2>Lagi</h2>'+ibtn('Tutup','more-close','','close')+'</div><div class="more-grid">'
+    +[['bajet','🎯','Bajet & simpanan'],['pinjaman','🧮','Kalkulator pinjaman'],['tetapan','⚙️','Tetapan']].map(([r,e,l]) => '<a href="#'+r+'" class="more-item" data-action="more-close"><span aria-hidden="true">'+e+'</span>'+l+'</a>').join('')+'</div></div>';
+  document.body.append(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+}
+function closeMoreSheet() { const el = $('#more-sheet'); if (!el) return; el.classList.remove('show'); setTimeout(() => el.remove(), 200); }
+
+document.addEventListener('click', event => {
+  if (event.target.classList?.contains('sheet-wrap')) { if (event.target.id === 'scan-sheet') closeScanSheet(); else closeMoreSheet(); return; }
+  const control = event.target.closest('[data-action]');
+  if (!control) return;
+  const { action, id } = control.dataset;
+  if (action === 'rc-open') { if (!receiptStoreError) openScanSheet(); else notify('Storan resit tidak tersedia pada pelayar ini.'); }
+  else if (action === 'rc-close') closeScanSheet();
+  else if (action === 'rc-mode') { scanPrefs.mode = id; saveScanPrefs(); renderScanSheet(); if (currentPage() === 'tetapan') render(); }
+  else if (action === 'rc-camera') openCamera();
+  else if (action === 'rc-gallery') pickFile('image/*');
+  else if (action === 'rc-pdf') pickFile('application/pdf,.pdf');
+  else if (action === 'rc-discard') { discardStage(); notify('Gambar dibuang.'); }
+  else if (action === 'rc-run') runScan();
+  else if (action === 'rc-settings') { scanBusy = ''; closeScanSheet(); location.hash = 'tetapan/imbas'; }
+  else if (action === 'rc-cam-close') closeCamera();
+  else if (action === 'rc-cam-gallery') { closeCamera(); pickFile('image/*'); }
+  else if (action === 'rc-cam-pdf') { closeCamera(); pickFile('application/pdf,.pdf'); }
+  else if (action === 'rc-shoot') shootCamera();
+  else if (action === 'rc-torch') toggleTorch(control);
+  else if (action === 'rc-tab') { rcTab = id; try { localStorage.setItem('duit-saya.rctab', id); } catch {} render(); }
+  else if (action === 'rc-show') { rcShow = id; render(); }
+  else if (action === 'rc-zoom') rcLightbox();
+  else if (action === 'rc-download') { const r = receiptById(id); rcDB.getBlob(id+':'+rcShow).then(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'Resit-'+(r?.merchant || 'resit').replace(/[^\w\-]+/g,'-').slice(0,30)+'-'+(r?.date || today())+(rcShow === 'e' ? '.png' : '.jpg'); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }); }
+  else if (action === 'rc-delete') deleteReceipt(id);
+  else if (action === 'rc-folder-new') editFolder('');
+  else if (action === 'rc-folder-edit') editFolder(id);
+  else if (action === 'rc-folder-del') deleteFolder(id);
+  else if (action === 'rc-login') loginInfo(id);
+  else if (action === 'rc-key-clear') confirmAction('Buang kunci Cloud Vision?','Imbas AI tidak akan berfungsi sehingga kunci baru ditetapkan.','Buang',() => { try { localStorage.removeItem(visionKeyName); } catch {} });
+  else if (action === 'rc-key-test') testVisionKey();
+  else if (action === 'rc-export') exportReceipts();
+  else if (action === 'rc-import') importReceipts();
+  else if (action === 'more-open') openMoreSheet();
+  else if (action === 'more-close') closeMoreSheet();
+});
+document.addEventListener('change', event => { if (event.target.id === 'rc-enhance') { scanPrefs.enhance = event.target.checked; saveScanPrefs(); } });
+document.addEventListener('input', event => {
+  if (event.target.id !== 'rc-search') return;
+  rcQuery = event.target.value;
+  const pos = event.target.selectionStart;
+  render();
+  const box = $('#rc-search'); if (box) { box.focus(); try { box.setSelectionRange(pos, pos); } catch {} }
+});
+page.addEventListener('submit', event => {
+  const form = event.target;
+  if (form.id === 'rc-form') { event.preventDefault(); saveReceiptForm(form); }
+  else if (form.id === 'rc-key-form') {
+    event.preventDefault();
+    const k = new FormData(form).get('key').trim();
+    const box = $('#rc-key-msg');
+    if (!/^[\w\-]{20,100}$/.test(k)) { if (box) box.textContent = 'Kunci tidak sah. Kunci Google biasanya bermula dengan "AIza".'; return; }
+    try { localStorage.setItem(visionKeyName, k); } catch {}
+    render(); notify('🔑 Kunci Cloud Vision disimpan.');
+  }
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { if ($('#cam')) closeCamera(); else if ($('.rc-lightbox')) $('.rc-lightbox').remove(); else if ($('#more-sheet')) closeMoreSheet(); else if ($('#scan-sheet')) closeScanSheet(); } });
+loadReceipts();
+
+function recentReceiptsPanel() {
+  if (!receiptsReady) return '';
+  const list = myReceipts();
+  return '<section class="panel rc-recent">'+panelHead('🧾 Resit terkini','<a class="link" href="#resit">Lihat semua ›</a>')
+    +(list.length ? list.slice(0,3).map(rcCard).join('') : '<button type="button" class="rc-empty-cta" data-action="rc-open">'+icon('camera')+'<span><strong>Imbas resit pertama</strong><small>Tekan butang kamera — AI baca jumlah dan simpan terus ke Rekod.</small></span></button>')+'</section>';
+}
+
 window.addEventListener('hashchange',() => { render(); enterAnimation(); window.scrollTo(0,0); });
 window.addEventListener('storage',event => {
   if (event.key !== key) return;

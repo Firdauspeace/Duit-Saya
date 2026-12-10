@@ -51,3 +51,12 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 
 ## v1.13.0
 - Butang **📲 Pasang** di Utama: Android/Chrome terus keluar kotak install (sekali tekan). iPhone/iPad: panduan visual di skrin dengan anak panah ke butang Kongsi; jika dibuka dalam WhatsApp/Instagram, ada butang salin pautan untuk buka di Safari. Banner yang disembunyikan muncul semula selepas 14 hari.
+
+## v1.14.0 — Imbas resit
+- **Butang kamera di tengah** bar bawah (telefon). Bajet, Pinjaman dan Tetapan dipindah ke butang **Lagi**.
+- **Imbas resit**: pilih **Imbas AI** (Google Cloud Vision OCR) atau **Imbas asas** (Tesseract, dalam telefon), dan sumber **Kamera / Galeri / PDF**, atau **Buang** gambar yang dipilih.
+- **Tingkatkan resit pudar**: gambar diproses (regangan kontras + ambang adaptif) dan versi **dijana** yang jelas disimpan bersama gambar asal.
+- **Simpan auto**: kedai, tarikh, jumlah, kategori, kaedah bayaran dan senarai item dibaca, dan rekod belanja ditambah terus ke Rekod (ikon 🧾 pada rekod membuka resit).
+- **Halaman Resit**: folder ikut bulan, kategori dan folder sendiri, carian, edit butiran, muat turun gambar, padam.
+- **Tetapan → Imbas resit**: kunci Cloud Vision (disimpan dalam telefon sahaja, tidak dalam sandaran), cara mendapatkan kunci, dan sandaran/pulih resit (termasuk gambar).
+- Resit disimpan dalam IndexedDB pada peranti. Log masuk Google/emel dan segerak cloud akan datang (Fasa 2, perlukan projek Firebase).
