@@ -60,3 +60,10 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 - **Halaman Resit**: folder ikut bulan, kategori dan folder sendiri, carian, edit butiran, muat turun gambar, padam.
 - **Tetapan → Imbas resit**: kunci Cloud Vision (disimpan dalam telefon sahaja, tidak dalam sandaran), cara mendapatkan kunci, dan sandaran/pulih resit (termasuk gambar).
 - Resit disimpan dalam IndexedDB pada peranti. Log masuk Google/emel dan segerak cloud akan datang (Fasa 2, perlukan projek Firebase).
+
+## v1.15.0 — Log masuk & segerak resit ke cloud
+- **Log masuk dengan Google** atau **emel + kata laluan** (Daftar / Log masuk / Lupa kata laluan) melalui Firebase Authentication.
+- **Segerak resit ke Firestore** (`users/{uid}/receipts` dan `users/{uid}/receiptImages`): resit baru, edit dan padam dihantar automatik; resit dari telefon lain dimuat turun, dan gambarnya diambil bila dibuka. Folder resit juga disegerak.
+- Gambar dimampatkan (bawah ~900 KB setiap resit) supaya muat dalam Firestore pada pelan Spark (percuma) tanpa Cloud Storage.
+- Rekod belanja (transaksi) **tidak** disegerak. Resit dari telefon lain ditanda "Belum dalam Rekod"; tekan Simpan untuk menambahnya.
+- Peraturan keselamatan Firestore ada dalam `firestore.rules`: setiap pengguna hanya boleh membaca dan menulis data sendiri.

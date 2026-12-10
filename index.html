@@ -102,6 +102,7 @@ button.navlink{border:0;background:none;width:100%;font:inherit;font-weight:600;
 .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.more-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px;border-radius:16px;background:var(--light);text-decoration:none;font-weight:700;font-size:13px;text-align:center;color:var(--ink)}.more-item span{font-size:28px}
 .rc-link{text-decoration:none;font-size:.9em}.rc-empty-cta{display:flex;align-items:center;gap:12px;width:100%;border:1px dashed var(--line);border-radius:14px;padding:14px;background:none;text-align:left;color:var(--ink);font:inherit}.rc-empty-cta .ico{width:28px;height:28px;color:var(--atext);flex:none}.rc-empty-cta small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.rc-recent{margin-top:16px}
 @media(max-width:760px){.rc-detail{grid-template-columns:1fr}.rc-folders{grid-template-columns:1fr 1fr}.rc-tabs button{font-size:12px;padding:7px 4px}.scan-src{gap:6px}.src-btn{font-size:12px;padding:12px 2px}}
+.rc-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}.rc-sync{font-size:13px;color:var(--muted);margin:0 0 12px;display:flex;align-items:center;gap:6px}.spinner.sm{width:14px;height:14px;border-width:2px;display:inline-block}.em-tabs{display:flex;width:100%}.em-tabs button{flex:1}
 .rec-seg{margin:0 0 14px}.day-group{margin:0 0 6px}.day-group+.day-group{border-top:1px dashed var(--line);padding-top:4px}.day-head{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.day-num{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--light);color:var(--atext);font-weight:800;font-size:15px}.day-name{flex:1;min-width:0;display:grid;font-weight:750;font-size:14px}.day-name small{color:var(--muted);font-size:12px;font-weight:600}.day-sum{display:grid;justify-items:end;font-size:13px;font-weight:750}.day-group .row{padding-left:4px}.day-group .row:last-child{border-bottom:0}.month-group{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--card)}.month-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:var(--light);color:var(--ink);font-size:15px}.month-group>summary::-webkit-details-marker{display:none}.month-group>summary::before{content:"›";font-size:22px;line-height:1;color:var(--atext);transition:transform .2s;margin-right:2px}.month-group[open]>summary::before{transform:rotate(90deg)}.mg-title{flex:1;min-width:0;display:grid}.mg-title small,.mg-sum small{color:var(--muted);font-size:12px;font-weight:600}.mg-sum{display:grid;justify-items:end;font-weight:750;font-size:14px;text-align:right}.mg-body{padding:0 15px}.mg-body .row:last-child{border-bottom:0}
 .seg{display:inline-flex;background:var(--track);border-radius:12px;padding:3px;gap:2px;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
@@ -187,7 +188,7 @@ const categories = {
 const methods = ['Tunai', 'Pindahan bank', 'Kad debit', 'Kad kredit', 'DuitNow QR', 'E-dompet', 'Lain-lain'];
 const loanTypes = { car: 'Kereta', motorcycle: 'Motor', home: 'Rumah' };
 const cents = value => Math.round(Number(value) * 100);
-const APP_VERSION = '1.14.0';
+const APP_VERSION = '1.15.0';
 const settingsKey = 'duit-saya.settings.v1';
 const currencies = {
   MYR:{symbol:'RM',name:'Ringgit Malaysia',flag:'🇲🇾',digits:2}, SGD:{symbol:'S$',name:'Dolar Singapura',flag:'🇸🇬',digits:2},
@@ -1733,7 +1734,7 @@ const rcDB = (() => {
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
-  const tx = async (store, mode, fn) => { const db = await open(); return new Promise((resolve, reject) => { const t = db.transaction(store, mode); const out = fn(t.objectStore(store)); t.oncomplete = () => resolve(out?.result ?? out); t.onerror = () => reject(t.error); t.onabort = () => reject(t.error || Error('Storan penuh')); }); };
+  const tx = async (store, mode, fn) => { const db = await open(); return new Promise((resolve, reject) => { const t = db.transaction(store, mode); const out = fn(t.objectStore(store)); t.oncomplete = () => resolve(out instanceof IDBRequest ? out.result : out); t.onerror = () => reject(t.error); t.onabort = () => reject(t.error || Error('Storan penuh')); }); };
   return {
     all: () => tx('meta','readonly', s => s.getAll()),
     put: meta => tx('meta','readwrite', s => s.put(meta)),
@@ -2051,12 +2052,13 @@ async function saveScannedReceipt(st, out, mode) {
   const p = parseReceipt(out.text);
   const id = uid();
   const meta = { id, profile, createdAt:new Date().toISOString(), date:p.date || today(), merchant:p.merchant || 'Resit', total:p.total, category:p.category, method:p.method,
-    items:p.items, text:out.text.slice(0,20000), folder:'', txId:'', mode, confidence:out.confidence, thumb:thumbOf(st.orig), note:'' };
+    items:p.items, text:out.text.slice(0,20000), folder:'', txId:'', mode, confidence:out.confidence, thumb:thumbOf(st.orig), note:'', updatedAt:new Date().toISOString(), dirty:true };
   await rcDB.putBlob(id+':o', await canvasBlob(st.orig,'image/jpeg',0.85));
   await rcDB.putBlob(id+':e', await canvasBlob(st.bin,'image/png'));
   if (meta.total > 0) meta.txId = linkTransaction(meta);
   await rcDB.put(meta);
   receiptList = [...receiptList.filter(r => r.id !== id), meta];
+  cloudSoon();
   notify(meta.total > 0 ? '✅ Resit disimpan · '+money(meta.total)+' ditambah ke Rekod.' : '🧾 Resit disimpan. Jumlah tidak dijumpai — sila isi jumlah.');
   return id;
 }
@@ -2116,13 +2118,13 @@ async function toggleTorch(btnEl) {
 const rcFolderKey = r => ({ bulan: 'm-'+r.date.slice(0,7), kategori: 'c-'+r.category });
 function rcCard(r) {
   const tx = r.txId && data.transactions.some(t => t.id === r.txId);
-  return '<a class="rc-row" href="#resit/r-'+esc(r.id)+'"><img src="'+esc(r.thumb || '')+'" alt="" width="46" height="60" loading="lazy"><div class="row-info"><strong>'+esc(r.merchant)+'</strong><small>'+dateLabel(r.date)+' · '+esc(r.category)+(r.items.length ? ' · '+r.items.length+' item' : '')+'</small><small><span class="rc-badge">'+(r.mode === 'ai' ? '✨ AI' : '🔤 Asas')+'</span>'+(tx ? '<span class="rc-badge ok">✓ Disimpan</span>' : r.total ? '' : '<span class="rc-badge warn">Isi jumlah</span>')+'</small></div><strong class="negative">'+(r.total ? '−'+money(r.total) : '—')+'</strong></a>';
+  return '<a class="rc-row" href="#resit/r-'+esc(r.id)+'"><img src="'+esc(r.thumb || '')+'" alt="" width="46" height="60" loading="lazy"><div class="row-info"><strong>'+esc(r.merchant)+'</strong><small>'+dateLabel(r.date)+' · '+esc(r.category)+(r.items.length ? ' · '+r.items.length+' item' : '')+'</small><small><span class="rc-badge">'+(r.mode === 'ai' ? '✨ AI' : '🔤 Asas')+'</span>'+(r.synced && cloudUser && r.syncedUid === cloudUser.uid ? '<span class="rc-badge" title="Disimpan di cloud">☁️</span>' : '')+(tx ? '<span class="rc-badge ok">✓ Disimpan</span>' : r.total ? '' : '<span class="rc-badge warn">Isi jumlah</span>')+'</small></div><strong class="negative">'+(r.total ? '−'+money(r.total) : '—')+'</strong></a>';
 }
 function receiptView() {
   const sub = location.hash.slice(1).split('/')[1] || '';
   if (sub.startsWith('r-')) return receiptDetail(decodeURIComponent(sub.slice(2)));
   const list = myReceipts();
-  const loginCard = '<section class="panel rc-cloud"><div class="rc-cloud-top"><span class="em-bubble" style="--bg:var(--light)" aria-hidden="true">☁️</span><div class="row-info"><strong>Simpan resit di cloud</strong><small>Log masuk untuk sandaran automatik & buka di telefon lain.</small></div></div><div class="rc-login"><button type="button" class="btn secondary" data-action="rc-login" data-id="google"><span class="g-logo" aria-hidden="true">G</span>Log masuk dengan Google</button><button type="button" class="btn secondary" data-action="rc-login" data-id="email">✉️ Log masuk dengan emel</button></div><p class="form-note">🔒 Sekarang resit disimpan dalam telefon ini sahaja.</p></section>';
+  const loginCard = cloudCard();
   const head = heading('Resit','Semua resit yang diimbas, disusun dalam folder.', '<button type="button" class="btn primary" data-action="rc-open">'+icon('camera')+'Imbas</button>');
   if (!receiptsReady) return head+'<p class="muted">Memuatkan resit…</p>';
   if (receiptStoreError) return head+'<p class="form-message" role="alert">Storan resit tidak dapat dibuka pada pelayar ini (mungkin mod peribadi). Resit tidak dapat disimpan.</p>';
@@ -2187,7 +2189,8 @@ async function afterReceiptRender() {
   const img = $('#rc-img');
   if (img) {
     const id = $('#rc-form')?.dataset.id;
-    const blob = await rcDB.getBlob(id+':'+rcShow).catch(() => null) || await rcDB.getBlob(id+':o').catch(() => null);
+    let blob = await rcDB.getBlob(id+':'+rcShow).catch(() => null) || await rcDB.getBlob(id+':o').catch(() => null);
+    if (!blob && cloudUser && await cloudFetchImages(id)) blob = await rcDB.getBlob(id+':'+rcShow).catch(() => null) || await rcDB.getBlob(id+':o').catch(() => null);
     if (blob && $('#rc-img') === img) { if (img.dataset.url) URL.revokeObjectURL(img.dataset.url); img.dataset.url = URL.createObjectURL(blob); img.src = img.dataset.url; }
   }
 }
@@ -2204,12 +2207,13 @@ async function saveReceiptForm(form) {
   if (!r) return;
   const v = new FormData(form);
   const total = v.get('total') ? cents(v.get('total')) : 0;
-  const next = { ...r, merchant:v.get('merchant').trim() || 'Resit', date:v.get('date'), total:Number.isSafeInteger(total) && total > 0 ? total : 0, category:v.get('category'), method:v.get('method'), folder:v.get('folder'), note:v.get('note').trim() };
+  const next = { ...r, merchant:v.get('merchant').trim() || 'Resit', date:v.get('date'), total:Number.isSafeInteger(total) && total > 0 ? total : 0, category:v.get('category'), method:v.get('method'), folder:v.get('folder'), note:v.get('note').trim(), updatedAt:nowIso(), dirty:true };
   try {
     if (!validDate(next.date)) throw Error('Tarikh tidak sah.');
     next.txId = linkTransaction(next);
     await rcDB.put(next);
     receiptList = receiptList.map(x => x.id === r.id ? next : x);
+    cloudSoon();
     render();
     notify(next.txId ? '✅ Disimpan · Rekod belanja dikemas kini.' : '💾 Resit disimpan.');
   } catch (e) { const box = $('#rc-error'); if (box) box.textContent = e.message; }
@@ -2222,6 +2226,7 @@ async function deleteReceipt(id) {
     if (tx) remove('transactions', tx.id);
     receiptList = receiptList.filter(x => x.id !== id);
     rcDB.del(id).catch(() => {});
+    cloudTomb(id);
     location.hash = 'resit';
     notify('🗑️ Resit dibuang.');
   });
@@ -2235,7 +2240,7 @@ function editFolder(id) {
     if (!name) return;
     if (settings.receiptFolders.some(x => x.id !== id && x.name.toLowerCase() === name.toLowerCase())) { $('#dialog-error').textContent = 'Nama folder sudah ada.'; return; }
     const list = f ? settings.receiptFolders.map(x => x.id === id ? { ...x, name, emoji } : x) : [...settings.receiptFolders, { id:uid().slice(0,12), name, emoji }];
-    saveSettings({ ...settings, receiptFolders:list });
+    saveSettings({ ...settings, receiptFolders:list }); lsSet(foldersAtKey, nowIso()); cloudSoon();
     dialog.close(); render(); notify(f ? 'Folder dikemas kini.' : '📁 Folder '+name+' dibuat.');
   });
 }
@@ -2244,22 +2249,18 @@ function deleteFolder(id) {
   if (!f) return;
   const n = receiptList.filter(r => r.folder === id).length;
   confirmAction('Padam folder?', 'Folder '+esc(f.name)+' akan dipadam.'+(n ? ' '+n+' resit di dalamnya tidak dipadam, cuma dikeluarkan dari folder.' : ''), 'Padam', () => {
-    saveSettings({ ...settings, receiptFolders:settings.receiptFolders.filter(x => x.id !== id) });
-    for (const r of receiptList.filter(x => x.folder === id)) { r.folder = ''; rcDB.put(r).catch(() => {}); }
+    saveSettings({ ...settings, receiptFolders:settings.receiptFolders.filter(x => x.id !== id) }); lsSet(foldersAtKey, nowIso());
+    for (const r of receiptList.filter(x => x.folder === id)) { r.folder = ''; r.dirty = true; r.updatedAt = nowIso(); rcDB.put(r).catch(() => {}); }
+    cloudSoon();
     location.hash = 'resit';
   });
-}
-function loginInfo(kind) {
-  dialogWrap(kind === 'google' ? 'Log masuk dengan Google' : 'Log masuk dengan emel',
-    '<div class="wide"><p>☁️ Segerak cloud sedang disediakan dan akan diaktifkan dalam kemas kini akan datang.</p><p class="muted">Bila aktif, semua resit dan folder anda akan dimuat naik ke akaun '+(kind === 'google' ? 'Google' : 'emel')+' anda secara automatik, dan boleh dibuka di telefon lain.</p><p class="muted">Buat masa ini resit disimpan dengan selamat dalam telefon ini. Anda boleh muat turun sandaran resit di Tetapan → Imbas resit.</p></div>', 'login-form', 'Faham');
-  $('#login-form').addEventListener('submit', e => { e.preventDefault(); dialog.close(); });
 }
 
 /* ---------- settings: imbas ---------- */
 function scanSettingsView(title) {
   const k = visionKey();
   return heading(title,'OCR Cloud Vision, imbasan dalam telefon dan sandaran resit.')
-    +'<div class="stack settings-panel"><section class="panel">'+panelHead('Jenis imbasan lalai')+'<div class="seg" role="group" aria-label="Jenis imbasan lalai"><button type="button" data-action="rc-mode" data-id="ai" aria-pressed="'+(scanPrefs.mode === 'ai')+'">✨ Imbas AI</button><button type="button" data-action="rc-mode" data-id="asas" aria-pressed="'+(scanPrefs.mode !== 'ai')+'">🔤 Imbas asas</button></div>'
+    +'<div class="stack settings-panel">'+cloudCard()+'<section class="panel">'+panelHead('Jenis imbasan lalai')+'<div class="seg" role="group" aria-label="Jenis imbasan lalai"><button type="button" data-action="rc-mode" data-id="ai" aria-pressed="'+(scanPrefs.mode === 'ai')+'">✨ Imbas AI</button><button type="button" data-action="rc-mode" data-id="asas" aria-pressed="'+(scanPrefs.mode !== 'ai')+'">🔤 Imbas asas</button></div>'
     +'<p class="form-note"><strong>Imbas AI</strong> guna Google Cloud Vision: paling tepat dan boleh baca resit pudar. <strong>Imbas asas</strong> dibaca dalam telefon (Tesseract), percuma tetapi kurang tepat.</p></section>'
     +'<form class="panel" id="rc-key-form">'+panelHead('Kunci Cloud Vision', k ? '<span class="rc-badge ok">✓ Ditetapkan</span>' : '<span class="rc-badge warn">Belum ditetapkan</span>')
     +'<div class="form-grid">'+field('API key',input('key','', 'type="password" autocomplete="off" spellcheck="false" placeholder="'+(k ? '••••••••'+esc(k.slice(-4)) : 'AIza…')+'"'),true)+'</div>'
@@ -2291,11 +2292,13 @@ function importReceipts() {
         for (const k of ['merchant','category','method','text','folder','txId','mode','thumb','note','createdAt']) meta[k] = typeof meta[k] === 'string' ? meta[k] : '';
         if (meta.thumb && !meta.thumb.startsWith('data:image/')) meta.thumb = '';
         if (meta.txId && !data.transactions.some(t => t.id === meta.txId)) meta.txId = '';
+        Object.assign(meta, { dirty:true, synced:false, syncedUid:'', imgUp:false, imgLocal:true, updatedAt: typeof meta.updatedAt === 'string' ? meta.updatedAt : nowIso() });
         for (const [k, url] of [['o', imgO], ['e', imgE]]) if (typeof url === 'string' && url.startsWith('data:image/')) await rcDB.putBlob(meta.id+':'+k, await (await fetch(url)).blob());
         await rcDB.put(meta); n++;
       }
       if (Array.isArray(j.folders)) { const have = new Set(settings.receiptFolders.map(x => x.id)); saveSettings({ ...settings, receiptFolders:[...settings.receiptFolders, ...j.folders.filter(x => x && !have.has(x.id))] }); }
       receiptList = await rcDB.all();
+      lsSet(foldersAtKey, nowIso()); cloudSoon();
       render(); notify('✅ '+n+' resit dipulihkan.');
     } catch { notify('Fail sandaran resit tidak sah.'); }
   });
@@ -2345,7 +2348,6 @@ document.addEventListener('click', event => {
   else if (action === 'rc-folder-new') editFolder('');
   else if (action === 'rc-folder-edit') editFolder(id);
   else if (action === 'rc-folder-del') deleteFolder(id);
-  else if (action === 'rc-login') loginInfo(id);
   else if (action === 'rc-key-clear') confirmAction('Buang kunci Cloud Vision?','Imbas AI tidak akan berfungsi sehingga kunci baru ditetapkan.','Buang',() => { try { localStorage.removeItem(visionKeyName); } catch {} });
   else if (action === 'rc-key-test') testVisionKey();
   else if (action === 'rc-export') exportReceipts();
@@ -2382,6 +2384,221 @@ function recentReceiptsPanel() {
   return '<section class="panel rc-recent">'+panelHead('🧾 Resit terkini','<a class="link" href="#resit">Lihat semua ›</a>')
     +(list.length ? list.slice(0,3).map(rcCard).join('') : '<button type="button" class="rc-empty-cta" data-action="rc-open">'+icon('camera')+'<span><strong>Imbas resit pertama</strong><small>Tekan butang kamera — AI baca jumlah dan simpan terus ke Rekod.</small></span></button>')+'</section>';
 }
+
+
+/* ================= CLOUD: Firebase log masuk + segerak resit ================= */
+const firebaseConfig = {
+  apiKey: 'AIzaSyBsDrY3JRTqOXB9_SVuINgjpml-DOf7uS4',
+  authDomain: 'firdaus-b56c7.firebaseapp.com',
+  projectId: 'firdaus-b56c7',
+  storageBucket: 'firdaus-b56c7.firebasestorage.app',
+  messagingSenderId: '98731408372',
+  appId: '1:98731408372:web:ddce1c811a6fba406657a1',
+};
+const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
+const cloudFlag = 'duit-saya.cloud';
+const tombKey = 'duit-saya.rc-deleted';
+const foldersAtKey = 'duit-saya.folders-at';
+let fb = null;               // { auth, db }
+let cloudUser = null;        // { uid, email, name, photo }
+let cloudState = (() => { try { return localStorage.getItem(cloudFlag) ? 'loading' : 'off'; } catch { return 'off'; } })();
+let cloudSyncing = false, cloudLastSync = '', cloudError = '', cloudRemoteCount = 0, cloudTimer = null, cloudAgain = false;
+const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const nowIso = () => new Date().toISOString();
+
+async function loadFirebase() {
+  if (fb) return fb;
+  await loadScript(FB+'firebase-app-compat.js');
+  await Promise.all([loadScript(FB+'firebase-auth-compat.js'), loadScript(FB+'firebase-firestore-compat.js')]);
+  const f = globalThis.firebase;
+  const app = f.apps?.length ? f.app() : f.initializeApp(firebaseConfig);
+  const auth = app.auth();
+  try { auth.languageCode = 'ms'; } catch {}
+  fb = { f, auth, db: app.firestore() };
+  auth.onAuthStateChanged(u => {
+    const before = cloudUser?.uid;
+    cloudUser = u ? { uid:u.uid, email:u.email || '', name:u.displayName || '', photo:u.photoURL || '' } : null;
+    cloudState = u ? 'in' : 'off';
+    if (u) lsSet(cloudFlag, 1); else { try { localStorage.removeItem(cloudFlag); } catch {} }
+    if (u && before !== u.uid) cloudSync();
+    if (['resit','tetapan'].includes(currentPage())) render();
+  });
+  return fb;
+}
+const authMsg = e => ({
+  'auth/invalid-email':'Format emel tidak sah.', 'auth/missing-password':'Masukkan kata laluan.',
+  'auth/weak-password':'Kata laluan terlalu lemah (sekurang-kurangnya 6 aksara).', 'auth/email-already-in-use':'Emel ini sudah didaftar. Pilih "Log masuk".',
+  'auth/invalid-credential':'Emel atau kata laluan salah.', 'auth/wrong-password':'Emel atau kata laluan salah.', 'auth/user-not-found':'Akaun tidak dijumpai. Pilih "Daftar".',
+  'auth/too-many-requests':'Terlalu banyak cubaan. Cuba lagi sebentar.', 'auth/network-request-failed':'Tiada sambungan internet.',
+  'auth/popup-closed-by-user':'Log masuk dibatalkan.', 'auth/cancelled-popup-request':'Log masuk dibatalkan.',
+  'auth/unauthorized-domain':'Domain app belum dibenarkan dalam Firebase (Authentication → Settings → Authorized domains).',
+  'auth/configuration-not-found':'Log masuk belum disediakan dalam Firebase. Buka Security → Authentication → Get started, kemudian hidupkan Google dan Email/Password.',
+  'auth/operation-not-allowed':'Kaedah log masuk ini belum dihidupkan dalam Firebase (Authentication → Sign-in method).',
+})[e?.code] || (e?.message ? 'Log masuk gagal: '+e.message.replace(/^Firebase:\s*/,'') : 'Log masuk gagal.');
+
+async function signInGoogle() {
+  try {
+    notify('Membuka log masuk Google…');
+    const { f, auth } = await loadFirebase();
+    const provider = new f.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt:'select_account' });
+    try { await auth.signInWithPopup(provider); }
+    catch (e) {
+      if (['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code)) return auth.signInWithRedirect(provider);
+      throw e;
+    }
+    notify('✅ Log masuk berjaya. Menyegerak resit…');
+  } catch (e) { notify(authMsg(e)); }
+}
+function openEmailLogin(mode = 'masuk') {
+  const reg = mode === 'daftar';
+  dialogWrap(reg ? 'Daftar dengan emel' : 'Log masuk dengan emel',
+    '<div class="seg wide em-tabs" role="group" aria-label="Pilih"><button type="button" data-action="em-mode" data-id="masuk" aria-pressed="'+!reg+'">Log masuk</button><button type="button" data-action="em-mode" data-id="daftar" aria-pressed="'+reg+'">Daftar baru</button></div>'
+    +field('Emel',input('email',lsGet('duit-saya.last-email',''),'type="email" autocomplete="email" required maxlength="120"'),true)
+    +field('Kata laluan',input('password','','type="password" autocomplete="'+(reg ? 'new-password' : 'current-password')+'" minlength="6" required'),true)
+    +(reg ? '' : '<button type="button" class="link wide" data-action="em-reset">Lupa kata laluan?</button>'),
+    'email-form', reg ? 'Daftar' : 'Log masuk');
+  $('#email-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = new FormData(e.target), email = v.get('email').trim(), pw = v.get('password');
+    const box = $('#dialog-error'), submit = e.target.querySelector('[type=submit]');
+    box.textContent = ''; submit.disabled = true;
+    try {
+      const { auth } = await loadFirebase();
+      lsSet('duit-saya.last-email', email);
+      if (reg) await auth.createUserWithEmailAndPassword(email, pw);
+      else await auth.signInWithEmailAndPassword(email, pw);
+      dialog.close();
+      notify(reg ? '✅ Akaun didaftar. Menyegerak resit…' : '✅ Log masuk berjaya. Menyegerak resit…');
+    } catch (err) { box.textContent = authMsg(err); submit.disabled = false; }
+  });
+}
+async function resetPassword() {
+  const email = $('#email-form [name=email]')?.value.trim();
+  const box = $('#dialog-error');
+  if (!email) { box.textContent = 'Isi emel dahulu, kemudian tekan "Lupa kata laluan?".'; return; }
+  try { const { auth } = await loadFirebase(); await auth.sendPasswordResetEmail(email); box.textContent = '📧 Pautan tukar kata laluan dihantar ke '+email+'. Semak juga folder spam.'; }
+  catch (e) { box.textContent = authMsg(e); }
+}
+function signOutCloud() {
+  confirmAction('Log keluar?','Resit dalam telefon ini kekal. Resit di cloud juga kekal dan akan disegerak semula bila anda log masuk.','Log keluar',() => {
+    fb?.auth.signOut(); cloudUser = null; cloudState = 'off'; cloudLastSync = ''; try { localStorage.removeItem(cloudFlag); } catch {}
+  });
+}
+
+/* ---------- sync ---------- */
+function cloudSoon() { if (!cloudUser) return; clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudSync, 1500); }
+function cloudTomb(id) { const t = lsGet(tombKey, []); if (!t.includes(id)) lsSet(tombKey, [...t, id].slice(-2000)); cloudSoon(); }
+const localOnly = ['txId','dirty','synced','syncedUid','imgUp','imgLocal'];
+const remoteMeta = r => { const o = {}; for (const [k,v] of Object.entries(r)) if (!localOnly.includes(k)) o[k] = v; o.updatedAt ||= nowIso(); return o; };
+async function blobToCanvas(blob) {
+  const url = URL.createObjectURL(blob);
+  try { const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); return fitCanvas(img, img.naturalWidth, img.naturalHeight); }
+  finally { URL.revokeObjectURL(url); }
+}
+async function cloudImages(id) {
+  const o = await rcDB.getBlob(id+':o').catch(() => null), e = await rcDB.getBlob(id+':e').catch(() => null);
+  if (!o && !e) return null;
+  const co = o && await blobToCanvas(o), ce = e && await blobToCanvas(e);
+  for (const [max, q] of [[1100,0.62],[900,0.55],[700,0.5],[520,0.45]]) {
+    const out = {
+      o: co ? fitCanvas(co, co.width, co.height, 0, 0, co.width, co.height, max).toDataURL('image/jpeg', q) : '',
+      e: ce ? fitCanvas(ce, ce.width, ce.height, 0, 0, ce.width, ce.height, max).toDataURL('image/jpeg', q + 0.1) : '',
+    };
+    if (out.o.length + out.e.length < 900000) return out;
+  }
+  return null;
+}
+async function putLocal(meta) { await rcDB.put(meta); receiptList = [...receiptList.filter(x => x.id !== meta.id), meta]; }
+async function cloudSync() {
+  if (!cloudUser || !fb) return;
+  if (cloudSyncing) { cloudAgain = true; return; }
+  cloudSyncing = true; cloudError = '';
+  if (currentPage() === 'resit') render();
+  const uid = cloudUser.uid;
+  const userDoc = fb.db.collection('users').doc(uid);
+  const col = userDoc.collection('receipts'), imgs = userDoc.collection('receiptImages');
+  try {
+    if (!receiptsReady) await loadReceipts();
+    // 1. deletions made on this device
+    const tomb = lsGet(tombKey, []);
+    for (const id of tomb) { await col.doc(id).delete(); await imgs.doc(id).delete(); }
+    lsSet(tombKey, lsGet(tombKey, []).filter(x => !tomb.includes(x)));
+    // 2. compare
+    const snap = await col.get();
+    const remote = new Map(snap.docs.map(d => [d.id, d.data()]));
+    for (const r of [...receiptList]) {
+      const rem = remote.get(r.id);
+      remote.delete(r.id);
+      if (!rem) {
+        if (r.synced && r.syncedUid === uid && !r.dirty) { await rcDB.del(r.id); receiptList = receiptList.filter(x => x.id !== r.id); continue; }
+        await uploadReceipt(r, col, imgs, uid);
+      } else if (r.dirty || r.syncedUid !== uid) {
+        if (!r.dirty && (rem.updatedAt || '') > (r.updatedAt || '')) await putLocal({ ...r, ...rem, txId:r.txId, synced:true, syncedUid:uid, dirty:false });
+        else await uploadReceipt(r, col, imgs, uid, rem);
+      } else if ((rem.updatedAt || '') > (r.updatedAt || '')) await putLocal({ ...r, ...rem, txId:r.txId, synced:true, syncedUid:uid, dirty:false });
+    }
+    // 3. receipts only in cloud (scanned on another device)
+    for (const [id, rem] of remote) {
+      if (lsGet(tombKey, []).includes(id) || !validDate(rem.date || '')) continue;
+      await putLocal({ ...rem, id, items:Array.isArray(rem.items) ? rem.items : [], total:Number.isSafeInteger(rem.total) ? rem.total : 0, txId:'', synced:true, syncedUid:uid, dirty:false, imgUp:true, imgLocal:false });
+    }
+    // 4. folders (last change wins)
+    const ud = await userDoc.get();
+    const rf = ud.exists ? ud.data() : {};
+    const localAt = lsGet(foldersAtKey, '');
+    if (rf.foldersAt && rf.foldersAt > localAt && Array.isArray(rf.folders)) { saveSettings({ ...settings, receiptFolders:rf.folders }); lsSet(foldersAtKey, rf.foldersAt); }
+    else if (!rf.foldersAt || localAt > rf.foldersAt) { const at = localAt || nowIso(); await userDoc.set({ folders:settings.receiptFolders, foldersAt:at, email:cloudUser.email }, { merge:true }); lsSet(foldersAtKey, at); }
+    cloudRemoteCount = receiptList.filter(r => r.synced && r.syncedUid === uid).length;
+    cloudLastSync = nowIso();
+  } catch (e) {
+    cloudError = /permission|insufficient/i.test(e?.message || e?.code || '') ? 'Akses ditolak oleh Firestore. Semak peraturan keselamatan (Rules).' : /offline|unavailable|network/i.test(e?.message || e?.code || '') ? 'Tiada sambungan. Akan cuba lagi bila dalam talian.' : 'Segerak gagal: '+(e?.message || e);
+  }
+  cloudSyncing = false;
+  if (['resit','tetapan','utama'].includes(currentPage())) render();
+  if (cloudAgain) { cloudAgain = false; cloudSoon(); }
+}
+async function uploadReceipt(r, col, imgs, uid, rem) {
+  const meta = remoteMeta(r);
+  if (!r.imgUp || r.syncedUid !== uid || !rem) { const im = await cloudImages(r.id); if (im) await imgs.doc(r.id).set({ ...im, at:nowIso() }); }
+  await col.doc(r.id).set(meta);
+  await putLocal({ ...r, updatedAt:meta.updatedAt, synced:true, syncedUid:uid, dirty:false, imgUp:true });
+}
+async function cloudFetchImages(id) {
+  if (!cloudUser) return false;
+  try {
+    await loadFirebase();
+    const d = await fb.db.collection('users').doc(cloudUser.uid).collection('receiptImages').doc(id).get();
+    if (!d.exists) return false;
+    const { o, e } = d.data();
+    for (const [k, url] of [['o', o], ['e', e]]) if (typeof url === 'string' && url.startsWith('data:image/')) await rcDB.putBlob(id+':'+k, await (await fetch(url)).blob());
+    const r = receiptById(id); if (r) await putLocal({ ...r, imgLocal:true });
+    return true;
+  } catch { return false; }
+}
+function cloudCard() {
+  if (cloudState === 'loading') return '<section class="panel rc-cloud"><div class="rc-cloud-top"><span class="em-bubble" style="--bg:var(--light)" aria-hidden="true">☁️</span><div class="row-info"><strong>Menyambung ke cloud…</strong><small>Memeriksa akaun anda.</small></div></div></section>';
+  if (cloudState === 'in' && cloudUser) {
+    const status = cloudSyncing ? '<span class="spinner sm" aria-hidden="true"></span> Menyegerak…' : cloudError ? '⚠ '+esc(cloudError) : cloudLastSync ? '✅ Disegerak · '+cloudRemoteCount+' resit di cloud · '+new Date(cloudLastSync).toLocaleTimeString('ms-MY',{ hour:'2-digit', minute:'2-digit' }) : '⏳ Belum disegerak';
+    return '<section class="panel rc-cloud"><div class="rc-cloud-top">'+(cloudUser.photo ? '<img class="rc-avatar" src="'+esc(cloudUser.photo)+'" alt="" width="40" height="40" referrerpolicy="no-referrer">' : '<span class="em-bubble" style="--bg:var(--light)" aria-hidden="true">👤</span>')
+      +'<div class="row-info"><strong>'+esc(cloudUser.name || cloudUser.email)+'</strong><small>'+esc(cloudUser.email)+'</small></div></div><p class="rc-sync" role="status">'+status+'</p>'
+      +'<div class="rc-login"><button type="button" class="btn secondary" data-action="cloud-sync"'+(cloudSyncing ? ' disabled' : '')+'>🔄 Segerak sekarang</button><button type="button" class="btn secondary" data-action="cloud-out">Log keluar</button></div></section>';
+  }
+  return '<section class="panel rc-cloud"><div class="rc-cloud-top"><span class="em-bubble" style="--bg:var(--light)" aria-hidden="true">☁️</span><div class="row-info"><strong>Simpan resit di cloud</strong><small>Log masuk untuk sandaran automatik & buka di telefon lain.</small></div></div><div class="rc-login"><button type="button" class="btn secondary" data-action="rc-login" data-id="google"><span class="g-logo" aria-hidden="true">G</span>Log masuk dengan Google</button><button type="button" class="btn secondary" data-action="rc-login" data-id="email">✉️ Log masuk dengan emel</button></div><p class="form-note">🔒 Sekarang resit disimpan dalam telefon ini sahaja.</p></section>';
+}
+document.addEventListener('click', event => {
+  const control = event.target.closest('[data-action]');
+  if (!control) return;
+  const { action, id } = control.dataset;
+  if (action === 'rc-login') { if (id === 'google') signInGoogle(); else openEmailLogin(); }
+  else if (action === 'em-mode') { const email = $('#email-form [name=email]')?.value; openEmailLogin(id); if (email) $('#email-form [name=email]').value = email; }
+  else if (action === 'em-reset') resetPassword();
+  else if (action === 'cloud-sync') cloudSync();
+  else if (action === 'cloud-out') signOutCloud();
+});
+window.addEventListener('online', () => cloudSoon());
+if (cloudState === 'loading') loadFirebase().catch(() => { cloudState = 'off'; cloudError = 'Tidak dapat menyambung ke cloud.'; if (currentPage() === 'resit') render(); });
 
 window.addEventListener('hashchange',() => { render(); enterAnimation(); window.scrollTo(0,0); });
 window.addEventListener('storage',event => {
