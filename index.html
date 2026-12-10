@@ -103,6 +103,7 @@ button.navlink{border:0;background:none;width:100%;font:inherit;font-weight:600;
 .rc-link{text-decoration:none;font-size:.9em}.rc-empty-cta{display:flex;align-items:center;gap:12px;width:100%;border:1px dashed var(--line);border-radius:14px;padding:14px;background:none;text-align:left;color:var(--ink);font:inherit}.rc-empty-cta .ico{width:28px;height:28px;color:var(--atext);flex:none}.rc-empty-cta small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.rc-recent{margin-top:16px}
 @media(max-width:760px){.rc-detail{grid-template-columns:1fr}.rc-folders{grid-template-columns:1fr 1fr}.rc-tabs button{font-size:12px;padding:7px 4px}.scan-src{gap:6px}.src-btn{font-size:12px;padding:12px 2px}}
 .rc-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}.rc-sync{font-size:13px;color:var(--muted);margin:0 0 12px;display:flex;align-items:center;gap:6px}.spinner.sm{width:14px;height:14px;border-width:2px;display:inline-block}.em-tabs{display:flex;width:100%}.em-tabs button{flex:1}
+.scan-login{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:10px;font:inherit;font-weight:700;font-size:14px;margin:0 0 10px}.g-btn{min-height:48px}
 .rec-seg{margin:0 0 14px}.day-group{margin:0 0 6px}.day-group+.day-group{border-top:1px dashed var(--line);padding-top:4px}.day-head{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.day-num{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--light);color:var(--atext);font-weight:800;font-size:15px}.day-name{flex:1;min-width:0;display:grid;font-weight:750;font-size:14px}.day-name small{color:var(--muted);font-size:12px;font-weight:600}.day-sum{display:grid;justify-items:end;font-size:13px;font-weight:750}.day-group .row{padding-left:4px}.day-group .row:last-child{border-bottom:0}.month-group{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--card)}.month-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:var(--light);color:var(--ink);font-size:15px}.month-group>summary::-webkit-details-marker{display:none}.month-group>summary::before{content:"›";font-size:22px;line-height:1;color:var(--atext);transition:transform .2s;margin-right:2px}.month-group[open]>summary::before{transform:rotate(90deg)}.mg-title{flex:1;min-width:0;display:grid}.mg-title small,.mg-sum small{color:var(--muted);font-size:12px;font-weight:600}.mg-sum{display:grid;justify-items:end;font-weight:750;font-size:14px;text-align:right}.mg-body{padding:0 15px}.mg-body .row:last-child{border-bottom:0}
 .seg{display:inline-flex;background:var(--track);border-radius:12px;padding:3px;gap:2px;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
@@ -188,7 +189,7 @@ const categories = {
 const methods = ['Tunai', 'Pindahan bank', 'Kad debit', 'Kad kredit', 'DuitNow QR', 'E-dompet', 'Lain-lain'];
 const loanTypes = { car: 'Kereta', motorcycle: 'Motor', home: 'Rumah' };
 const cents = value => Math.round(Number(value) * 100);
-const APP_VERSION = '1.15.0';
+const APP_VERSION = '1.16.0';
 const settingsKey = 'duit-saya.settings.v1';
 const currencies = {
   MYR:{symbol:'RM',name:'Ringgit Malaysia',flag:'🇲🇾',digits:2}, SGD:{symbol:'S$',name:'Dolar Singapura',flag:'🇸🇬',digits:2},
@@ -1229,7 +1230,7 @@ function settingsSubtitle(id) {
     kategori: categoriesFor('expense').length+' belanja · '+categoriesFor('income').length+' pendapatan',
     pdf: 'Simpan laporan sebagai PDF',
     peringatan: r.enabled ? 'Harian pukul '+r.time+(r.bills ? ' · bil aktif' : '') : (r.bills ? 'Peringatan bil aktif' : 'Tidak aktif'),
-    imbas: (scanPrefs.mode === 'ai' ? 'Imbas AI' : 'Imbas asas')+' · '+(visionKey() ? 'kunci Cloud Vision ✓' : 'kunci belum ditetapkan')+' · '+receiptList.length+' resit',
+    imbas: (scanPrefs.mode === 'ai' ? 'Imbas AI' : 'Imbas asas')+' · '+(cloudUser ? '☁️ '+(cloudUser.email || 'log masuk') : 'belum log masuk')+' · '+receiptList.length+' resit',
     data: 'Sandaran, CSV & pasang app',
     tentang: 'Duit Saya v'+APP_VERSION,
   })[id];
@@ -1754,8 +1755,6 @@ async function loadReceipts() {
 }
 const myReceipts = () => receiptList.filter(r => r.profile === profile).sort((a,b) => (b.date+b.createdAt).localeCompare(a.date+a.createdAt));
 const receiptById = id => receiptList.find(r => r.id === id);
-const visionKeyName = 'duit-saya.vision-key';
-const visionKey = () => { try { return localStorage.getItem(visionKeyName) || ''; } catch { return ''; } };
 const scanPrefs = (() => { try { return { mode:'ai', enhance:true, ...JSON.parse(localStorage.getItem('duit-saya.scan') || '{}') }; } catch { return { mode:'ai', enhance:true }; } })();
 const saveScanPrefs = () => { try { localStorage.setItem('duit-saya.scan', JSON.stringify(scanPrefs)); } catch {} };
 let rcTab = (() => { try { return localStorage.getItem('duit-saya.rctab') || 'bulan'; } catch { return 'bulan'; } })();
@@ -1840,47 +1839,51 @@ const canvasBlob = (c, type='image/jpeg', q=0.85) => new Promise(resolve => c.to
 const thumbOf = c => fitCanvas(c, c.width, c.height, 0, 0, c.width, c.height, 180).toDataURL('image/jpeg', 0.7);
 
 /* ---------- OCR engines ---------- */
-async function ocrVision(canvas) {
-  const k = visionKey();
-  if (!k) throw Error('Kunci Cloud Vision belum ditetapkan. Pergi ke Tetapan → Imbas resit.');
-  const content = canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
-  let res;
-  try {
-    res = await fetch('https://vision.googleapis.com/v1/images:annotate?key='+encodeURIComponent(k), { method:'POST', headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify({ requests:[{ image:{ content }, features:[{ type:'DOCUMENT_TEXT_DETECTION' }], imageContext:{ languageHints:['ms','en'] } }] }) });
-  } catch { throw Error('Tiada sambungan internet. Cuba Imbas asas atau cuba lagi.'); }
-  const json = await res.json().catch(() => ({}));
-  const err = json.error || json.responses?.[0]?.error;
-  if (!res.ok || err) {
-    const msg = err?.message || 'HTTP '+res.status;
-    if (/API key not valid|API_KEY_INVALID/i.test(msg)) throw Error('Kunci Cloud Vision tidak sah. Semak semula di Tetapan → Imbas resit.');
-    if (/billing/i.test(msg)) throw Error('Cloud Vision perlukan billing diaktifkan dalam projek Google Cloud anda.');
-    if (/referer|referrer|blocked/i.test(msg)) throw Error('Kunci disekat untuk laman ini. Tambah laman app dalam sekatan kunci (HTTP referrer).');
-    if (/disabled|has not been used/i.test(msg)) throw Error('Cloud Vision API belum diaktifkan dalam projek Google Cloud anda.');
-    throw Error('Cloud Vision: '+msg);
+const aiModels = ['gemini-3.6-flash','gemini-3.5-flash-lite'];
+class AiUnavailable extends Error {}
+async function ocrGemini(canvas) {
+  scanBusy = 'AI sedang membaca resit…'; renderScanSheet();
+  let mods;
+  try { mods = await loadFirebase(); } catch { throw new AiUnavailable('Tiada sambungan internet.'); }
+  const AI = mods.AI ??= await import(FBV+'firebase-ai.js');
+  const ai = mods.ai ??= AI.getAI(mods.app, { backend: new AI.GoogleAIBackend() });
+  const cats = categoriesFor('expense');
+  const prompt = 'You read a shop receipt photo (often Malaysian, may be faded). Reply with JSON only, no markdown: '
+    +'{"merchant": shop name as printed, "date": "YYYY-MM-DD" or "", "total": final amount paid as a number (grand/net total incl. tax, not cash tendered or change), '
+    +'"payment_method": one of '+JSON.stringify(methods)+', "category": best match from '+JSON.stringify(cats)+', '
+    +'"items": [{"name": item name, "amount": line amount as number}], "text": full receipt text line by line}. Use "" or 0 when unreadable.';
+  const data = canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+  let last;
+  for (const model of aiModels) {
+    try {
+      const m = AI.getGenerativeModel(ai, { model, generationConfig:{ responseMimeType:'application/json', temperature:0 } });
+      const res = await m.generateContent([prompt, { inlineData:{ data, mimeType:'image/jpeg' } }]);
+      const raw = res.response.text().replace(/^```(?:json)?|```$/g,'').trim();
+      return aiResult(JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)));
+    } catch (e) {
+      last = e;
+      const msg = String(e?.code || '')+' '+String(e?.message || '');
+      if (/not.?found|404|unsupported|is not supported/i.test(msg)) continue;
+      break;
+    }
   }
-  const full = json.responses?.[0]?.fullTextAnnotation;
-  if (!full?.text) return { text:'', confidence:0 };
-  const pages = full.pages || [];
-  const confs = pages.flatMap(p => (p.blocks || []).map(b => b.confidence).filter(Number.isFinite));
-  return { text: visionRows(full) || full.text, confidence: confs.length ? Math.round(100 * confs.reduce((a,b) => a+b, 0) / confs.length) : 90 };
+  const msg = String(last?.code || '')+' '+String(last?.message || '');
+  if (/api-not-enabled|not been used|disabled|AI Logic|firebasevertexai|PERMISSION_DENIED|403/i.test(msg)) throw new AiUnavailable('Imbas AI belum diaktifkan dalam Firebase.');
+  if (/quota|429|RESOURCE_EXHAUSTED|rate/i.test(msg)) throw new AiUnavailable('Had imbasan AI percuma telah dicapai buat sementara.');
+  if (/network|fetch|offline|Failed to fetch/i.test(msg)) throw new AiUnavailable('Tiada sambungan internet.');
+  throw new AiUnavailable('AI tidak dapat membaca resit ini.');
 }
-/* Rebuild receipt rows from word boxes (Vision reads columns separately) */
-function visionRows(full) {
-  const words = [];
-  for (const p of full.pages || []) for (const b of p.blocks || []) for (const para of b.paragraphs || []) for (const wd of para.words || []) {
-    const v = wd.boundingBox?.vertices || [];
-    if (v.length < 4) continue;
-    const ys = v.map(q => q.y || 0), xs = v.map(q => q.x || 0);
-    const text = (wd.symbols || []).map(s => s.text + (['SPACE','SURE_SPACE','EOL_SURE_SPACE','LINE_BREAK'].includes(s.property?.detectedBreak?.type) ? ' ' : '')).join('').trim();
-    if (text) words.push({ text, x:Math.min(...xs), y:(Math.min(...ys)+Math.max(...ys))/2, h:Math.max(...ys)-Math.min(...ys) });
-  }
-  if (!words.length) return '';
-  const mh = words.map(w => w.h).sort((a,b) => a-b)[words.length >> 1] || 10;
-  words.sort((a,b) => a.y - b.y);
-  const rows = [];
-  for (const w of words) { const r = rows.at(-1); if (r && Math.abs(w.y - r.y) < mh * 0.6) { r.items.push(w); r.y = (r.y * (r.items.length-1) + w.y) / r.items.length; } else rows.push({ y:w.y, items:[w] }); }
-  return rows.map(r => r.items.sort((a,b) => a.x - b.x).map(w => w.text).join(' ')).join('\n');
+function aiResult(j) {
+  const num = v => { const n = typeof v === 'number' ? v : parseFloat(String(v ?? '').replace(/[^\d.\-]/g,'')); return Number.isFinite(n) && n > 0 && n < 1e8 ? Math.round(n * 100) : 0; };
+  const str = (v, n) => (typeof v === 'string' ? v : '').replace(/\s+/g,' ').trim().slice(0, n);
+  const text = typeof j.text === 'string' ? j.text.slice(0, 20000) : '';
+  const fb2 = parseReceipt(text);
+  const cats = categoriesFor('expense');
+  const date = typeof j.date === 'string' && validDate(j.date) && j.date >= '2000-01-01' && j.date <= addDays(today(), 1) ? j.date : fb2.date;
+  const items = (Array.isArray(j.items) ? j.items : []).map(i => ({ name:str(i?.name, 60), amount:num(i?.amount) })).filter(i => i.name && i.amount).slice(0, 40);
+  return { text, confidence:0, parsed:{
+    merchant: str(j.merchant, 60) || fb2.merchant, date, total: num(j.total) || fb2.total, items: items.length ? items : fb2.items,
+    category: cats.includes(j.category) ? j.category : fb2.category, method: methods.includes(j.payment_method) ? j.payment_method : fb2.method } };
 }
 let tessWorker = null;
 async function ocrTesseract(canvas) {
@@ -1991,11 +1994,11 @@ function renderScanSheet() {
   const el = $('#scan-sheet');
   if (!el) return;
   const ai = scanPrefs.mode === 'ai';
-  const hasKey = Boolean(visionKey());
   const src = [['rc-camera','📷','Kamera'],['rc-gallery','🖼️','Galeri'],['rc-pdf','📄','PDF'],['rc-discard','🗑️','Buang']];
   el.innerHTML = '<div class="sheet-card"><div class="sheet-grab" aria-hidden="true"></div><div class="panel-head"><h2 id="scan-title">📷 Imbas resit</h2>'+(scanBusy ? '' : ibtn('Tutup','rc-close','','close'))+'</div>'
     +'<div class="seg scan-mode" role="group" aria-label="Jenis imbasan"><button type="button" data-action="rc-mode" data-id="ai" aria-pressed="'+ai+'"'+(scanBusy ? ' disabled' : '')+'>✨ Imbas AI</button><button type="button" data-action="rc-mode" data-id="asas" aria-pressed="'+!ai+'"'+(scanBusy ? ' disabled' : '')+'>🔤 Imbas asas</button></div>'
-    +'<p class="scan-note">'+(ai ? (hasKey ? '✅ Cloud Vision OCR · paling tepat, boleh baca resit pudar.' : '⚠ Kunci Cloud Vision belum ditetapkan. <button type="button" class="link" data-action="rc-settings">Tetapkan sekarang</button> atau guna Imbas asas.') : '📱 Dibaca dalam telefon · percuma · perlu internet kali pertama untuk muat turun enjin (~5 MB).')+'</p>'
+    +'<p class="scan-note">'+(ai ? '✨ Gemini AI baca kedai, jumlah, item &amp; kategori · boleh baca resit pudar · perlu internet.' : '📱 Dibaca dalam telefon · percuma · perlu internet kali pertama untuk muat turun enjin (~5 MB).')+'</p>'
+    +(cloudUser || scanBusy ? '' : '<button type="button" class="scan-login" data-action="rc-login" data-id="google"><span class="g-logo" aria-hidden="true">G</span>Log masuk Google untuk simpan resit di cloud</button>')
     +(scanStage ? '<div class="scan-preview"><figure><img src="'+scanStage.origUrl+'" alt="Resit asal"><figcaption>Asal</figcaption></figure><figure><img src="'+scanStage.binUrl+'" alt="Resit dijana semula"><figcaption>✨ Dijana</figcaption></figure></div>' : '')
     +(scanBusy ? '<div class="scan-busy" role="status"><span class="spinner" aria-hidden="true"></span>'+esc(scanBusy)+'</div>'
       : '<div class="scan-src">'+src.map(([a,e,l]) => '<button type="button" class="src-btn'+(a === 'rc-discard' ? ' danger' : '')+'" data-action="'+a+'"'+(a === 'rc-discard' && !scanStage ? ' disabled' : '')+'><span aria-hidden="true">'+e+'</span>'+l+'</button>').join('')+'</div>'
@@ -2030,15 +2033,24 @@ function discardStage(rerender = true) { scanStage = null; if (rerender) renderS
 async function runScan() {
   if (!scanStage || scanBusy) return;
   const ai = scanPrefs.mode === 'ai';
-  if (ai && !visionKey()) return notify('Tetapkan kunci Cloud Vision dahulu, atau pilih Imbas asas.');
   const st = scanStage;
   try {
-    scanBusy = ai ? 'Menghantar ke Cloud Vision…' : 'Menyediakan imbasan…'; renderScanSheet();
-    const input = ai ? (scanPrefs.enhance ? st.soft : st.orig) : (scanPrefs.enhance ? st.bin : st.orig);
-    let out = ai ? await ocrVision(input) : await ocrTesseract(input);
-    if (!ai && scanPrefs.enhance && out.text.replace(/\W/g,'').length < 15) out = await ocrTesseract(st.orig);
+    scanBusy = ai ? 'Menghantar ke AI…' : 'Menyediakan imbasan…'; renderScanSheet();
+    let out, used = ai ? 'ai' : 'asas';
+    if (ai) {
+      try { out = await ocrGemini(scanPrefs.enhance ? st.soft : st.orig); }
+      catch (e) {
+        if (!(e instanceof AiUnavailable)) throw e;
+        notify('⚠ '+e.message+' Menggunakan Imbas asas.');
+        used = 'asas';
+      }
+    }
+    if (!out) {
+      out = await ocrTesseract(scanPrefs.enhance ? st.bin : st.orig);
+      if (scanPrefs.enhance && out.text.replace(/\W/g,'').length < 15) out = await ocrTesseract(st.orig);
+    }
     scanBusy = 'Menyimpan resit…'; renderScanSheet();
-    const id = await saveScannedReceipt(st, out, ai ? 'ai' : 'asas');
+    const id = await saveScannedReceipt(st, out, used);
     scanBusy = ''; scanStage = null;
     closeScanSheet();
     location.hash = 'resit/r-'+id;
@@ -2049,7 +2061,7 @@ async function runScan() {
   }
 }
 async function saveScannedReceipt(st, out, mode) {
-  const p = parseReceipt(out.text);
+  const p = out.parsed || parseReceipt(out.text);
   const id = uid();
   const meta = { id, profile, createdAt:new Date().toISOString(), date:p.date || today(), merchant:p.merchant || 'Resit', total:p.total, category:p.category, method:p.method,
     items:p.items, text:out.text.slice(0,20000), folder:'', txId:'', mode, confidence:out.confidence, thumb:thumbOf(st.orig), note:'', updatedAt:new Date().toISOString(), dirty:true };
@@ -2258,14 +2270,9 @@ function deleteFolder(id) {
 
 /* ---------- settings: imbas ---------- */
 function scanSettingsView(title) {
-  const k = visionKey();
-  return heading(title,'OCR Cloud Vision, imbasan dalam telefon dan sandaran resit.')
+  return heading(title,'Imbas AI, imbasan dalam telefon, akaun Google dan sandaran resit.')
     +'<div class="stack settings-panel">'+cloudCard()+'<section class="panel">'+panelHead('Jenis imbasan lalai')+'<div class="seg" role="group" aria-label="Jenis imbasan lalai"><button type="button" data-action="rc-mode" data-id="ai" aria-pressed="'+(scanPrefs.mode === 'ai')+'">✨ Imbas AI</button><button type="button" data-action="rc-mode" data-id="asas" aria-pressed="'+(scanPrefs.mode !== 'ai')+'">🔤 Imbas asas</button></div>'
-    +'<p class="form-note"><strong>Imbas AI</strong> guna Google Cloud Vision: paling tepat dan boleh baca resit pudar. <strong>Imbas asas</strong> dibaca dalam telefon (Tesseract), percuma tetapi kurang tepat.</p></section>'
-    +'<form class="panel" id="rc-key-form">'+panelHead('Kunci Cloud Vision', k ? '<span class="rc-badge ok">✓ Ditetapkan</span>' : '<span class="rc-badge warn">Belum ditetapkan</span>')
-    +'<div class="form-grid">'+field('API key',input('key','', 'type="password" autocomplete="off" spellcheck="false" placeholder="'+(k ? '••••••••'+esc(k.slice(-4)) : 'AIza…')+'"'),true)+'</div>'
-    +'<p class="form-message" role="alert" id="rc-key-msg"></p><div class="actions">'+(k ? btn('Buang kunci','rc-key-clear',{ style:'danger' })+btn('Uji kunci','rc-key-test') : '')+'<button type="submit" class="btn primary">Simpan kunci</button></div>'
-    +'<details class="rc-howto"><summary>Cara dapatkan kunci (5 minit)</summary><ol><li>Buka <strong>console.cloud.google.com</strong> dan cipta projek.</li><li>Aktifkan <strong>Cloud Vision API</strong> dan billing (kira-kira 1,000 imbasan pertama sebulan percuma).</li><li>Pergi ke <strong>APIs &amp; Services → Credentials → Create credentials → API key</strong>.</li><li>Sekat kunci: <strong>Application restrictions → Websites</strong>, tambah <code>'+esc(location.origin)+'/*</code>. <strong>API restrictions</strong> → pilih Cloud Vision API sahaja.</li><li>Salin kunci dan tampal di atas.</li></ol><p class="form-note">🔒 Kunci disimpan dalam telefon ini sahaja dan tidak dimasukkan dalam fail sandaran. Gambar resit dihantar ke Google untuk dibaca bila guna Imbas AI.</p></details></form>'
+    +'<p class="form-note"><strong>Imbas AI</strong> guna Gemini melalui Firebase: baca kedai, jumlah, item dan kategori, termasuk resit pudar. Tiada kunci diperlukan. Jika AI tidak tersedia, app terus guna Imbas asas.</p><p class="form-note"><strong>Imbas asas</strong> dibaca dalam telefon (Tesseract), percuma tetapi kurang tepat.</p><p class="form-note">🔒 Bila guna Imbas AI, gambar resit dihantar ke Google untuk dibaca.</p></section>'
     +'<section class="panel">'+panelHead('Sandaran resit')+'<p>'+receiptList.length+' resit disimpan dalam telefon ini.</p><div class="actions">'+btn('Muat turun sandaran resit','rc-export',{ symbol:'download' })+btn('Pulihkan sandaran resit','rc-import')+'</div><p class="form-note">Fail sandaran resit mengandungi gambar, jadi saiznya lebih besar. Simpan di Google Drive atau emel kepada diri sendiri.</p></section></div>';
 }
 const blobToDataUrl = blob => new Promise(resolve => { if (!blob) return resolve(''); const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.onerror = () => resolve(''); fr.readAsDataURL(blob); });
@@ -2303,12 +2310,6 @@ function importReceipts() {
     } catch { notify('Fail sandaran resit tidak sah.'); }
   });
   document.body.append(inp); inp.click();
-}
-async function testVisionKey() {
-  const box = $('#rc-key-msg'); if (box) box.textContent = 'Menguji…';
-  const c = newCanvas(240, 60); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,240,60); g.fillStyle = '#000'; g.font = 'bold 28px sans-serif'; g.fillText('TOTAL 12.50', 10, 40);
-  try { const out = await ocrVision(c); if (box) box.textContent = out.text ? '✅ Kunci berfungsi. Cloud Vision membaca: "'+out.text.replace(/\s+/g,' ').trim()+'"' : '✅ Kunci berfungsi.'; }
-  catch (e) { if (box) box.textContent = '⚠ '+e.message; }
 }
 
 /* ---------- more sheet (mobile) ---------- */
@@ -2348,8 +2349,6 @@ document.addEventListener('click', event => {
   else if (action === 'rc-folder-new') editFolder('');
   else if (action === 'rc-folder-edit') editFolder(id);
   else if (action === 'rc-folder-del') deleteFolder(id);
-  else if (action === 'rc-key-clear') confirmAction('Buang kunci Cloud Vision?','Imbas AI tidak akan berfungsi sehingga kunci baru ditetapkan.','Buang',() => { try { localStorage.removeItem(visionKeyName); } catch {} });
-  else if (action === 'rc-key-test') testVisionKey();
   else if (action === 'rc-export') exportReceipts();
   else if (action === 'rc-import') importReceipts();
   else if (action === 'more-open') openMoreSheet();
@@ -2366,14 +2365,7 @@ document.addEventListener('input', event => {
 page.addEventListener('submit', event => {
   const form = event.target;
   if (form.id === 'rc-form') { event.preventDefault(); saveReceiptForm(form); }
-  else if (form.id === 'rc-key-form') {
-    event.preventDefault();
-    const k = new FormData(form).get('key').trim();
-    const box = $('#rc-key-msg');
-    if (!/^[\w\-]{20,100}$/.test(k)) { if (box) box.textContent = 'Kunci tidak sah. Kunci Google biasanya bermula dengan "AIza".'; return; }
-    try { localStorage.setItem(visionKeyName, k); } catch {}
-    render(); notify('🔑 Kunci Cloud Vision disimpan.');
-  }
+
 });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') { if ($('#cam')) closeCamera(); else if ($('.rc-lightbox')) $('.rc-lightbox').remove(); else if ($('#more-sheet')) closeMoreSheet(); else if ($('#scan-sheet')) closeScanSheet(); } });
 loadReceipts();
@@ -2395,7 +2387,7 @@ const firebaseConfig = {
   messagingSenderId: '98731408372',
   appId: '1:98731408372:web:ddce1c811a6fba406657a1',
 };
-const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
+const FBV = 'https://www.gstatic.com/firebasejs/13.4.0/';
 const cloudFlag = 'duit-saya.cloud';
 const tombKey = 'duit-saya.rc-deleted';
 const foldersAtKey = 'duit-saya.folders-at';
@@ -2409,20 +2401,24 @@ const nowIso = () => new Date().toISOString();
 
 async function loadFirebase() {
   if (fb) return fb;
-  await loadScript(FB+'firebase-app-compat.js');
-  await Promise.all([loadScript(FB+'firebase-auth-compat.js'), loadScript(FB+'firebase-firestore-compat.js')]);
-  const f = globalThis.firebase;
-  const app = f.apps?.length ? f.app() : f.initializeApp(firebaseConfig);
-  const auth = app.auth();
+  const [A, U, F] = await Promise.all([import(FBV+'firebase-app.js'), import(FBV+'firebase-auth.js'), import(FBV+'firebase-firestore.js')]);
+  const app = A.getApps().length ? A.getApp() : A.initializeApp(firebaseConfig);
+  const auth = U.getAuth(app);
   try { auth.languageCode = 'ms'; } catch {}
-  fb = { f, auth, db: app.firestore() };
-  auth.onAuthStateChanged(u => {
+  const store = F.getFirestore(app);
+  const docW = ref => ({ id:ref.id, collection:n => colW(F.collection(ref, n)), set:(v, o) => F.setDoc(ref, v, o || {}), delete:() => F.deleteDoc(ref),
+    get: async () => { const d = await F.getDoc(ref); return { exists:d.exists(), data:() => d.data() }; } });
+  const colW = ref => ({ doc:id => docW(F.doc(ref, id)), get: async () => { const q = await F.getDocs(ref); return { docs:q.docs.map(d => ({ id:d.id, data:() => d.data() })) }; } });
+  fb = { A, U, F, app, auth, db:{ collection:n => colW(F.collection(store, n)) } };
+  U.getRedirectResult(auth).catch(e => notify(authMsg(e)));
+  U.onAuthStateChanged(auth, u => {
     const before = cloudUser?.uid;
     cloudUser = u ? { uid:u.uid, email:u.email || '', name:u.displayName || '', photo:u.photoURL || '' } : null;
     cloudState = u ? 'in' : 'off';
     if (u) lsSet(cloudFlag, 1); else { try { localStorage.removeItem(cloudFlag); } catch {} }
     if (u && before !== u.uid) cloudSync();
     if (['resit','tetapan'].includes(currentPage())) render();
+    renderScanSheet();
   });
   return fb;
 }
@@ -2433,57 +2429,27 @@ const authMsg = e => ({
   'auth/too-many-requests':'Terlalu banyak cubaan. Cuba lagi sebentar.', 'auth/network-request-failed':'Tiada sambungan internet.',
   'auth/popup-closed-by-user':'Log masuk dibatalkan.', 'auth/cancelled-popup-request':'Log masuk dibatalkan.',
   'auth/unauthorized-domain':'Domain app belum dibenarkan dalam Firebase (Authentication → Settings → Authorized domains).',
-  'auth/configuration-not-found':'Log masuk belum disediakan dalam Firebase. Buka Security → Authentication → Get started, kemudian hidupkan Google dan Email/Password.',
+  'auth/configuration-not-found':'Log masuk Google belum dihidupkan dalam Firebase. Buka Security → Authentication → Get started, kemudian hidupkan Google.',
   'auth/operation-not-allowed':'Kaedah log masuk ini belum dihidupkan dalam Firebase (Authentication → Sign-in method).',
 })[e?.code] || (e?.message ? 'Log masuk gagal: '+e.message.replace(/^Firebase:\s*/,'') : 'Log masuk gagal.');
 
 async function signInGoogle() {
   try {
     notify('Membuka log masuk Google…');
-    const { f, auth } = await loadFirebase();
-    const provider = new f.auth.GoogleAuthProvider();
+    const { U, auth } = await loadFirebase();
+    const provider = new U.GoogleAuthProvider();
     provider.setCustomParameters({ prompt:'select_account' });
-    try { await auth.signInWithPopup(provider); }
+    try { await U.signInWithPopup(auth, provider); }
     catch (e) {
-      if (['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code)) return auth.signInWithRedirect(provider);
+      if (['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code)) return U.signInWithRedirect(auth, provider);
       throw e;
     }
     notify('✅ Log masuk berjaya. Menyegerak resit…');
   } catch (e) { notify(authMsg(e)); }
 }
-function openEmailLogin(mode = 'masuk') {
-  const reg = mode === 'daftar';
-  dialogWrap(reg ? 'Daftar dengan emel' : 'Log masuk dengan emel',
-    '<div class="seg wide em-tabs" role="group" aria-label="Pilih"><button type="button" data-action="em-mode" data-id="masuk" aria-pressed="'+!reg+'">Log masuk</button><button type="button" data-action="em-mode" data-id="daftar" aria-pressed="'+reg+'">Daftar baru</button></div>'
-    +field('Emel',input('email',lsGet('duit-saya.last-email',''),'type="email" autocomplete="email" required maxlength="120"'),true)
-    +field('Kata laluan',input('password','','type="password" autocomplete="'+(reg ? 'new-password' : 'current-password')+'" minlength="6" required'),true)
-    +(reg ? '' : '<button type="button" class="link wide" data-action="em-reset">Lupa kata laluan?</button>'),
-    'email-form', reg ? 'Daftar' : 'Log masuk');
-  $('#email-form').addEventListener('submit', async e => {
-    e.preventDefault();
-    const v = new FormData(e.target), email = v.get('email').trim(), pw = v.get('password');
-    const box = $('#dialog-error'), submit = e.target.querySelector('[type=submit]');
-    box.textContent = ''; submit.disabled = true;
-    try {
-      const { auth } = await loadFirebase();
-      lsSet('duit-saya.last-email', email);
-      if (reg) await auth.createUserWithEmailAndPassword(email, pw);
-      else await auth.signInWithEmailAndPassword(email, pw);
-      dialog.close();
-      notify(reg ? '✅ Akaun didaftar. Menyegerak resit…' : '✅ Log masuk berjaya. Menyegerak resit…');
-    } catch (err) { box.textContent = authMsg(err); submit.disabled = false; }
-  });
-}
-async function resetPassword() {
-  const email = $('#email-form [name=email]')?.value.trim();
-  const box = $('#dialog-error');
-  if (!email) { box.textContent = 'Isi emel dahulu, kemudian tekan "Lupa kata laluan?".'; return; }
-  try { const { auth } = await loadFirebase(); await auth.sendPasswordResetEmail(email); box.textContent = '📧 Pautan tukar kata laluan dihantar ke '+email+'. Semak juga folder spam.'; }
-  catch (e) { box.textContent = authMsg(e); }
-}
 function signOutCloud() {
   confirmAction('Log keluar?','Resit dalam telefon ini kekal. Resit di cloud juga kekal dan akan disegerak semula bila anda log masuk.','Log keluar',() => {
-    fb?.auth.signOut(); cloudUser = null; cloudState = 'off'; cloudLastSync = ''; try { localStorage.removeItem(cloudFlag); } catch {}
+    if (fb) fb.U.signOut(fb.auth); cloudUser = null; cloudState = 'off'; cloudLastSync = ''; try { localStorage.removeItem(cloudFlag); } catch {}
   });
 }
 
@@ -2585,15 +2551,13 @@ function cloudCard() {
       +'<div class="row-info"><strong>'+esc(cloudUser.name || cloudUser.email)+'</strong><small>'+esc(cloudUser.email)+'</small></div></div><p class="rc-sync" role="status">'+status+'</p>'
       +'<div class="rc-login"><button type="button" class="btn secondary" data-action="cloud-sync"'+(cloudSyncing ? ' disabled' : '')+'>🔄 Segerak sekarang</button><button type="button" class="btn secondary" data-action="cloud-out">Log keluar</button></div></section>';
   }
-  return '<section class="panel rc-cloud"><div class="rc-cloud-top"><span class="em-bubble" style="--bg:var(--light)" aria-hidden="true">☁️</span><div class="row-info"><strong>Simpan resit di cloud</strong><small>Log masuk untuk sandaran automatik & buka di telefon lain.</small></div></div><div class="rc-login"><button type="button" class="btn secondary" data-action="rc-login" data-id="google"><span class="g-logo" aria-hidden="true">G</span>Log masuk dengan Google</button><button type="button" class="btn secondary" data-action="rc-login" data-id="email">✉️ Log masuk dengan emel</button></div><p class="form-note">🔒 Sekarang resit disimpan dalam telefon ini sahaja.</p></section>';
+  return '<section class="panel rc-cloud"><div class="rc-cloud-top"><span class="em-bubble" style="--bg:var(--light)" aria-hidden="true">☁️</span><div class="row-info"><strong>Simpan resit di cloud</strong><small>Log masuk untuk sandaran automatik & buka di telefon lain.</small></div></div><div class="rc-login"><button type="button" class="btn secondary g-btn" data-action="rc-login" data-id="google"><span class="g-logo" aria-hidden="true">G</span>Log masuk dengan Google</button></div><p class="form-note">🔒 Sekarang resit disimpan dalam telefon ini sahaja.</p></section>';
 }
 document.addEventListener('click', event => {
   const control = event.target.closest('[data-action]');
   if (!control) return;
   const { action, id } = control.dataset;
-  if (action === 'rc-login') { if (id === 'google') signInGoogle(); else openEmailLogin(); }
-  else if (action === 'em-mode') { const email = $('#email-form [name=email]')?.value; openEmailLogin(id); if (email) $('#email-form [name=email]').value = email; }
-  else if (action === 'em-reset') resetPassword();
+  if (action === 'rc-login') signInGoogle();
   else if (action === 'cloud-sync') cloudSync();
   else if (action === 'cloud-out') signOutCloud();
 });

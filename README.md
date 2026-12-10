@@ -67,3 +67,9 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 - Gambar dimampatkan (bawah ~900 KB setiap resit) supaya muat dalam Firestore pada pelan Spark (percuma) tanpa Cloud Storage.
 - Rekod belanja (transaksi) **tidak** disegerak. Resit dari telefon lain ditanda "Belum dalam Rekod"; tekan Simpan untuk menambahnya.
 - Peraturan keselamatan Firestore ada dalam `firestore.rules`: setiap pengguna hanya boleh membaca dan menulis data sendiri.
+
+## v1.16.0 — Imbas AI tanpa kunci, log masuk Google sahaja
+- **Imbas AI kini guna Gemini melalui Firebase AI Logic** (projek Firebase yang sama). Tiada kunci Cloud Vision perlu disalin. AI membaca kedai, tarikh, jumlah, item, kategori dan kaedah bayaran terus dari gambar.
+- Jika AI belum diaktifkan, had percuma dicapai atau tiada internet, app **terus guna Imbas asas** secara automatik.
+- Kunci Cloud Vision dan log masuk emel dibuang. Log masuk **Google sahaja**; butang log masuk juga ada dalam tetingkap Imbas resit.
+- Firebase SDK dinaik taraf ke 13.4.0 (modul ES, dimuat bila perlu).
