@@ -77,3 +77,8 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 ## v1.17.0
 - **Bahasa / Language:** pilihan Bahasa Melayu, English atau Auto (ikut bahasa telefon) di Tetapan → Bahasa.
 - Semua menu, butang, mesej, laporan, PDF, CSV, notifikasi dan nama bulan/hari diterjemah. Nama kategori asal turut diterjemah; nama rekod, nota dan kategori yang anda tulis sendiri kekal seperti asal.
+
+## v1.18.0
+- **Kad saya** di halaman Utama: tambah kad bank atau e-dompet dengan nama, baki dan 4 digit akhir (pilihan). Jumlah semua kad dipaparkan.
+- Setiap kad boleh pilih **saiz** (Kecil, Sederhana, Besar) dan **wallpaper** (8 warna atau gambar sendiri; saiz disyorkan 1000 × 630 px, dipotong automatik).
+- Tekan kad untuk edit atau padam. Kad dipisahkan ikut ruang Peribadi/Bisnes dan turut disimpan dalam fail sandaran.
