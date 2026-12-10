@@ -73,3 +73,7 @@ Rekod dalam app yang dipasang berasingan daripada rekod pelayar. Untuk pindahkan
 - Jika AI belum diaktifkan, had percuma dicapai atau tiada internet, app **terus guna Imbas asas** secara automatik.
 - Kunci Cloud Vision dan log masuk emel dibuang. Log masuk **Google sahaja**; butang log masuk juga ada dalam tetingkap Imbas resit.
 - Firebase SDK dinaik taraf ke 13.4.0 (modul ES, dimuat bila perlu).
+
+## v1.17.0
+- **Bahasa / Language:** pilihan Bahasa Melayu, English atau Auto (ikut bahasa telefon) di Tetapan → Bahasa.
+- Semua menu, butang, mesej, laporan, PDF, CSV, notifikasi dan nama bulan/hari diterjemah. Nama kategori asal turut diterjemah; nama rekod, nota dan kategori yang anda tulis sendiri kekal seperti asal.
